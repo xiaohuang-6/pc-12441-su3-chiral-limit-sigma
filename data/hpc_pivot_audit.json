@@ -1,0 +1,58 @@
+{
+  "a0_count": 1200,
+  "a0_frac_with_abs_E_lt_0p25": 0.930833,
+  "a0_sheet_root_counts": {
+    "(-1,-1)": 363,
+    "(-1,1)": 1200,
+    "(1,-1)": 1200,
+    "(1,1)": 781
+  },
+  "a1_sheet_root_counts": {
+    "(-1,-1)": 1079,
+    "(-1,1)": 1204,
+    "(1,-1)": 1204,
+    "(1,1)": 1302
+  },
+  "classification": "synthetic_toy_benchmark_no_qcd_input",
+  "finding": "Toy K-matrix obeys unitarity to <=3.51e-12 across 48,000 rows, but lacks chiral symmetry, Adler zeros, crossed-channel cuts, SU(3) Clebsch-Gordan couplings, and QCD mass calibration. At merged threshold d=0 (a=0), the C++ solver places bare m=0.2 poles symmetrically around the real axis on mixed sheets (-1,+1)/(+1,-1), illustrating why threshold-merging sheet labels require physical QCD input (see T1-T3).",
+  "max_unitarity_err_above_both_thresholds": 3.508748847e-12,
+  "model": "Dimensionless 2-channel K-matrix Kij = cij + gi*gj/(m-E), g1=0.8, g2=0.6, d=0.8*a, m=0.2+0.45*a, l=0; 40-step path a in [0,1].",
+  "schema": "pc-12441/hpc-pivot-audit-v1",
+  "source_dir": "/pscratch/sd/x/xhuang6/physics-commons/jobs/PC-12441",
+  "tasks": [
+    {
+      "a0_total_roots": 881,
+      "file_bytes": 4613479,
+      "max_unit_err": 3.508748847e-12,
+      "rows": 12000,
+      "task": 0,
+      "trajectories": 300
+    },
+    {
+      "a0_total_roots": 869,
+      "file_bytes": 4601694,
+      "max_unit_err": 3.133937554e-12,
+      "rows": 12000,
+      "task": 1,
+      "trajectories": 300
+    },
+    {
+      "a0_total_roots": 894,
+      "file_bytes": 4602275,
+      "max_unit_err": 2.497668738e-12,
+      "rows": 12000,
+      "task": 2,
+      "trajectories": 300
+    },
+    {
+      "a0_total_roots": 900,
+      "file_bytes": 4600560,
+      "max_unit_err": 2.99582581e-12,
+      "rows": 12000,
+      "task": 3,
+      "trajectories": 300
+    }
+  ],
+  "total_rows": 48000,
+  "total_trajectories": 1200
+}

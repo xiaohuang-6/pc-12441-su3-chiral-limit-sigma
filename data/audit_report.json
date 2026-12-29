@@ -1,0 +1,343 @@
+{
+  "checked_by_calculation": [
+    {
+      "claim": "GNP02 F0=80 1L Sheet-V singlet Re E = 312.018 MeV",
+      "computed": 312.01806522888955,
+      "flagged": false,
+      "id": "AUD-01",
+      "kind": "checked_by_calculation",
+      "note": "Independent exact symbolic + 80-dps Arb reproduction.",
+      "printed_or_ref": 312.018,
+      "rel_diff": 0.0,
+      "source": "Issue #8095 (accepted 2026-12-27)",
+      "tol_rel": 0.0001
+    },
+    {
+      "claim": "GNP02 F0=80 1L Sheet-V singlet -Im E = 144.723 MeV",
+      "computed": 144.7231748261766,
+      "flagged": false,
+      "id": "AUD-02",
+      "kind": "checked_by_calculation",
+      "note": "Independent exact symbolic + 80-dps Arb reproduction.",
+      "printed_or_ref": 144.723,
+      "rel_diff": 1e-06,
+      "source": "Issue #8095 (accepted 2026-12-27)",
+      "tol_rel": 0.0001
+    },
+    {
+      "claim": "GNP02 F0=80 1L Sheet-V octet Re E = 421.512 MeV",
+      "computed": 421.51181946517727,
+      "flagged": false,
+      "id": "AUD-03",
+      "kind": "checked_by_calculation",
+      "note": "Independent exact symbolic + 80-dps Arb reproduction.",
+      "printed_or_ref": 421.512,
+      "rel_diff": 0.0,
+      "source": "Issue #8095 (accepted 2026-12-27)",
+      "tol_rel": 0.0001
+    },
+    {
+      "claim": "GNP02 F0=80 1L label-II Re E = 414.997 MeV",
+      "computed": 414.99661601775716,
+      "flagged": false,
+      "id": "AUD-04",
+      "kind": "checked_by_calculation",
+      "note": "Coupled-channel 3x3 determinant on label II (-1,+1,+1).",
+      "printed_or_ref": 414.997,
+      "rel_diff": 1e-06,
+      "source": "Issue #8095 (accepted 2026-12-27)",
+      "tol_rel": 0.0001
+    },
+    {
+      "claim": "Reduced chi^2 = sum(pull_i^2)/6 = 0.66",
+      "computed": 0.6638,
+      "flagged": false,
+      "id": "AUD-05",
+      "kind": "checked_by_calculation",
+      "note": "Direct recomputation of all 6 pulls from printed central values and errors.",
+      "printed_or_ref": 0.66,
+      "rel_diff": 0.005758,
+      "source": "arXiv:2512.12315v2 Table 2 (p. 15)",
+      "tol_rel": 0.02
+    },
+    {
+      "claim": "Linear extrapolation m_sigma(450) = 857 MeV",
+      "computed": 857.66,
+      "flagged": false,
+      "id": "AUD-06",
+      "kind": "checked_by_calculation",
+      "note": "Matches 657 + 102*(120/61) = 857.66 MeV; caveat: ignores chiral-limit curvature / width.",
+      "printed_or_ref": 857.0,
+      "rel_diff": 0.00077,
+      "source": "arXiv:2512.12315v2 Eq. (4.1) (p. 12)",
+      "tol_rel": 0.005
+    },
+    {
+      "claim": "Ratio D^{eta_b}(0)/D^{eta_c}(0) = (m_etab/m_etac)^2 vs printed (-1500)/(-50)=30",
+      "computed": 9.921264909913372,
+      "flagged": true,
+      "id": "AUD-07",
+      "kind": "checked_by_calculation",
+      "note": "FLAGGED: printed -1500 vs -50 implies ratio 30 (3x larger than (m_etab/m_etac)^2 = 9.92; at m_sigma=500 MeV Eq. (5.1) gives -471 and -47.5, at m_sigma=280 MeV gives -1502 and -151).",
+      "printed_or_ref": 30.0,
+      "rel_diff": 0.669291,
+      "source": "arXiv:2512.12315v2 Eq. (5.1) (p. 17)",
+      "tol_rel": 0.15
+    },
+    {
+      "claim": "Printed Gamma_{phi(1020)} = 0.016 MeV vs PDG total width 4.249 MeV",
+      "computed": 0.016,
+      "flagged": true,
+      "id": "AUD-08",
+      "kind": "checked_by_calculation",
+      "note": "FLAGGED: Table 1 prints 0.016 MeV for Gamma_{phi(1020)} (likely a partial-width/unit typo; PDG 2024 total width is 4.249 +/- 0.013 MeV).",
+      "printed_or_ref": 4.249,
+      "rel_diff": 0.996234,
+      "source": "arXiv:2312.13761v3 Table 1 (p. 24)",
+      "tol_rel": 0.05
+    },
+    {
+      "claim": "Exact 2-loop unitarity & mass-log cancellation across 7 irreps (all_passed=1.0)",
+      "computed": 1.0,
+      "flagged": false,
+      "id": "AUD-09",
+      "kind": "checked_by_calculation",
+      "note": "All T1 symbolic checks exact 0; minor printed typo noted on p. 58 k_5 ('pi^2' printed as 'p i^2', k_5 drops out of final amplitude).",
+      "printed_or_ref": 1.0,
+      "rel_diff": 0.0,
+      "source": "arXiv:1102.0172v1 App. A.1/B.1/D (pp. 24-26,33-34,58)",
+      "tol_rel": 1e-12
+    },
+    {
+      "claim": "N(450) gluon residue fit r_fit=2.00 vs dilaton prediction r_dil=0.58",
+      "computed": 3.4482758620689657,
+      "flagged": true,
+      "id": "AUD-10",
+      "kind": "checked_by_calculation",
+      "note": "FLAGGED: central value is 3.45x higher than dilaton prediction (pull = +1.64 sigma due to large fit error 0.74(37)).",
+      "printed_or_ref": 1.0,
+      "rel_diff": 2.448276,
+      "source": "arXiv:2512.12315v2 Table 2 (p. 15)",
+      "tol_rel": 0.5
+    },
+    {
+      "claim": "SU(3) singlet/octet Clebsch-Gordan projection orthogonality",
+      "computed": 1.0,
+      "flagged": false,
+      "id": "AUD-11",
+      "kind": "checked_by_calculation",
+      "note": "Exact symbolic match of v_1, v_8 projectors to printed Eqs. (A7)-(A8).",
+      "printed_or_ref": 1.0,
+      "rel_diff": 0.0,
+      "source": "arXiv:2606.14634v1 Eqs. (A7)-(A8) (p. 6)",
+      "tol_rel": 1e-12
+    }
+  ],
+  "freshness_note": "Checked against 2025-2026 arXiv updates including arXiv:2606.14634v1 (12 Jun 2026), arXiv:2512.12315v2 (22 Jun 2026), arXiv:2505.08658v2 (16 Sep 2026), and accepted Issue #8095 (27 Dec 2026). Zero PDFs or .tex sources are redistributed in this repository.",
+  "manual_reading_only": [
+    {
+      "arxiv_or_id": "arXiv:2312.13761v3",
+      "bytes": 1711245,
+      "citation": "R. Zwicky, Phys. Rev. D 110, 014048 (2024) [upd. Sep 2025]",
+      "kind": "manual_reading_only",
+      "role": "card_source_1_posed",
+      "sha256": "db53546f1b6d21c129b59ad0a3e307c6b317dbc40dec4f50c32948753702a2c4"
+    },
+    {
+      "arxiv_or_id": "arXiv:2508.16501v1",
+      "bytes": 375256,
+      "citation": "R. Zwicky, PoS LATTICE2024, 151 (2025)",
+      "kind": "manual_reading_only",
+      "role": "card_source_2_still_open",
+      "sha256": "624a6da3385a8875b0d640d7e07168631df3930c996cc4c4477b209d01080c1f"
+    },
+    {
+      "arxiv_or_id": "arXiv:2512.12315v2",
+      "bytes": 1062422,
+      "citation": "R. Stegeman & R. Zwicky, JHEP 05 (2026) 159 [upd. Jun 2026]",
+      "kind": "manual_reading_only",
+      "role": "card_source_3_restated",
+      "sha256": "8ae3373b2134af372039b931f1642897517219845707e4f585ea993754f72f39"
+    },
+    {
+      "arxiv_or_id": "arXiv:2304.03762v2",
+      "bytes": 8776318,
+      "citation": "A. Rodas, J. J. Dudek & R. G. Edwards (HadSpec), PRD 108, 034513 (2023)",
+      "kind": "manual_reading_only",
+      "role": "card_settled_1",
+      "sha256": "80ae02461021eb95e2963582ceb31b72a92eacfafc5f0c60f1b2343ecdc7f2dc"
+    },
+    {
+      "arxiv_or_id": "arXiv:2508.18537v2",
+      "bytes": 900339,
+      "citation": "R. Stegeman & R. Zwicky, JHEP (2026) [Paper I, upd. Jan 2026]",
+      "kind": "manual_reading_only",
+      "role": "card_settled_2",
+      "sha256": "0b785299ece8cda8f460e51595d79b4c74d4b138a994932fcf550dbf6c224322"
+    },
+    {
+      "arxiv_or_id": "arXiv:2401.08379v2",
+      "bytes": 506076,
+      "citation": "G. Rupp (2024)",
+      "kind": "manual_reading_only",
+      "role": "card_settled_3",
+      "sha256": "da6001765e332f57e48b322878345c35c872b8882834c78f0433210014a87782"
+    },
+    {
+      "arxiv_or_id": "arXiv:2606.14634v1",
+      "bytes": 12199676,
+      "citation": "J. R. Pelaez, P. Raban & J. Ruiz de Elvira (12 Jun 2026)",
+      "kind": "manual_reading_only",
+      "role": "new_2026_su3_shadows",
+      "sha256": "3923c14733c2cd96de531e73519743e6edf8722b894e404d0ee21ddb948eac46"
+    },
+    {
+      "arxiv_or_id": "arXiv:2505.08658v2",
+      "bytes": 1451649,
+      "citation": "Y. Aoki et al. (LatKMI) [upd. 16 Sep 2026]",
+      "kind": "manual_reading_only",
+      "role": "new_2026_lattice_nf4_8_12",
+      "sha256": "424aa3a0ea6a8ce924c068e498b288ab72f18377ef178212f23932958810f13e"
+    },
+    {
+      "arxiv_or_id": "arXiv:2407.15606",
+      "bytes": 263715,
+      "citation": "M. Golterman & Y. Shamir, PRD 111, 074505 (2025)",
+      "kind": "manual_reading_only",
+      "role": "dchpt_power_counting",
+      "sha256": "20b27ddd3e6512bddbea8c5a391ef2b979dc86969497c03ee6b61b08784dccd1"
+    },
+    {
+      "arxiv_or_id": "arXiv:2401.00267v2",
+      "bytes": 910598,
+      "citation": "J. Ingoldby (LSD), PoS LATTICE2023, 091 (2024)",
+      "kind": "manual_reading_only",
+      "role": "lattice_nf8_dchpt",
+      "sha256": "97faa1039235c673c2e87ecfce120d85463423fa9abf996bd5ee337b2264962d"
+    },
+    {
+      "arxiv_or_id": "arXiv:1102.0172v1",
+      "bytes": 536291,
+      "citation": "J. Bijnens & J. Lu, JHEP 03 (2011) 028",
+      "kind": "manual_reading_only",
+      "role": "nnlo_sun_amplitudes",
+      "sha256": "12a7c3b541661818ba3c7eacfd39081b5b9b50aece506d12cd173659e2dfc4ff"
+    },
+    {
+      "arxiv_or_id": "arXiv:0910.5424",
+      "bytes": 245433,
+      "citation": "J. Bijnens & J. Lu, JHEP 11 (2009) 116",
+      "kind": "manual_reading_only",
+      "role": "nlo_sun_lecs",
+      "sha256": "a9889dda4e72bbdf6724cb57fc6d8bf25904f6f2fbf30a541cd0619da3cac242"
+    },
+    {
+      "arxiv_or_id": "arXiv:1405.6488",
+      "bytes": 386250,
+      "citation": "J. Bijnens & G. Ecker, Annu. Rev. Nucl. Part. Sci. 64, 149 (2014)",
+      "kind": "manual_reading_only",
+      "role": "be14_nnlo_lecs",
+      "sha256": "2bdc8b003814db2cfb12a5df6703bab57b717d64b74a287d8484960c7f996f56"
+    },
+    {
+      "arxiv_or_id": "hep-ph/9907333v1",
+      "bytes": 318938,
+      "citation": "J. Bijnens, G. Colangelo & G. Ecker, Ann. Phys. 280, 100 (2000)",
+      "kind": "manual_reading_only",
+      "role": "bce99_rg_basis",
+      "sha256": "41e3a103bf78f007bee7a672d6ed918cb5749ca9e58ca581d4ee3c72e2262636"
+    },
+    {
+      "arxiv_or_id": "hep-ph/9707291",
+      "bytes": 454185,
+      "citation": "J. Bijnens et al. (BCEGS97), Nucl. Phys. B 508, 263 (1997)",
+      "kind": "manual_reading_only",
+      "role": "su2_nnlo_check",
+      "sha256": "ce62a8f9b1e6dcac26044a833569e7103903a1b43c05f1fa74afa6ca2a9a8dcc"
+    },
+    {
+      "arxiv_or_id": "hep-ph/0109056v2",
+      "bytes": 766534,
+      "citation": "A. Gomez Nicola & J. R. Pelaez (GNP02), PRD 65, 054009 (2002)",
+      "kind": "manual_reading_only",
+      "role": "su3_iam_lecs",
+      "sha256": "1d457e569c7ce698050696e20e6970e4a93ec090fcfe0f72f6dc80f8731c5760"
+    },
+    {
+      "arxiv_or_id": "hep-ph/9809337v2",
+      "bytes": 466154,
+      "citation": "J. A. Oller & E. Oset, PRD 60, 074023 (1999)",
+      "kind": "manual_reading_only",
+      "role": "chiral_limit_nd_precedent",
+      "sha256": "5f3dd6485e7f20c93ce1ef04f3773d7adde34cf376e19ead5a8b28f246878707"
+    },
+    {
+      "arxiv_or_id": "arXiv:1909.00370v1",
+      "bytes": 1739023,
+      "citation": "J. A. Oller, Prog. Part. Nucl. Phys. 110, 103728 (2020)",
+      "kind": "manual_reading_only",
+      "role": "nd_review",
+      "sha256": "d497d83c7207e4061bdd308584e5ec40144ab584c24df276f71b7e4131445e91"
+    },
+    {
+      "arxiv_or_id": "arXiv:1001.5237",
+      "bytes": 482209,
+      "citation": "J. Nebreda & J. R. Pelaez (NP10), PRD 81, 054035 (2010)",
+      "kind": "manual_reading_only",
+      "role": "su3_mass_dep_lecs",
+      "sha256": "eccbfdb5a189a6a5751e1d8dc4d93d8d666a73001d5cdb513e15f3caf7316ecd"
+    },
+    {
+      "arxiv_or_id": "arXiv:0712.2763",
+      "bytes": 270848,
+      "citation": "A. Gomez Nicola, J. R. Pelaez & G. Rios, PRD 77, 056006 (2008)",
+      "kind": "manual_reading_only",
+      "role": "miam_adler",
+      "sha256": "68c7766f3f642cd3161caa885dec88a3c59f7f07c39b8d3963db99b2729d068a"
+    },
+    {
+      "arxiv_or_id": "arXiv:1803.08513",
+      "bytes": 920178,
+      "citation": "O. Cata, R. J. Crewther & L. C. Tunstall, PRD 100, 095007 (2019)",
+      "kind": "manual_reading_only",
+      "role": "chiral_scale_pt",
+      "sha256": "70f601316d0bb12c43ae391d3cf4d1d9153fd6737b85c836487b34b32b7d777d"
+    },
+    {
+      "arxiv_or_id": "arXiv:2005.13584",
+      "bytes": 6727194,
+      "citation": "R. Molina & J. Ruiz de Elvira, JHEP 11 (2020) 017",
+      "kind": "manual_reading_only",
+      "role": "lattice_rho_lecs",
+      "sha256": "3f966cf69370c5adb52a816aa0d9ebdfd65a596be04281dca0a015523139eff0"
+    },
+    {
+      "arxiv_or_id": "hep-ph/0404150v1",
+      "bytes": 260226,
+      "citation": "J. Bijnens, P. Dhonte & P. Talavera, JHEP 05 (2004) 036",
+      "kind": "manual_reading_only",
+      "role": "piK_nnlo_su3",
+      "sha256": "e1c462d562208d8b93cac7c156ad5c0dd868f2e9bdda81821e1b227916940cb4"
+    },
+    {
+      "arxiv_or_id": "arXiv:2306.06752",
+      "bytes": 1749896,
+      "citation": "R. Zwicky, PRD 109, 034009 (2024)",
+      "kind": "manual_reading_only",
+      "role": "irfp_pion_sector",
+      "sha256": "4ca08ec4adb58c08f8f8a364494e01984b32d8265f6e3b34ba966755e3fa2665"
+    },
+    {
+      "arxiv_or_id": "arXiv:2306.12914",
+      "bytes": 804709,
+      "citation": "R. Zwicky (2023)",
+      "kind": "manual_reading_only",
+      "role": "dilaton_improves_goldstones",
+      "sha256": "ff2629c05489b55e3f0aa828d12d5be9fb4c301aba6bcffd271c77b25ac22fdc"
+    }
+  ],
+  "n_checked_by_calculation": 11,
+  "n_flagged": 3,
+  "n_manual_reading_only": 25,
+  "schema": "pc-12441/audit-v1"
+}

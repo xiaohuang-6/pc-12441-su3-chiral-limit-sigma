@@ -1,0 +1,591 @@
+{
+  "dilaton_chpt": {
+    "FD_over_F0_scan_SU3": [
+      {
+        "FD_over_F0": 0.8,
+        "LO_Kmat_pole_F71": {
+          "im_MeV": null,
+          "re_MeV": null,
+          "sheet": "UHP ghost / repulsive LO (no V resonance)"
+        },
+        "c1_singlet_slope": -3.96875,
+        "c27_repulsive": false,
+        "c27_slope": 0.28125,
+        "c8s_octet_slope": 1.53125
+      },
+      {
+        "FD_over_F0": 1.0,
+        "LO_Kmat_pole_F71": {
+          "im_MeV": null,
+          "re_MeV": null,
+          "sheet": "UHP ghost / repulsive LO (no V resonance)"
+        },
+        "c1_singlet_slope": -2.0,
+        "c27_repulsive": false,
+        "c27_slope": 0.0,
+        "c8s_octet_slope": 1.25
+      },
+      {
+        "FD_over_F0": 1.2,
+        "LO_Kmat_pole_F71": {
+          "im_MeV": null,
+          "re_MeV": null,
+          "sheet": "UHP ghost / repulsive LO (no V resonance)"
+        },
+        "c1_singlet_slope": -0.930556,
+        "c27_repulsive": true,
+        "c27_slope": -0.152778,
+        "c8s_octet_slope": 1.097222
+      },
+      {
+        "FD_over_F0": 1.527525,
+        "LO_Kmat_pole_F71": {
+          "im_MeV": null,
+          "re_MeV": null,
+          "sheet": "decoupled / vanishing LO slope"
+        },
+        "c1_singlet_slope": 0.0,
+        "c27_repulsive": true,
+        "c27_slope": -0.285714,
+        "c8s_octet_slope": 0.964286
+      },
+      {
+        "FD_over_F0": 1.8,
+        "LO_Kmat_pole_F71": {
+          "im_MeV": -549.3907328939489,
+          "re_MeV": 549.3907328939489,
+          "sheet": "V (resonance)"
+        },
+        "c1_singlet_slope": 0.419753,
+        "c27_repulsive": true,
+        "c27_slope": -0.345679,
+        "c8s_octet_slope": 0.904321
+      },
+      {
+        "FD_over_F0": 2.0,
+        "LO_Kmat_pole_F71": {
+          "im_MeV": -450.2339810080428,
+          "re_MeV": 450.2339810080428,
+          "sheet": "V (resonance)"
+        },
+        "c1_singlet_slope": 0.625,
+        "c27_repulsive": true,
+        "c27_slope": -0.375,
+        "c8s_octet_slope": 0.875
+      },
+      {
+        "FD_over_F0": 2.5,
+        "LO_Kmat_pole_F71": {
+          "im_MeV": -367.1253315676958,
+          "re_MeV": 367.1253315676958,
+          "sheet": "V (resonance)"
+        },
+        "c1_singlet_slope": 0.94,
+        "c27_repulsive": true,
+        "c27_slope": -0.42,
+        "c8s_octet_slope": 0.83
+      },
+      {
+        "FD_over_F0": 3.0,
+        "LO_Kmat_pole_F71": {
+          "im_MeV": -337.6754857560321,
+          "re_MeV": 337.6754857560321,
+          "sheet": "V (resonance)"
+        },
+        "c1_singlet_slope": 1.111111,
+        "c27_repulsive": true,
+        "c27_slope": -0.444444,
+        "c8s_octet_slope": 0.805556
+      },
+      {
+        "FD_over_F0": 5.0,
+        "LO_Kmat_pole_F71": {
+          "im_MeV": -305.21707382997147,
+          "re_MeV": 305.21707382997147,
+          "sheet": "V (resonance)"
+        },
+        "c1_singlet_slope": 1.36,
+        "c27_repulsive": true,
+        "c27_slope": -0.48,
+        "c8s_octet_slope": 0.77
+      },
+      {
+        "FD_over_F0": 1000.0,
+        "LO_Kmat_pole_F71": {
+          "im_MeV": -290.6251241196453,
+          "re_MeV": 290.6251241196453,
+          "sheet": "V (resonance)"
+        },
+        "c1_singlet_slope": 1.499996,
+        "c27_repulsive": true,
+        "c27_slope": -0.499999,
+        "c8s_octet_slope": 0.75
+      }
+    ],
+    "dilaton_kinetic_coord_remark": "Canonical radial coord chi = FD * exp(sigma/FD) transforms e^{2sigma/FD}[(d sigma)^2/2 + (F0^2/4)Tr(dU^dag dU)] -> (d chi)^2/2 + (F0^2/(4 FD^2)) chi^2 Tr(dU^dag dU), so tree-level pi pi -> DD vanishes identically at O(p^2)!",
+    "dilaton_positivity_d2_identity_verified": true,
+    "narrow_dilaton_scaling_FD92p2": [
+      {
+        "Gamma_over_mD": 0.000936,
+        "Gamma_tot_MeV": 0.009361,
+        "mD_MeV": 10.0
+      },
+      {
+        "Gamma_over_mD": 0.005851,
+        "Gamma_tot_MeV": 0.146268,
+        "mD_MeV": 25.0
+      },
+      {
+        "Gamma_over_mD": 0.023403,
+        "Gamma_tot_MeV": 1.170141,
+        "mD_MeV": 50.0
+      },
+      {
+        "Gamma_over_mD": 0.093611,
+        "Gamma_tot_MeV": 9.36113,
+        "mD_MeV": 100.0
+      },
+      {
+        "Gamma_over_mD": 0.374445,
+        "Gamma_tot_MeV": 74.889043,
+        "mD_MeV": 200.0
+      },
+      {
+        "Gamma_over_mD": 1.497781,
+        "Gamma_tot_MeV": 599.112344,
+        "mD_MeV": 400.0
+      }
+    ],
+    "stegeman_zwicky_2512_table2_audit": {
+      "chi2_over_6_calc": 0.6638,
+      "chi2_over_6_printed": 0.66,
+      "eq41_linear_msig_450_MeV_calc": 857.66,
+      "eq41_linear_msig_450_MeV_printed": "857(16)",
+      "eq51_etab_etac_at_msig441": [
+        -605.6,
+        -61.0
+      ],
+      "eq51_etab_etac_at_msig500": [
+        -471.1,
+        -47.5
+      ],
+      "eq51_printed": [
+        -1500,
+        -50
+      ],
+      "note": "Printed -1500 for eta_b vs -50 for eta_c has ratio ~30 (vs (m_etab/m_etac)^2 = 9.92!), flagged in t4_audit_and_forensics.py!",
+      "pulls": [
+        {
+          "calc_pull": 0.2432,
+          "diff": 0.0032,
+          "hadron": "pi(450)",
+          "printed_pull": 0.24,
+          "ratio_fit_over_dil": 1.214
+        },
+        {
+          "calc_pull": 1.643,
+          "diff": 0.003,
+          "hadron": "N(450)",
+          "printed_pull": 1.64,
+          "ratio_fit_over_dil": 3.448
+        },
+        {
+          "calc_pull": 0.0,
+          "diff": 0.0,
+          "hadron": "rho(450)",
+          "printed_pull": 0.0,
+          "ratio_fit_over_dil": 1.0
+        },
+        {
+          "calc_pull": 0.6936,
+          "diff": 0.0036,
+          "hadron": "Del(450)",
+          "printed_pull": 0.69,
+          "ratio_fit_over_dil": 1.69
+        },
+        {
+          "calc_pull": 0.3785,
+          "diff": 0.0015,
+          "hadron": "pi(170)",
+          "printed_pull": 0.38,
+          "ratio_fit_over_dil": 1.163
+        },
+        {
+          "calc_pull": 0.7744,
+          "diff": 0.0056,
+          "hadron": "N(170)",
+          "printed_pull": 0.78,
+          "ratio_fit_over_dil": 1.328
+        }
+      ]
+    },
+    "su3_FD_over_F0_crit_27_repulsive": 1.0,
+    "su3_FD_over_F0_crit_singlet_signflip": 1.5275252316519468,
+    "su_nf_LO_slopes": {
+      "A": {
+        "general_nf": "-(-nf + 2*r**2)/12",
+        "nf2": "1/6 - r**2/6",
+        "nf3": "1/4 - r**2/6"
+      },
+      "I": {
+        "general_nf": "-(nf**2*r**2 - nf - 2*r**2)/2",
+        "nf2": "1 - r**2",
+        "nf3": "3/2 - 7*r**2/2"
+      },
+      "S": {
+        "general_nf": "(nf + 2*r**2)/4",
+        "nf2": "r**2/2 + 1/2",
+        "nf3": "r**2/2 + 3/4"
+      },
+      "SS": {
+        "general_nf": "(r - 1)*(r + 1)/2",
+        "nf2": "r**2/2 - 1/2",
+        "nf3": "r**2/2 - 1/2"
+      }
+    },
+    "zwicky_2312_width_vs_gamma_star": [
+      {
+        "Gamma_MeV": 282.12,
+        "g_spp_MeV": 2320.62,
+        "gamma_star": 0.0,
+        "half_Gamma_MeV": 141.06
+      },
+      {
+        "Gamma_MeV": 257.02,
+        "g_spp_MeV": 2214.98,
+        "gamma_star": 0.5,
+        "half_Gamma_MeV": 128.51
+      },
+      {
+        "Gamma_MeV": 233.09,
+        "g_spp_MeV": 2109.34,
+        "gamma_star": 1.0,
+        "half_Gamma_MeV": 116.54
+      },
+      {
+        "Gamma_MeV": 210.32,
+        "g_spp_MeV": 2003.7,
+        "gamma_star": 1.5,
+        "half_Gamma_MeV": 105.16
+      },
+      {
+        "Gamma_MeV": 188.73,
+        "g_spp_MeV": 1898.06,
+        "gamma_star": 2.0,
+        "half_Gamma_MeV": 94.37
+      }
+    ]
+  },
+  "dispersion_roy_type": {
+    "exact_1L_Roy_identity_err_raw": 0.023647540889274253,
+    "exact_1L_Roy_identity_err_with_UV_rem": 1.6527667699476434e-59,
+    "exact_2L_doublelog_disp_err": 0.00030617678285464273,
+    "exact_2L_doublelog_disp_rel_err": 8.496259945036761e-07,
+    "honest_caveat": "Uses the S+P static-kernel truncated massless Roy-type dispersion integral with fixed-cutoff IAM absorptive parts matched at S = -(0.20 GeV)^2. Does NOT include D-wave or higher inelastic 4pi/6pi Regge tails; measures crossing-symmetry stability of the finite-scale singlet pole.",
+    "self_consistent_IAM_Roy_SheetV_poles": [
+      {
+        "Lambda_GeV": 1.2,
+        "b_sub_GeVm4": 2.76149629582447,
+        "im_MeV": -129.24345329203112,
+        "label": "BE14_F71_1L_IAM_disp",
+        "order": 1,
+        "re_MeV": 274.67401730561033,
+        "rel_diff_IAM_vs_disp_at_250_350_450": [
+          0.7864891584762026,
+          3.199488976817794,
+          1.2913574347477503
+        ],
+        "residual": 5.842689066994929e-43
+      },
+      {
+        "Lambda_GeV": 1.5,
+        "b_sub_GeVm4": 2.726691951314517,
+        "im_MeV": -129.21376441816292,
+        "label": "BE14_F71_1L_IAM_disp",
+        "order": 1,
+        "re_MeV": 274.64312707562425,
+        "rel_diff_IAM_vs_disp_at_250_350_450": [
+          0.7865538257555685,
+          3.1991631862137786,
+          1.290545450208032
+        ],
+        "residual": 6.527867686553859e-43
+      },
+      {
+        "Lambda_GeV": 2.0,
+        "b_sub_GeVm4": 2.7128294229691345,
+        "im_MeV": -129.19823540577767,
+        "label": "BE14_F71_1L_IAM_disp",
+        "order": 1,
+        "re_MeV": 274.62680857499237,
+        "rel_diff_IAM_vs_disp_at_250_350_450": [
+          0.7865878391030462,
+          3.198992581190298,
+          1.2901234644387003
+        ],
+        "residual": 6.916132506484585e-43
+      },
+      {
+        "Lambda_GeV": 1.2,
+        "b_sub_GeVm4": 5.456752724611216,
+        "im_MeV": -134.43846688683877,
+        "label": "BE14_F71_2L_IAM_disp",
+        "order": 2,
+        "re_MeV": 269.1019280720759,
+        "rel_diff_IAM_vs_disp_at_250_350_450": [
+          0.7591253736268638,
+          2.9735036857320982,
+          1.140810298072895
+        ],
+        "residual": 5.80379077438857e-43
+      },
+      {
+        "Lambda_GeV": 1.5,
+        "b_sub_GeVm4": 5.44903313349053,
+        "im_MeV": -134.42878437123858,
+        "label": "BE14_F71_2L_IAM_disp",
+        "order": 2,
+        "re_MeV": 269.09498492509834,
+        "rel_diff_IAM_vs_disp_at_250_350_450": [
+          0.7591469425160644,
+          2.973397848129442,
+          1.1405973235729894
+        ],
+        "residual": 6.011162930023285e-43
+      },
+      {
+        "Lambda_GeV": 2.0,
+        "b_sub_GeVm4": 5.448097684315374,
+        "im_MeV": -134.42786584570712,
+        "label": "BE14_F71_2L_IAM_disp",
+        "order": 2,
+        "re_MeV": 269.0943354730334,
+        "rel_diff_IAM_vs_disp_at_250_350_450": [
+          0.7591489795819282,
+          2.973387802279892,
+          1.1405770073854578
+        ],
+        "residual": 6.03123589558828e-43
+      }
+    ]
+  },
+  "dps": 80,
+  "positivity_bounds": {
+    "lec_tests": {
+      "BE14_NLO_p4": {
+        "L2_gt_0": true,
+        "all_tree_pos": true,
+        "octet_s_c2_1e3": -0.6666666666666626,
+        "pi+pi+_c2_1e3": 12.000000000000002,
+        "pi+pi0_c2_1e3": 12.8,
+        "pi0pi0_c2_1e3": 11.199999999999998,
+        "singlet_c2_1e3": 25.866666666666692
+      },
+      "BE14_NNLO": {
+        "L2_gt_0": true,
+        "all_tree_pos": false,
+        "octet_s_c2_1e3": -8.55333333333333,
+        "pi+pi+_c2_1e3": 1.680000000000001,
+        "pi+pi0_c2_1e3": 6.4799999999999995,
+        "pi0pi0_c2_1e3": -3.119999999999998,
+        "singlet_c2_1e3": -20.346666666666664
+      },
+      "BE14_free": {
+        "L2_gt_0": true,
+        "all_tree_pos": false,
+        "octet_s_c2_1e3": -8.333333333333334,
+        "pi+pi+_c2_1e3": 1.0000000000000009,
+        "pi+pi0_c2_1e3": 4.720000000000001,
+        "pi0pi0_c2_1e3": -2.7199999999999966,
+        "singlet_c2_1e3": -13.826666666666668
+      },
+      "GL85": {
+        "L2_gt_0": true,
+        "all_tree_pos": false,
+        "octet_s_c2_1e3": -11.066666666666666,
+        "pi+pi+_c2_1e3": 3.599999999999999,
+        "pi+pi0_c2_1e3": 10.4,
+        "pi0pi0_c2_1e3": -3.2000000000000015,
+        "singlet_c2_1e3": -27.33333333333335
+      },
+      "GNP02_ChPT": {
+        "L2_gt_0": true,
+        "all_tree_pos": false,
+        "octet_s_c2_1e3": -6.266666666666667,
+        "pi+pi+_c2_1e3": 5.4,
+        "pi+pi0_c2_1e3": 10.8,
+        "pi0pi0_c2_1e3": 0.0,
+        "singlet_c2_1e3": -19.133333333333336
+      },
+      "GNP02_Kl4_Op4": {
+        "L2_gt_0": true,
+        "all_tree_pos": true,
+        "octet_s_c2_1e3": -1.7600000000000011,
+        "pi+pi+_c2_1e3": 8.839999999999998,
+        "pi+pi0_c2_1e3": 11.92,
+        "pi0pi0_c2_1e3": 5.759999999999998,
+        "singlet_c2_1e3": 1.1600000000000081
+      },
+      "GNP02_Kl4_Op6": {
+        "L2_gt_0": true,
+        "all_tree_pos": false,
+        "octet_s_c2_1e3": -7.186666666666667,
+        "pi+pi+_c2_1e3": 1.8799999999999997,
+        "pi+pi0_c2_1e3": 5.68,
+        "pi0pi0_c2_1e3": -1.9200000000000015,
+        "singlet_c2_1e3": -14.013333333333335
+      },
+      "GNP02_fit": {
+        "L2_gt_0": true,
+        "all_tree_pos": true,
+        "octet_s_c2_1e3": -1.460000000000003,
+        "pi+pi+_c2_1e3": 7.839999999999996,
+        "pi+pi0_c2_1e3": 9.68,
+        "pi0pi0_c2_1e3": 5.999999999999998,
+        "singlet_c2_1e3": 7.999999999999993
+      },
+      "NP10_BDM04_RS": {
+        "L2_gt_0": true,
+        "all_tree_pos": true,
+        "octet_s_c2_1e3": -8.980000000000002,
+        "pi+pi+_c2_1e3": 6.1199999999999966,
+        "pi+pi0_c2_1e3": 10.56,
+        "pi0pi0_c2_1e3": 1.679999999999994,
+        "singlet_c2_1e3": -5.240000000000022
+      },
+      "NP10_FitI": {
+        "L2_gt_0": true,
+        "all_tree_pos": true,
+        "octet_s_c2_1e3": -7.43333333333333,
+        "pi+pi+_c2_1e3": 6.000000000000002,
+        "pi+pi0_c2_1e3": 8.88,
+        "pi0pi0_c2_1e3": 3.1200000000000045,
+        "singlet_c2_1e3": 4.453333333333351
+      },
+      "NP10_FitII": {
+        "L2_gt_0": true,
+        "all_tree_pos": true,
+        "octet_s_c2_1e3": -4.479999999999998,
+        "pi+pi+_c2_1e3": 5.92,
+        "pi+pi0_c2_1e3": 8.319999999999999,
+        "pi0pi0_c2_1e3": 3.5199999999999987,
+        "singlet_c2_1e3": 3.359999999999988
+      },
+      "NP10_IAMIII": {
+        "L2_gt_0": true,
+        "all_tree_pos": true,
+        "octet_s_c2_1e3": -2.706666666666666,
+        "pi+pi+_c2_1e3": 7.3599999999999985,
+        "pi+pi0_c2_1e3": 9.76,
+        "pi0pi0_c2_1e3": 4.959999999999999,
+        "singlet_c2_1e3": 4.266666666666655
+      }
+    },
+    "note": "Exact SU(3) O(p^4) forward elastic c_2 = (1/2) d^2 T/ds^2|_{t=0,u=-s} at mu=0.77 GeV; purely tree-level L_i^r combinations (in full massless EFT, IR chiral logs require evaluating at Euclidean s = i*s0, giving finite IR-regulated positivity moments).",
+    "tree_c2_formulas_L0_zero": {
+      "1_direct": "4*(54*L1 + 33*L2 + 23*L3)/3",
+      "27_direct": "4*(2*L1 + 3*L2 + L3)",
+      "8s_direct": "2*(12*L1 + 18*L2 + 11*L3)/3",
+      "pi+pi+": "4*(2*L1 + 3*L2 + L3)",
+      "pi+pi0": "8*L2",
+      "pi0pi0": "8*(2*L1 + 2*L2 + L3)"
+    }
+  },
+  "schema": "pc-12441/t3-v1",
+  "su3_crossing_matrix": {
+    "C_st": [
+      [
+        "1/8",
+        "1",
+        "1",
+        "5/2",
+        "27/8"
+      ],
+      [
+        "1/8",
+        "-3/10",
+        "1/2",
+        "-1",
+        "27/40"
+      ],
+      [
+        "1/8",
+        "1/2",
+        "1/2",
+        "0",
+        "-9/8"
+      ],
+      [
+        "1/8",
+        "-2/5",
+        "0",
+        "1/2",
+        "-9/40"
+      ],
+      [
+        "1/8",
+        "1/5",
+        "-1/3",
+        "-1/6",
+        "7/40"
+      ]
+    ],
+    "C_st_maps_LO_T2_exactly": true,
+    "C_st_squared_is_I": true,
+    "C_su": [
+      [
+        "1/8",
+        "1",
+        "-1",
+        "-5/2",
+        "27/8"
+      ],
+      [
+        "1/8",
+        "-3/10",
+        "-1/2",
+        "1",
+        "27/40"
+      ],
+      [
+        "-1/8",
+        "-1/2",
+        "1/2",
+        "0",
+        "9/8"
+      ],
+      [
+        "-1/8",
+        "2/5",
+        "0",
+        "1/2",
+        "9/40"
+      ],
+      [
+        "1/8",
+        "1/5",
+        "1/3",
+        "1/6",
+        "7/40"
+      ]
+    ],
+    "C_su2_squared_is_I": true,
+    "C_su_equals_P_Cst_P": true,
+    "dim_weighted_symmetric": true,
+    "dims": [
+      1,
+      8,
+      8,
+      20,
+      27
+    ],
+    "names": [
+      "1",
+      "8_s",
+      "8_a",
+      "10+10bar",
+      "27"
+    ],
+    "row_sums_8_0_0_0_0": true
+  }
+}

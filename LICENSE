@@ -1,0 +1,15 @@
+Apache License 2.0 (for code) and CC BY 4.0 (for text and data)
+
+Code in this repository (scripts/, cpp/, tests/, verify.sh) is licensed under
+the Apache License, Version 2.0. You may obtain a copy of the License at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Text, derivations, documentation, and generated data (README.md, proof.md,
+log.md, data/, figures/, trace/) are licensed under Creative Commons
+Attribution 4.0 International (CC BY 4.0):
+
+    https://creativecommons.org/licenses/by/4.0/
+
+No third-party PDFs, LaTeX sources, or restricted datasets are redistributed
+in this repository.

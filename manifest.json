@@ -1,0 +1,98 @@
+{
+  "files": {
+    "LICENSE": {
+      "bytes": 601,
+      "sha256": "126d67c5de7ca6d5ba491012c1b22293c69df972969a4bf4640e0acff39b4d72"
+    },
+    "README.md": {
+      "bytes": 9858,
+      "sha256": "b528b31a91ae391530c2b00c3de1aa8e380b45027ede10bdd3570d1b0e45c949"
+    },
+    "cpp/crosscheck.cpp": {
+      "bytes": 19037,
+      "sha256": "405647d3a333851d995b83a13c302013c8b020f2757a196e43c8003157d22d89"
+    },
+    "data/audit_report.json": {
+      "bytes": 13049,
+      "sha256": "4d5488f0fc5aa21f0b05c5a2b0e86094dabe19ca61f36104e3ee41d053528112"
+    },
+    "data/hpc_pivot_audit.json": {
+      "bytes": 1855,
+      "sha256": "280f7e0dbe69b91e9969b221fa30bc99155049a267d497dff6a4733b58251b5f"
+    },
+    "data/results_t1.json": {
+      "bytes": 21781,
+      "sha256": "452953479b3002165d8a59c0ab04e54f7154b5826f659d338498f5252668451b"
+    },
+    "data/results_t2.json": {
+      "bytes": 90823,
+      "sha256": "3dfe94455ea4f566dbefcccd65d3559ea23d60100ab1b2742d7cab38aee4e60c"
+    },
+    "data/results_t3.json": {
+      "bytes": 16115,
+      "sha256": "5bb0d51052763bde05b5244e62e382ea90a4a869b8f4ac4b3895b438d7fdd1d1"
+    },
+    "figures/fig1_su3_1l_2l_poles.png": {
+      "bytes": 127785,
+      "sha256": "9ad7ffcbebdaba643302da1a149521c3721289833eae28ae875fc3c3edf127ae"
+    },
+    "figures/fig2_large_nf_conformal_trend.png": {
+      "bytes": 165241,
+      "sha256": "d1e8de78cef376edef10839fb36cda31b89cbaeb433015bb2c81dbb1a9a40da4"
+    },
+    "figures/fig3_dispersion_dchpt_bounds.png": {
+      "bytes": 153123,
+      "sha256": "0cd314a9aa0288134df9a6dc1b4a1bb960f05e33d986b21b32030c33aeb5c312"
+    },
+    "log.md": {
+      "bytes": 7863,
+      "sha256": "f033556cf558b613549f4d8718825a7b7c4ce485506c8af43b31caa821321d1f"
+    },
+    "proof.md": {
+      "bytes": 20102,
+      "sha256": "a1dce0bafd70fd63c15c97c19a22c91da25e2ba441e87a38110590109ffb2278"
+    },
+    "scripts/build_manifest.py": {
+      "bytes": 2680,
+      "sha256": "ef04efa325dc200ffc899ca720548f84f01006482ddf477281e932362306e2d4"
+    },
+    "scripts/check_hygiene.py": {
+      "bytes": 4273,
+      "sha256": "1cf2cee7fa8e765c5580e2051258620227f15a9b39d73787a78e30c0d1553639"
+    },
+    "scripts/make_figures.py": {
+      "bytes": 8460,
+      "sha256": "79e45f8179fc60900079b5a33198e5652cfaa65200b63b3ad13a05f3bdfcfc7c"
+    },
+    "scripts/t1_nnlo_sun_algebra.py": {
+      "bytes": 29225,
+      "sha256": "ce83f02e7fd3e33a59122d03c0acefe3a3e6eaf2ffe7553f98673b3f10ad05ac"
+    },
+    "scripts/t2_arb_twoloop_poles.py": {
+      "bytes": 47555,
+      "sha256": "a30105dbfda0d3ac40ed42339e2d57f7146ceb0037a33967512c6f65afb60b07"
+    },
+    "scripts/t3_chiral_dispersion_and_dilaton.py": {
+      "bytes": 57809,
+      "sha256": "cee900220b55c818c270f9653da37baaeca262ee1ff1e7a8e03290afcced9807"
+    },
+    "scripts/t4_audit_and_forensics.py": {
+      "bytes": 15142,
+      "sha256": "7a2508a313c1f2479575cfdeec5d35db0286cdbe8931b4f8fcc9d4859af6bc0a"
+    },
+    "tests/tamper_suite.py": {
+      "bytes": 11516,
+      "sha256": "9bd694801cc300e3edc888c74ea9040aaaf7ef7c1dc8e4f2502b2f4d04f702ed"
+    },
+    "trace/events.jsonl": {
+      "bytes": 3888,
+      "sha256": "31dc85c0a8c30ecbd80688b17c6a5fac5916c25d7047e9f3019dfba5df371586"
+    },
+    "verify.sh": {
+      "bytes": 1947,
+      "sha256": "bccef220ba479ff122efd2fe905be0c9fb68f57e60529f8ff29d8b935487ef7c"
+    }
+  },
+  "n_files": 23,
+  "schema": "pc-12441/manifest-v1"
+}
