@@ -66,17 +66,16 @@ def main() -> None:
     ax.scatter([400.0], [-250.0], marker="P", s=95, color="#8c564b", edgecolor="k", zorder=6,
                label="Oller-Oset (1999) N/D approx.: ~400-250i MeV")
 
-    # Add corrected single-pass & iterated S+P Roy-type Sheet-V pole points
-    for r in t3["dispersion_roy_type"]["iterated_self_consistent_SP_Roy"]:
+    # Add exact twice-subtracted (b_sub=0) iterated S+P Roy poles & cs3 S_M-scan uncertainty curves
+    for r in t3["dispersion_roy_type"]["iterated_exact_twice_subtracted_b0"]:
         if abs(r["Lambda_GeV"] - 1.5) < 1e-6:
-            lbl = f"Iterated S+P Roy {r['order']}L ($E_m=0.4$ GeV): {r['re_MeV']:.1f}{r['im_MeV']:+.1f}i MeV"
-            ax.scatter([r["re_MeV"]], [r["im_MeV"]], marker="v", s=82,
+            lbl = f"Iterated S+P Roy {r['order']}L ($b_{{\\mathrm{{sub}}}}=0$): {r['re_MeV']:.1f}{r['im_MeV']:+.1f}i MeV"
+            ax.scatter([r["re_MeV"]], [r["im_MeV"]], marker="v", s=92,
                        color="#17becf" if r["order"] == 1 else "#e377c2", edgecolor="k", zorder=6, label=lbl)
-    for r in t3["dispersion_roy_type"]["single_pass_IAM_driven_Roy_type"]:
-        if abs(r["Lambda_GeV"] - 1.5) < 1e-6 and r["order"] == 2:
-            lbl = f"Single-pass Roy-IAM 2L: {r['re_MeV']:.1f}{r['im_MeV']:+.1f}i MeV"
-            ax.scatter([r["re_MeV"]], [r["im_MeV"]], marker="^", s=68,
-                       color="#bcbd22", edgecolor="k", zorder=6, label=lbl)
+    for ord_, col, lbl_s in [(1, "#17becf", r"1L cs3 ($S_M$ fit scan)"), (2, "#e377c2", r"2L cs3 ($S_M$ fit scan)")]:
+        pts_cs = [r for r in t3["dispersion_roy_type"]["iterated_cs3_IAM_fitted_SM_scan"] if r["order"] == ord_]
+        ax.plot([r["re_MeV"] for r in pts_cs], [r["im_MeV"] for r in pts_cs],
+                marker=".", ls="-", lw=1.5, color=col, alpha=0.85, zorder=5, label=lbl_s)
 
     # Certified all-8-sheet pole-free disk for BE14 2L
     R8 = t2["origin_disks"]["BE14_F71_2L_C"]["all_8_sheets_pole_free_R_MeV"]

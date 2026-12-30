@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""34 adversarial math, physics, schema, and SHA-256 manifest tamper tests for PC-12441.
+"""38 adversarial math, physics, schema, and SHA-256 manifest tamper tests for PC-12441.
 
 Every test constructs an isolated temporary copy (or in-memory mutation) and verifies that
 our validation gates REJECT the tampered artifact. Zero mutations touch the working repo.
@@ -103,14 +103,24 @@ def _validate_t3(d: dict) -> None:
     assert kd["exact_LO_subtraction_matches_T2"] is True
     assert kd["u_over_t_ratios"] == {"k_00": 1, "k_01": -1, "k_10": -1, "k_11": 1}
     assert all(v["rel_err"] < 1e-6 for v in kd["exact_1L_ChPT_5ch_verify_L2_1e6"].values())
+    cs_sub = dr["crossing_symmetric_O_p4_subtraction_subspace"]
+    assert cs_sub["rank"] == 3
+    assert cs_sub["nullspace_constraints_Nb_eq_0"] == [[1, -5, -4, 20, 0], [-1, -4, -16, 0, 9]]
     sp_runs = dr["single_pass_IAM_driven_Roy_type"]
     assert len(sp_runs) == 6
     assert all(r["iterated"] is False and r["self_consistent"] is False for r in sp_runs)
-    assert all(r["residual"] < 1e-12 for r in sp_runs)
-    it_runs = dr["iterated_self_consistent_SP_Roy"]
-    assert len(it_runs) == 6
-    assert all(r["iterated"] is True and r["self_consistent"] is True for r in it_runs)
-    assert all(r["max_fixed_point_residual"] < 1e-11 and r["pole_residual"] < 1e-12 for r in it_runs)
+    assert all(r["pole_bsub_zero_residual"] < 1e-12 and r["pole_bsub_zero_crossing_viol_Nb"] == 0.0 for r in sp_runs)
+    assert all(r["cs3_IAM_fitted_S_M_m0p04"]["fitted_to_IAM"] is True and r["cs3_IAM_fitted_S_M_m0p04"]["independent_of_IAM"] is False for r in sp_runs)
+    assert all(r["cs3_IAM_fitted_S_M_m0p04"]["crossing_viol_Nb_norm"] < 1e-12 for r in sp_runs)
+    b0_runs = dr["iterated_exact_twice_subtracted_b0"]
+    assert len(b0_runs) == 6
+    assert all(r["iterated"] is True and r["self_consistent"] is True and r["fitted_to_IAM"] is False for r in b0_runs)
+    assert all(r["crossing_viol_Nb_norm"] == 0.0 and r["max_fixed_point_residual"] < 1e-11 and r["pole_residual"] < 1e-12 for r in b0_runs)
+    cs3_runs = dr["iterated_cs3_IAM_fitted_SM_scan"]
+    assert len(cs3_runs) == 10
+    assert all(r["fitted_to_IAM"] is True and r["independent_of_IAM"] is False and r["crossing_viol_Nb_norm"] < 1e-12 for r in cs3_runs)
+    w_runs = dr["withdrawn_indep5_crossing_violation_audit"]
+    assert len(w_runs) == 4 and all(r["withdrawn"] is True and r["crossing_viol_Nb_norm"] > 1.0 for r in w_runs)
     dc = d["dilaton_chpt"]
     assert abs(dc["su3_FD_over_F0_crit_singlet_signflip"] - (7.0 / 3.0) ** 0.5) < 1e-10
     assert dc["su3_FD_over_F0_crit_27_repulsive"] == 1.0
@@ -191,12 +201,18 @@ def main() -> None:
     def m31(): x = copy.deepcopy(t3); x["dispersion_roy_type"]["SP_Roy_kernel_derivation"]["residue_1_over_sp_plus_t_cancels_identically"] = False; _validate_t3(x)
     def m32(): x = copy.deepcopy(t3); x["dispersion_roy_type"]["SP_Roy_kernel_derivation"]["u_over_t_ratios"]["k_01"] = 1; _validate_t3(x)
     def m33(): x = copy.deepcopy(t3); x["dispersion_roy_type"]["single_pass_IAM_driven_Roy_type"][0]["self_consistent"] = True; _validate_t3(x)
-    def m34(): x = copy.deepcopy(t3); x["dispersion_roy_type"]["iterated_self_consistent_SP_Roy"][0]["max_fixed_point_residual"] = 1e-3; _validate_t3(x)
+    def m34(): x = copy.deepcopy(t3); x["dispersion_roy_type"]["iterated_exact_twice_subtracted_b0"][0]["max_fixed_point_residual"] = 1e-3; _validate_t3(x)
+    def m35(): x = copy.deepcopy(t3); x["dispersion_roy_type"]["crossing_symmetric_O_p4_subtraction_subspace"]["rank"] = 5; _validate_t3(x)
+    def m36(): x = copy.deepcopy(t3); x["dispersion_roy_type"]["iterated_exact_twice_subtracted_b0"][0]["crossing_viol_Nb_norm"] = 0.5; _validate_t3(x)
+    def m37(): x = copy.deepcopy(t3); x["dispersion_roy_type"]["iterated_cs3_IAM_fitted_SM_scan"][0]["independent_of_IAM"] = True; _validate_t3(x)
+    def m38(): x = copy.deepcopy(t3); x["dispersion_roy_type"]["withdrawn_indep5_crossing_violation_audit"][0]["withdrawn"] = False; _validate_t3(x)
     add("T3_crossing_sq_false", m19); add("T3_1L_roy_err_high", m20)
     add("T3_2L_disp_err_high", m21); add("T3_dchpt_wrong_crit_ratio", m22)
     add("T3_dilaton_pos_false", m23); add("T3_2512_chi2_wrong", m24)
     add("T3_roy_residue_cancel_false", m31); add("T3_roy_ut_ratio_wrong", m32)
     add("T3_single_pass_mislabeled_sc", m33); add("T3_iterated_roy_res_high", m34)
+    add("T3_cs_subspace_rank_wrong", m35); add("T3_b0_crossing_viol", m36)
+    add("T3_cs3_mislabeled_indep", m37); add("T3_indep5_not_withdrawn", m38)
 
     # Audit & HPC mutations (25..27)
     def m25(): x = copy.deepcopy(aud); x["checked_by_calculation"][0]["flagged"] = True; _validate_audit(x)

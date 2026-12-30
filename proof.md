@@ -151,37 +151,60 @@ $$k_{00}(z) = L z^2 - z + \tfrac{1}{2}, \qquad k_{01}(z) = L(3z^2 + 6z) - 3z - \
 $$k_{10}(z) = L(2z^3 + z^2) - 2z^2 - \tfrac{1}{6}, \qquad k_{11}(z) = L(6z^3 + 15z^2 + 6z) - 6z^2 - 12z - \tfrac{1}{2},$$
 all superconvergent as $O(1/z)$ with exact leading coefficients `(1/3, -2, -1/6, +1/2)` (making the integrand $O(S^2/s'^3)$). Because exact 1-loop $SU(3)$ ChPT has only $S$- and $P$-wave imaginary parts, the 5-channel system reproduces $t_4^R(S)/S^2 - t_4^R(S_0)/S_0^2$ at $\Lambda^2 = 10^6\,\mathrm{GeV}^2$ across **all five channels** to relative error `I: 7.96e-08`, `S: 8.52e-08`, `A: 9.97e-08`, `SA: 5.27e-75`, `SS: 1.47e-08` (Arb) and `max_rel = 9.972e-08` (independent ISO C++17).
 
-**Single-pass IAM-driven $S+P$ Roy-type continuation** (`iterated = false`, `self_consistent = false`; BE14, $F_0 = 71\,\mathrm{MeV}$, matched at $S_M = -(0.20\,\mathrm{GeV})^2$; above-threshold values evaluated via exact Sokhotski–Plemelj principal-value subtraction so $\operatorname{Im} t_{\mathrm{Roy}} = \operatorname{Im} t_{\mathrm{IAM}}$ identically):
+**Subtraction-constant crossing symmetry & round-2 withdrawal.** *(Addressing round-2 review comment `#issuecomment-8212141767`: our twice-subtracted derivation above contains **zero** $b_{\mathrm{sub}}^R S^2$ constants. Fitting five independent $b_{\mathrm{sub}}^R$ parameters to IAM at $S_M = -(0.20\,\mathrm{GeV})^2$ violated $SU(3)$ crossing symmetry, and the resulting poles shifted sharply with $S_M$ and $b_{\mathrm{sub}}$. Those round-1 `indep5` poles (`277.57 - 140.87i` and `271.38 - 136.03i MeV`) and any claim that they independently confirm or agree with the IAM pole coordinate are **explicitly withdrawn**.)*
 
-| Input | $\Lambda$ [GeV] | $b_{\mathrm{sub}}^{\mathbf{1}}$ [GeV$^{-4}$] | Pole [MeV] (matched $b$) | Pole [MeV] ($b = 0$) | IAM vs Roy $\mathbf{1}$ (`250/350/450`) | Unitarity deficit $\mathbf{1}$ (`250/350/450`) |
-|---|---:|---:|---:|---:|---:|---:|
-| 1L IAM | 1.2 | `3.621` | `278.14 - 144.44i` | `295.64 - 151.38i` | `0.01% / 0.16% / 0.34%` | `0.0001 / 0.0011 / 0.0010` |
-| 1L IAM | 1.5 | `3.535` | `278.14 - 144.44i` | `295.09 - 151.19i` | `0.01% / 0.16% / 0.34%` | `0.0001 / 0.0011 / 0.0010` |
-| 1L IAM | 2.0 | `3.480` | `278.14 - 144.44i` | `294.74 - 151.08i` | `0.01% / 0.16% / 0.34%` | `0.0001 / 0.0011 / 0.0010` |
-| 2L IAM | 1.2 | `14.237` | `261.71 - 140.04i` | `338.68 - 168.82i` | `4.06% / 12.03% / 34.55%` | `0.0196 / 0.1017 / 0.2878` |
-| 2L IAM | 1.5 | `14.196` | `261.71 - 140.05i` | `337.93 - 168.89i` | `4.06% / 12.02% / 34.54%` | `0.0196 / 0.1017 / 0.2877` |
-| 2L IAM | 2.0 | `14.192` | `261.71 - 140.05i` | `337.86 - 168.89i` | `4.06% / 12.02% / 34.54%` | `0.0196 / 0.1017 / 0.2877` |
+For a crossing-symmetric $\mathcal{O}(p^4)$ $SU(3)$ counterterm polynomial $\mathbf{T}_{4,\mathrm{ct}}(s,t,u;\delta L_1, \delta L_2, \delta L_3)$, the partial-wave $S^2$ coefficients $\mathbf{b} = (b^{\mathbf{1}}, b^{\mathbf{8}_s}, b^{\mathbf{8}_a}, b^{\mathbf{10}}, b^{\mathbf{27}})^T$ lie strictly in a **rank-3** subspace (`scripts/t3_chiral_dispersion_and_dilaton.py`, SymPy-verified):
+$$\pi F_0^4\,\mathbf{b} = \begin{pmatrix} 13/6 & 1 & 31/36 \\ 1/6 & 1/3 & 2/9 \\ -1/12 & 1/24 & -1/16 \\ -1/12 & 1/24 & 0 \\ 1/6 & 1/3 & 1/12 \end{pmatrix}\begin{pmatrix}\delta L_1 \\ \delta L_2 \\ \delta L_3\end{pmatrix},$$
+which enforces **two exact linear crossing constraints** $N\mathbf{b} = 0$:
+$$b^{\mathbf{1}} - 5 b^{\mathbf{8}_s} - 4 b^{\mathbf{8}_a} + 20 b^{\mathbf{10}} = 0, \qquad -b^{\mathbf{1}} - 4 b^{\mathbf{8}_s} - 16 b^{\mathbf{8}_a} + 9 b^{\mathbf{27}} = 0.$$
 
-At $\Lambda = 1.5\,\mathrm{GeV}$, the above-threshold IAM-vs-Roy relative mismatches (`250/350/450 MeV`) in the remaining active channels are: 1L `S: 0.74%/2.26%/5.99%`, `A: 3.04%/6.50%/8.99%`, `SS: 20.46%/54.42%/113.81%`; 2L `S: 3.85%/9.09%/17.98%`, `A: 4.32%/6.01%/5.54%`, `SS: 11.14%/32.12%/72.05%`. The much larger 2L singlet mismatch (`4.1%`–`34.5%`, $b_{\mathrm{sub}}^{\mathbf{1}} = 14.20\,\mathrm{GeV}^{-4}$) directly reflects the violation of analyticity by the standard 2L IAM Sheet-I ghost poles at $|E| \ge 469.28\,\mathrm{MeV}$.
+**Single-pass IAM-driven $S+P$ Roy-type continuation** (`iterated = false`, `self_consistent = false`; BE14, $F_0 = 71\,\mathrm{MeV}$, $\Lambda = 1.5\,\mathrm{GeV}$, exact Sokhotski–Plemelj PV above threshold so $\operatorname{Im} t_{\mathrm{Roy}} = \operatorname{Im} t_{\mathrm{IAM}}$):
+- **Exact twice-subtracted ($b_{\mathrm{sub}} \equiv 0$, zero fitted constants, $\|N\mathbf{b}\|_2 = 0$):**
+  - 1L: **`295.09 - 151.19i MeV`** (`295.64 - 151.38i` at $\Lambda=1.2$, `294.74 - 151.08i` at $\Lambda=2.0\,\mathrm{GeV}$); IAM-vs-Roy relative mismatch (`250/350/450 MeV`): `I: 2.48%/6.03%/14.32%`, `S: 4.33%/7.99%/13.26%`, `A: 1.72%/1.25%/0.68%`, `SS: 6.36%/7.88%/6.61%`.
+  - 2L: **`337.93 - 168.89i MeV`** (`338.68 - 168.82i` at $\Lambda=1.2$, `337.86 - 168.89i` at $\Lambda=2.0\,\mathrm{GeV}$); mismatch: `I: 6.47%/12.86%/26.08%`, `S: 6.74%/10.82%/15.30%`, `A: 3.14%/2.52%/1.28%`, `SS: 2.54%/0.67%/6.74%`.
+- **3-LEC crossing-symmetric `cs3` diagnostic (`fitted_to_IAM = true`, `independent_of_IAM = false`, $\|N\mathbf{b}\|_2 \le 1.3\times 10^{-14}$ at $S_M = -(0.20\,\mathrm{GeV})^2$):** 1L `277.83 - 144.30i MeV` (`I: 0.07%/0.02%/0.68%`, `S: 1.25%/3.29%/7.92%`, `A: 9.36%/16.80%/21.84%`, `SS: 17.46%/47.43%/100.31%`); 2L `261.58 - 139.97i MeV` (`I: 4.11%/12.13%/34.81%`, `S: 4.06%/9.49%/18.64%`, `A: 1.06%/2.28%/2.55%`, `SS: 9.20%/27.47%/62.78%`). By comparison, the withdrawn unconstrained 5-parameter fit had $\|N\mathbf{b}\|_2 = 26.36$ (1L) and $15.75$ (2L) GeV$^{-4}$.
 
-**Iterated self-consistent 5-channel $S+P$ Roy + elastic-unitarity solution** (`iterated = true`, `self_consistent = true`): To impose self-consistency directly, we parameterize $g_R(s) = \sin^2\delta_R(s)/s^2$ on Chebyshev–Lobatto nodes on $[0, E_m^2]$ with exact $C^0$ boundary pins $g_R(0) = (c_{2,R})^2$ and $g_R(E_m^2) = g_R^{\mathrm{IAM}}(E_m^2)$ (eliminating the logarithmic endpoint cusp), keep the UV tail $s' > E_m^2$ fixed to IAM input, and solve $\operatorname{Re} t_R^{\mathrm{Roy}}[\sin^2\delta](s_i) = \frac{1}{2}\sin 2\delta_R(s_i)$ across all 5 $SU(3)$ channels simultaneously via damped Newton / Levenberg–Marquardt (matching at $E_m = 0.40\,\mathrm{GeV}$ stays strictly below the 2L Sheet-I ghost poles):
+**Primary derivation-consistent iterated 5-channel $S+P$ Roy solution ($b_{\mathrm{sub}} \equiv 0$, zero fitted subtraction constants, $\|N\mathbf{b}\|_2 = 0$):** Solving $\operatorname{Re} t_R^{\mathrm{Roy}}[\sin^2\delta](s_i) = \frac{1}{2}\sin 2\delta_R(s_i)$ across all 5 channels simultaneously on $C^0$-matched Chebyshev–Lobatto nodes on $[0, E_m^2]$ with UV tail $s' > E_m^2$ held fixed to IAM input (scaled Levenberg–Marquardt + backtracking line search; $E_m = 0.40\,\mathrm{GeV}$ strictly below the 2L Sheet-I ghosts at $|E| \ge 469.28\,\mathrm{MeV}$):
 
-| UV tail | $\Lambda$ [GeV] | $E_m$ [GeV] | $M_{\mathrm{lo}}$ | Iter | $\|F\|_\infty$ | $b_{\mathrm{sub}}^{\mathbf{1}}$ [GeV$^{-4}$] | Sheet-V Pole [MeV] | Max off-grid def. (`250/350`) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1L IAM | 1.2 | 0.40 | 12 | 4 | `2.70e-13` | `4.711` | `277.57 - 140.88i` | `8.4e-5 / 5.8e-4` |
-| 1L IAM | 1.5 | 0.40 | 12 | 4 | `2.70e-13` | `4.623` | `277.57 - 140.87i` | `8.4e-5 / 5.8e-4` |
-| 1L IAM | 2.0 | 0.40 | 12 | 4 | `2.71e-13` | `4.569` | `277.57 - 140.88i` | `8.4e-5 / 5.8e-4` |
-| 2L IAM | 1.2 | 0.40 | 12 | 4 | `7.22e-16` | `10.591` | `271.38 - 136.03i` | `7.6e-5 / 5.2e-4` |
-| 2L IAM | 1.5 | 0.40 | 12 | 4 | `2.22e-16` | `10.551` | `271.38 - 136.03i` | `7.6e-5 / 5.2e-4` |
-| 2L IAM | 2.0 | 0.40 | 12 | 4 | `3.89e-16` | `10.547` | `271.38 - 136.03i` | `7.6e-5 / 5.2e-4` |
-| 1L IAM (sys) | 1.5 | 0.40 | 10 | 4 | `6.86e-14` | `4.488` | `278.00 - 140.73i` | `1.7e-4 / 1.0e-3` |
-| 2L IAM (sys) | 1.5 | 0.40 | 10 | 4 | `5.00e-16` | `10.484` | `271.54 - 136.03i` | `1.5e-4 / 9.0e-4` |
-| 1L IAM (sys) | 1.5 | 0.45 | 10 | 5 | `4.44e-16` | `4.342` | `279.46 - 139.89i` | `1.2e-4 / 6.0e-4` |
-| 2L IAM (sys) | 1.5 | 0.45 | 10 | 5 | `4.73e-13` | `10.396` | `273.64 - 133.32i` | `2.9e-4 / 2.1e-3` |
+| UV tail | $\Lambda$ [GeV] | $E_m$ [GeV] | $M_{\mathrm{lo}}$ | Iter | $\|F\|_\infty$ | Sheet-V Pole [MeV] | Max off-grid def. (`250/350`) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1L IAM | 1.2 | 0.40 | 12 | 4 | `6.11e-16` | `289.28 - 167.50i` | `7.0e-5 / 4.7e-4` |
+| 1L IAM | 1.5 | 0.40 | 12 | 4 | `2.22e-16` | `289.08 - 166.80i` | `7.0e-5 / 4.4e-4` |
+| 1L IAM | 2.0 | 0.40 | 12 | 4 | `2.78e-16` | `288.94 - 166.37i` | `6.0e-5 / 4.1e-4` |
+| 2L IAM | 1.2 | 0.40 | 12 | 4 | `1.67e-16` | `296.67 - 232.82i` | `3.0e-5 / 1.1e-4` |
+| 2L IAM | 1.5 | 0.40 | 12 | 4 | `6.11e-16` | `297.17 - 232.06i` | `3.0e-5 / 1.1e-4` |
+| 2L IAM | 2.0 | 0.40 | 12 | 4 | `2.22e-16` | `297.22 - 231.98i` | `3.0e-5 / 1.1e-4` |
+| 1L IAM (sys) | 1.5 | 0.40 | 10 | 4 | `3.89e-16` | `289.25 - 166.34i` | `1.3e-4 / 7.1e-4` |
+| 2L IAM (sys) | 1.5 | 0.40 | 10 | 4 | `3.89e-16` | `297.48 - 231.94i` | `8.0e-5 / 2.8e-4` |
+| 1L IAM (sys) | 1.5 | 0.45 | 10 | 40 | `1.52e-05` | `290.37 - 163.89i` | `1.1e-4 / 7.7e-4` |
+| 2L IAM (sys) | 1.5 | 0.45 | 10 | 6 | `3.33e-16` | `264.01 - 255.94i` | `1.8e-4 / 1.2e-3` |
 
-Notice the dramatic consistency improvement: iterating shifts the 2L pole from `261.71 - 140.05i` (single-pass) back to **`271.38 - 136.03i MeV`** (matching 2L IAM mass `271.81 MeV` to `0.4 MeV`), is cutoff-invariant to `< 0.01 MeV` across $\Lambda = 1.2\text{–}2.0\,\mathrm{GeV}$, shifts by `<= 0.43 MeV` between $M_{\mathrm{lo}} = 10$ and $12$, and shifts by `<= 2.3 MeV` in $\mathrm{Re}$ / `<= 2.7 MeV` in $\mathrm{Im}$ when moving $E_m = 0.40 \to 0.45\,\mathrm{GeV}$. Maximum phase shifts vs IAM at $E_m = 0.40\,\mathrm{GeV}$ remain small (`1L`: `I=0.013, S=0.014, A=0.019, SA=0.018, SS=0.185 rad`; `2L`: `I=0.073, S=0.032, A=0.011, SA=0.012, SS=0.098 rad`).
+*(Note: all primary $E_m = 0.40\,\mathrm{GeV}$ runs converge to $\|F\|_\infty \le 6.11\times 10^{-16}$ in 4 iterations and remain cutoff-stable to $\le 1.1\,\mathrm{MeV}$ across $\Lambda = 1.2\text{–}2.0\,\mathrm{GeV}$; the `2L` $b_{\mathrm{sub}} = 0$ pole sits much deeper in the complex plane at `297.17 - 232.06i MeV` and moves to `264.01 - 255.94i MeV` at $E_m = 0.45\,\mathrm{GeV}$, reflecting the approaching 2L IAM Sheet-I ghost poles and absent $\mathcal{O}(p^4)$ counterterms.)*
 
-*Honest caveat:* This is a truncated $S+P$ massless $SU(3)$ twice-subtracted Roy-type system (no $D$-wave or $4\pi/6\pi$ inelastic/Regge tails) with UV input $s' > E_m^2$ held fixed to IAM, not full coupled-channel Roy–Steiner equations with experimental/lattice high-energy input.
+**Crossing-symmetric 3-LEC (`cs3`) IAM-fitted subtraction scan** *(explicitly `fitted_to_IAM = true`, `independent_of_IAM = false`, $\|N\mathbf{b}\|_2 \le 3.5\times 10^{-14}$; $\Lambda = 1.5\,\mathrm{GeV}$, $E_m = 0.40\,\mathrm{GeV}$, $M_{\mathrm{lo}} = 12$)*:
+
+| Order | $E_M$ [GeV] ($S_M=-E_M^2$) | $\|F\|_\infty$ | $b_{\mathrm{sub}}^{\mathbf{1}}$ [GeV$^{-4}$] | $\|N\mathbf{b}\|_2$ | Sheet-V Pole [MeV] |
+|---:|---:|---:|---:|---:|---:|
+| 1L | `0.10` (`-0.0100`) | `1.22e-14` | `+3.960` | `8.88e-16` | `279.87 - 144.31i` |
+| 1L | `0.15` (`-0.0225`) | `1.87e-15` | `+2.376` | `1.19e-14` | `284.98 - 153.01i` |
+| 1L | `0.20` (`-0.0400`) | `7.98e-14` | `+4.856` | `1.51e-14` | `277.35 - 140.23i` |
+| 1L | `0.25` (`-0.0625`) | `2.36e-14` | `+4.972` | `3.97e-15` | `276.39 - 139.27i` |
+| 1L | `0.30` (`-0.0900`) | `2.89e-15` | `+7.142` | `1.64e-14` | `268.78 - 129.48i` |
+| 2L | `0.10` (`-0.0100`) | `8.33e-16` | `+9.704` | `2.64e-14` | `273.83 - 139.45i` |
+| 2L | `0.15` (`-0.0225`) | `4.44e-16` | `+7.968` | `3.45e-14` | `278.09 - 146.42i` |
+| 2L | `0.20` (`-0.0400`) | `8.88e-16` | `+10.655` | `1.33e-14` | `271.30 - 135.81i` |
+| 2L | `0.25` (`-0.0625`) | `5.55e-16` | `+11.416` | `1.90e-14` | `269.25 - 133.01i` |
+| 2L | `0.30` (`-0.0900`) | `2.40e-13` | `+15.841` | `1.00e-14` | `259.26 - 119.70i` |
+
+**Withdrawn round-1 `indep5` crossing-violation audit** *(reproduces the reviewer's `S_M` shift check verbatim)*:
+- 1L `E_M = 0.20`: `|Nb| = 18.46`, `b_1 = +4.623`, pole `277.57 - 140.87i`; `E_M = 0.30`: `|Nb| = 42.36`, `b_1 = +6.558`, pole `269.63 - 131.04i MeV`.
+- 2L `E_M = 0.20`: `|Nb| = 6.03`, `b_1 = +10.551`, pole `271.38 - 136.03i`; `E_M = 0.30`: `|Nb| = 65.38`, `b_1 = +14.470`, pole `260.89 - 122.39i MeV`.
+
+**Quoted subtraction-scheme uncertainty envelope (1L / 2L, BE14, $F_0 = 71\,\mathrm{MeV}$, $\Lambda = 1.5\,\mathrm{GeV}$, $E_m = 0.40\,\mathrm{GeV}$):**
+- **1L:** `cs3` ($E_M = 0.10\text{–}0.30\,\mathrm{GeV}$): $\mathrm{Re} \in [268.78, 284.98]$, $\mathrm{Im} \in [-153.01, -129.48]i\,\mathrm{MeV}$; **including $b_{\mathrm{sub}} = 0$:** $\mathrm{Re} \in [268.78, 289.08]$, $\mathrm{Im} \in [-166.80, -129.48]i\,\mathrm{MeV}$.
+- **2L:** `cs3` ($E_M = 0.10\text{–}0.30\,\mathrm{GeV}$): $\mathrm{Re} \in [259.26, 278.09]$, $\mathrm{Im} \in [-146.42, -119.70]i\,\mathrm{MeV}$; **including $b_{\mathrm{sub}} = 0$:** $\mathrm{Re} \in [259.26, 297.17]$, $\mathrm{Im} \in [-232.06, -119.70]i\,\mathrm{MeV}$.
+
+*Honest caveat:* This is a truncated $S+P$ massless $SU(3)$ twice-subtracted Roy-type system (no $D$-wave or $4\pi/6\pi$ inelastic/Regge tails) with UV input $s' > E_m^2$ and $C^0$ boundary pin held fixed to IAM. Because adding IAM-fitted $\mathcal{O}(s^2)$ counterterms induces a large subtraction-scheme uncertainty (and removing them leaves a much broader 2L pole), these Roy-type results provide a **crossing-kernel benchmark** and broad finite-pole consistency check — **not** an independent confirmation of the exact IAM pole coordinate.
 
 ### 4.4 LO + NLO Dilaton-ChPT ($\text{dChPT}$) & `2512.12315v2` Audit
 
@@ -217,4 +240,4 @@ Zero-dependency ISO C++17 (`g++ -std=c++17 -O2 -Wall -Wextra -Werror cpp/crossch
 - `sp_roy_5ch_rel = 9.972e-08`
 - `dchpt_crit_err = 2.168e-19`
 
-All `34/34` adversarial tamper tests (`tests/tamper_suite.py`) reject mutations across T1–T4 (including `S+P` Roy residue/ratio/self-consistency guards), manifest SHA-256 tampering, `python3 -O`, and `PYTHONOPTIMIZE=1`.
+All `38/38` adversarial tamper tests (`tests/tamper_suite.py`) reject mutations across T1–T4 (including `S+P` Roy residue/ratio/self-consistency, rank-3 crossing-symmetric subtraction subspace, `|Nb|=0`, `cs3` IAM-fit labeling, and `indep5` withdrawal guards), manifest SHA-256 tampering, `python3 -O`, and `PYTHONOPTIMIZE=1`.

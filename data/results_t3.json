@@ -326,959 +326,2039 @@
         "k_11": 1
       }
     },
+    "crossing_symmetric_O_p4_subtraction_subspace": {
+      "M_5x3_mapping_dL123_to_piF04_b": [
+        [
+          "13/6",
+          "1",
+          "31/36"
+        ],
+        [
+          "1/6",
+          "1/3",
+          "2/9"
+        ],
+        [
+          "-1/12",
+          "1/24",
+          "-1/16"
+        ],
+        [
+          "-1/12",
+          "1/24",
+          "0"
+        ],
+        [
+          "1/6",
+          "1/3",
+          "1/12"
+        ]
+      ],
+      "constraint_equations": [
+        "b_1 - 5 b_8s - 4 b_8a + 20 b_10 = 0",
+        "-b_1 - 4 b_8s - 16 b_8a + 9 b_27 = 0"
+      ],
+      "nullspace_constraints_Nb_eq_0": [
+        [
+          1,
+          -5,
+          -4,
+          20,
+          0
+        ],
+        [
+          -1,
+          -4,
+          -16,
+          0,
+          9
+        ]
+      ],
+      "rank": 3
+    },
     "exact_1L_Roy_identity_err_raw": 0.023647540889274253,
     "exact_1L_Roy_identity_err_with_UV_rem": 1.6527667699476434e-59,
     "exact_2L_doublelog_disp_err": 0.00030617678285464273,
     "exact_2L_doublelog_disp_rel_err": 8.496259945036761e-07,
-    "honest_caveat": "Truncated S+P massless SU(3) twice-subtracted Roy-type system (no D-wave or 4pi/6pi inelastic Regge tails). Single-pass entries plug IAM absorptive parts into the Roy integral once (iterated=False, self_consistent=False). Iterated entries solve elastic unitarity Re t_Roy[sin^2 delta] = (1/2) sin(2 delta) simultaneously across all 5 SU(3) channels on C^0-matched Chebyshev-Lobatto nodes on [0, E_match^2] (fixed-point residual < 1e-11), holding the UV tail s' > E_match^2 fixed to IAM input. Matching at E_match = 0.40 GeV stays strictly below the 2L IAM Sheet-I ghost poles (|E| >= 469.28 MeV).",
-    "iterated_SP_Roy_systematics": [
+    "honest_caveat": "Truncated S+P massless SU(3) twice-subtracted Roy-type system (no D-wave or 4pi/6pi inelastic Regge tails; UV tail s' > E_match^2 and C^0 pin fixed to IAM). Round-1 unconstrained 5-parameter b_sub^R poles are explicitly withdrawn because they violate the two exact SU(3) crossing constraints (|Nb| = 6.0 to 65.4 GeV^-4) and vary strongly with S_M. Primary iterated results use b_sub === 0 (zero fitted constants, |Nb| = 0); the 3-LEC crossing-symmetric cs3 counterterm (|Nb| < 1e-12) is explicitly fitted to IAM at S_M and exhibits a large S_M uncertainty, so NO independent agreement with the IAM pole coordinate is claimed.",
+    "iterated_b0_systematics": [
       {
+        "E_M_GeV": null,
         "E_match_GeV": 0.4,
         "Lambda_GeV": 1.5,
         "M_lo": 10,
+        "S_M_GeV2": null,
         "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
           "A": [
-            0.05017097735647739,
-            0.0880797172892347
+            0.006792391236291278,
+            7.361195188099678e-05
           ],
           "I": [
-            0.013215928477393692,
-            0.02088012495284421
+            0.07845188835954285,
+            0.0507065732239057
           ],
           "S": [
-            0.016486048233464085,
-            0.03213643576772771
+            0.06181441383607914,
+            0.07792092974392534
           ],
           "SS": [
-            0.18139687998756218,
-            0.5736880930579886
+            0.06958321311570233,
+            0.11553991079593819
           ]
         },
-        "b_sub_I_GeVm4": 4.48834033913964,
-        "im_MeV": -140.73026563043496,
+        "b_sub_GeVm4": {
+          "A": 0.0,
+          "I": 0.0,
+          "S": 0.0,
+          "SA": 0.0,
+          "SS": 0.0
+        },
+        "crossing_viol_Nb_norm": 0.0,
+        "fitted_to_IAM": false,
+        "im_MeV": -166.34189083143605,
+        "independent_of_IAM": false,
         "iterated": true,
-        "label": "BE14_F71_1L_iterated_SP_Roy",
+        "label": "BE14_F71_1L_iterated_SP_Roy_zero",
         "max_abs_delta_shift_rad_vs_IAM": {
-          "A": 0.018900616387980185,
-          "I": 0.02265747365716342,
-          "S": 0.01326868612527099,
-          "SA": 0.017980974799977144,
-          "SS": 0.17768694748619976
-        },
-        "max_fixed_point_residual": 6.857838949492212e-14,
-        "max_offgrid_unitarity_deficit": {
-          "250MeV": 0.00016994839501793119,
-          "350MeV": 0.0010413534800827956
-        },
-        "n_iter": 4,
-        "order": 1,
-        "pole_residual": 5.551115123125783e-16,
-        "re_MeV": 277.9970445162151,
-        "self_consistent": true
-      },
-      {
-        "E_match_GeV": 0.4,
-        "Lambda_GeV": 1.5,
-        "M_lo": 10,
-        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
-          "A": [
-            0.024717834257323427,
-            0.03570048331633163
-          ],
-          "I": [
-            0.08224320178150084,
-            0.07864678694818612
-          ],
-          "S": [
-            0.04539854428378375,
-            0.07352132219160387
-          ],
-          "SS": [
-            0.08312954676797074,
-            0.2946707285223272
-          ]
-        },
-        "b_sub_I_GeVm4": 10.484008783423729,
-        "im_MeV": -136.02942815784868,
-        "iterated": true,
-        "label": "BE14_F71_2L_iterated_SP_Roy",
-        "max_abs_delta_shift_rad_vs_IAM": {
-          "A": 0.011379178407548152,
-          "I": 0.07346558415128113,
-          "S": 0.032164422519545655,
-          "SA": 0.011581055311334777,
-          "SS": 0.09319205246806214
-        },
-        "max_fixed_point_residual": 4.996003610813204e-16,
-        "max_offgrid_unitarity_deficit": {
-          "250MeV": 0.00014647118303853963,
-          "350MeV": 0.0009034424616196132
-        },
-        "n_iter": 4,
-        "order": 2,
-        "pole_residual": 4.577566798522237e-16,
-        "re_MeV": 271.535132529564,
-        "self_consistent": true
-      },
-      {
-        "E_match_GeV": 0.45,
-        "Lambda_GeV": 1.5,
-        "M_lo": 10,
-        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
-          "A": [
-            0.0608286643380657,
-            0.11425083530486986
-          ],
-          "I": [
-            0.01754796006900247,
-            0.03632313656813147
-          ],
-          "S": [
-            0.018293509758417446,
-            0.042361737310975596
-          ],
-          "SS": [
-            0.16685836773642115,
-            0.5047952236814693
-          ]
-        },
-        "b_sub_I_GeVm4": 4.341643128525469,
-        "im_MeV": -139.88787738182734,
-        "iterated": true,
-        "label": "BE14_F71_1L_iterated_SP_Roy",
-        "max_abs_delta_shift_rad_vs_IAM": {
-          "A": 0.03229295616251132,
-          "I": 0.040892321120932884,
-          "S": 0.023073570275312205,
-          "SA": 0.03194188595924821,
-          "SS": 0.2762729326976407
-        },
-        "max_fixed_point_residual": 4.440892098500626e-16,
-        "max_offgrid_unitarity_deficit": {
-          "250MeV": 0.00011903345200925397,
-          "350MeV": 0.0005982769081374593
-        },
-        "n_iter": 5,
-        "order": 1,
-        "pole_residual": 2.482534153247273e-16,
-        "re_MeV": 279.4582913494519,
-        "self_consistent": true
-      },
-      {
-        "E_match_GeV": 0.45,
-        "Lambda_GeV": 1.5,
-        "M_lo": 10,
-        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
-          "A": [
-            0.010848896597393064,
-            0.02230295007120424
-          ],
-          "I": [
-            0.09998894941482481,
-            0.12418481002883915
-          ],
-          "S": [
-            0.05590610012012206,
-            0.1101043112976973
-          ],
-          "SS": [
-            0.0586051102754602,
-            0.19755122575197945
-          ]
-        },
-        "b_sub_I_GeVm4": 10.395721099022705,
-        "im_MeV": -133.32220781438707,
-        "iterated": true,
-        "label": "BE14_F71_2L_iterated_SP_Roy",
-        "max_abs_delta_shift_rad_vs_IAM": {
-          "A": 0.1327117000486615,
-          "I": 0.10316940900840899,
-          "S": 0.05909699817163627,
-          "SA": 0.021518444977389684,
-          "SS": 0.12643586080056252
-        },
-        "max_fixed_point_residual": 4.728717417634698e-13,
-        "max_offgrid_unitarity_deficit": {
-          "250MeV": 0.0002939378178205554,
-          "350MeV": 0.002070303919727179
-        },
-        "n_iter": 5,
-        "order": 2,
-        "pole_residual": 4.965068306494546e-16,
-        "re_MeV": 273.6439809643188,
-        "self_consistent": true
-      }
-    ],
-    "iterated_self_consistent_SP_Roy": [
-      {
-        "E_match_GeV": 0.4,
-        "Lambda_GeV": 1.2,
-        "M_lo": 12,
-        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
-          "A": [
-            0.050318368116546885,
-            0.09044528922429261
-          ],
-          "I": [
-            0.012160069368145546,
-            0.01442987602935712
-          ],
-          "S": [
-            0.017053861125599572,
-            0.03316235483024683
-          ],
-          "SS": [
-            0.18487388385611933,
-            0.5570090596409863
-          ]
-        },
-        "b_sub_I_GeVm4": 4.710653226935207,
-        "im_MeV": -140.8752440918729,
-        "iterated": true,
-        "label": "BE14_F71_1L_iterated_SP_Roy",
-        "max_abs_delta_shift_rad_vs_IAM": {
-          "A": 0.018952864688219356,
-          "I": 0.013138105826824065,
-          "S": 0.013720195343602248,
-          "SA": 0.018146374970788155,
-          "SS": 0.18449701385854175
-        },
-        "max_fixed_point_residual": 2.6958296706069973e-13,
-        "max_offgrid_unitarity_deficit": {
-          "250MeV": 8.41449497739873e-05,
-          "350MeV": 0.0005803506493367869
-        },
-        "n_iter": 4,
-        "order": 1,
-        "pole_residual": 7.447602459741819e-16,
-        "re_MeV": 277.568633234179,
-        "self_consistent": true
-      },
-      {
-        "E_match_GeV": 0.4,
-        "Lambda_GeV": 1.5,
-        "M_lo": 12,
-        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
-          "A": [
-            0.050333044858073925,
-            0.0904786304993393
-          ],
-          "I": [
-            0.012161503590432134,
-            0.014436936000463054
-          ],
-          "S": [
-            0.017118609153582466,
-            0.03330377546603121
-          ],
-          "SS": [
-            0.1848962883852232,
-            0.5571278384765016
-          ]
-        },
-        "b_sub_I_GeVm4": 4.6232596278674265,
-        "im_MeV": -140.87490819577476,
-        "iterated": true,
-        "label": "BE14_F71_1L_iterated_SP_Roy",
-        "max_abs_delta_shift_rad_vs_IAM": {
-          "A": 0.018960743502576344,
-          "I": 0.013144461996564605,
-          "S": 0.013779746008420746,
-          "SA": 0.01813342772590624,
-          "SS": 0.18453592191239845
-        },
-        "max_fixed_point_residual": 2.7030808147365804e-13,
-        "max_offgrid_unitarity_deficit": {
-          "250MeV": 8.413231593705668e-05,
-          "350MeV": 0.000580262397448383
-        },
-        "n_iter": 4,
-        "order": 1,
-        "pole_residual": 5.978733960281817e-16,
-        "re_MeV": 277.57064076895875,
-        "self_consistent": true
-      },
-      {
-        "E_match_GeV": 0.4,
-        "Lambda_GeV": 2.0,
-        "M_lo": 12,
-        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
-          "A": [
-            0.05032971796957615,
-            0.09047118247936747
-          ],
-          "I": [
-            0.012150959622258702,
-            0.014426567651895515
-          ],
-          "S": [
-            0.01713352375274826,
-            0.0333355499863312
-          ],
-          "SS": [
-            0.18491626763661306,
-            0.5572155642766174
-          ]
-        },
-        "b_sub_I_GeVm4": 4.568556189514787,
-        "im_MeV": -140.87786540000968,
-        "iterated": true,
-        "label": "BE14_F71_1L_iterated_SP_Roy",
-        "max_abs_delta_shift_rad_vs_IAM": {
-          "A": 0.018959069554982416,
-          "I": 0.013134800548233239,
-          "S": 0.013793066724961556,
-          "SA": 0.01812847869298985,
-          "SS": 0.1845625538580178
-        },
-        "max_fixed_point_residual": 2.709620722241013e-13,
-        "max_offgrid_unitarity_deficit": {
-          "250MeV": 8.412347817154681e-05,
-          "350MeV": 0.0005802016530416405
-        },
-        "n_iter": 4,
-        "order": 1,
-        "pole_residual": 3.1401849173675503e-16,
-        "re_MeV": 277.5706119187736,
-        "self_consistent": true
-      },
-      {
-        "E_match_GeV": 0.4,
-        "Lambda_GeV": 1.2,
-        "M_lo": 12,
-        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
-          "A": [
-            0.024033605997588046,
-            0.035228496515426894
-          ],
-          "I": [
-            0.08231748935500376,
-            0.07565531168848717
-          ],
-          "S": [
-            0.045794383935158126,
-            0.0745551197733833
-          ],
-          "SS": [
-            0.0861157604578493,
-            0.2785087331642613
-          ]
-        },
-        "b_sub_I_GeVm4": 10.591255776894467,
-        "im_MeV": -136.02502591466816,
-        "iterated": true,
-        "label": "BE14_F71_2L_iterated_SP_Roy",
-        "max_abs_delta_shift_rad_vs_IAM": {
-          "A": 0.011310685648332652,
-          "I": 0.07318543645636533,
-          "S": 0.0323675217178081,
-          "SA": 0.011747362633508888,
-          "SS": 0.09753122150275458
-        },
-        "max_fixed_point_residual": 7.216449660063518e-16,
-        "max_offgrid_unitarity_deficit": {
-          "250MeV": 7.55775056040485e-05,
-          "350MeV": 0.0005226068787358672
-        },
-        "n_iter": 4,
-        "order": 2,
-        "pole_residual": 6.753223014464259e-16,
-        "re_MeV": 271.38089404097906,
-        "self_consistent": true
-      },
-      {
-        "E_match_GeV": 0.4,
-        "Lambda_GeV": 1.5,
-        "M_lo": 12,
-        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
-          "A": [
-            0.02404055900555022,
-            0.03524067741187742
-          ],
-          "I": [
-            0.08229901409196282,
-            0.0756375056739865
-          ],
-          "S": [
-            0.04580751805818837,
-            0.07458101188244802
-          ],
-          "SS": [
-            0.08614443882469851,
-            0.2786342500564199
-          ]
-        },
-        "b_sub_I_GeVm4": 10.550900101902602,
-        "im_MeV": -136.0290298498187,
-        "iterated": true,
-        "label": "BE14_F71_2L_iterated_SP_Roy",
-        "max_abs_delta_shift_rad_vs_IAM": {
-          "A": 0.011314736082574661,
-          "I": 0.0731683226486951,
-          "S": 0.03237914641897088,
-          "SA": 0.011741566313314005,
-          "SS": 0.09757528145278792
-        },
-        "max_fixed_point_residual": 2.220446049250313e-16,
-        "max_offgrid_unitarity_deficit": {
-          "250MeV": 7.558867935568165e-05,
-          "350MeV": 0.0005226795341653264
-        },
-        "n_iter": 4,
-        "order": 2,
-        "pole_residual": 3.3306690738754696e-16,
-        "re_MeV": 271.3809244890722,
-        "self_consistent": true
-      },
-      {
-        "E_match_GeV": 0.4,
-        "Lambda_GeV": 2.0,
-        "M_lo": 12,
-        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
-          "A": [
-            0.024040026765052923,
-            0.03523984429501256
-          ],
-          "I": [
-            0.08229791346737161,
-            0.07563648315714824
-          ],
-          "S": [
-            0.045810406382459805,
-            0.07458662135398579
-          ],
-          "SS": [
-            0.08614495224787747,
-            0.27863670169526
-          ]
-        },
-        "b_sub_I_GeVm4": 10.546934835058714,
-        "im_MeV": -136.0292611236752,
-        "iterated": true,
-        "label": "BE14_F71_2L_iterated_SP_Roy",
-        "max_abs_delta_shift_rad_vs_IAM": {
-          "A": 0.011314463351877468,
-          "I": 0.07316733022301969,
-          "S": 0.03238165107514335,
-          "SA": 0.011740886282064334,
-          "SS": 0.09757617289676174
+          "A": 0.00047845610193311683,
+          "I": 0.05972443920357173,
+          "S": 0.030616923607224455,
+          "SA": 0.00328698435455439,
+          "SS": 0.03197121171961237
         },
         "max_fixed_point_residual": 3.885780586188048e-16,
         "max_offgrid_unitarity_deficit": {
-          "250MeV": 7.558890850031721e-05,
-          "350MeV": 0.0005226810135605595
+          "250MeV": 0.00012848181928094837,
+          "350MeV": 0.0007078935654517664
         },
+        "mode": "zero",
+        "n_iter": 4,
+        "order": 1,
+        "pole_residual": 9.485749680535094e-16,
+        "re_MeV": 289.2465584482987,
+        "self_consistent": true,
+        "withdrawn": false
+      },
+      {
+        "E_M_GeV": null,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.5,
+        "M_lo": 10,
+        "S_M_GeV2": null,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.05759426235603438,
+            0.04269366893248567
+          ],
+          "I": [
+            0.16202969944776446,
+            0.11472271597462244
+          ],
+          "S": [
+            0.10480743526955369,
+            0.11690446374752718
+          ],
+          "SS": [
+            0.041015479959376606,
+            0.04472629755390909
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": 0.0,
+          "I": 0.0,
+          "S": 0.0,
+          "SA": 0.0,
+          "SS": 0.0
+        },
+        "crossing_viol_Nb_norm": 0.0,
+        "fitted_to_IAM": false,
+        "im_MeV": -231.93612951069832,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_2L_iterated_SP_Roy_zero",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.01214162340214936,
+          "I": 0.11789114378370302,
+          "S": 0.0502790619735205,
+          "SA": 0.002165970563480668,
+          "SS": 0.0061902354087952915
+        },
+        "max_fixed_point_residual": 3.885780586188048e-16,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 8.285120628792608e-05,
+          "350MeV": 0.0002783916225982397
+        },
+        "mode": "zero",
         "n_iter": 4,
         "order": 2,
+        "pole_residual": 4.577566798522237e-16,
+        "re_MeV": 297.4752392006207,
+        "self_consistent": true,
+        "withdrawn": false
+      },
+      {
+        "E_M_GeV": null,
+        "E_match_GeV": 0.45,
+        "Lambda_GeV": 1.5,
+        "M_lo": 10,
+        "S_M_GeV2": null,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.0057872429915112635,
+            0.001580872823635279
+          ],
+          "I": [
+            0.06963900000783761,
+            0.0344612511525825
+          ],
+          "S": [
+            0.06668518227884103,
+            0.09703210315766828
+          ],
+          "SS": [
+            0.0676265859927205,
+            0.09883941227983063
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": 0.0,
+          "I": 0.0,
+          "S": 0.0,
+          "SA": 0.0,
+          "SS": 0.0
+        },
+        "crossing_viol_Nb_norm": 0.0,
+        "fitted_to_IAM": false,
+        "im_MeV": -163.89085048586088,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_1L_iterated_SP_Roy_zero",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.0012900191143483397,
+          "I": 0.10067531529819385,
+          "S": 0.04351899870932946,
+          "SA": 0.004762607573342023,
+          "SS": 0.04145627211988065
+        },
+        "max_fixed_point_residual": 1.5206230440295565e-05,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 0.00010787643393033938,
+          "350MeV": 0.0007739124421749233
+        },
+        "mode": "zero",
+        "n_iter": 40,
+        "order": 1,
+        "pole_residual": 4.002966042486721e-16,
+        "re_MeV": 290.3704729441971,
+        "self_consistent": true,
+        "withdrawn": false
+      },
+      {
+        "E_M_GeV": null,
+        "E_match_GeV": 0.45,
+        "Lambda_GeV": 1.5,
+        "M_lo": 10,
+        "S_M_GeV2": null,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.11036864849086392,
+            0.1504154614763112
+          ],
+          "I": [
+            0.22504213533181938,
+            0.224061340555724
+          ],
+          "S": [
+            0.13952835999738936,
+            0.18394505222465088
+          ],
+          "SS": [
+            0.03148507694265961,
+            0.02000311683058116
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": 0.0,
+          "I": 0.0,
+          "S": 0.0,
+          "SA": 0.0,
+          "SS": 0.0
+        },
+        "crossing_viol_Nb_norm": 0.0,
+        "fitted_to_IAM": false,
+        "im_MeV": -255.93576344549535,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_2L_iterated_SP_Roy_zero",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.10892640196293857,
+          "I": 0.19261182483336925,
+          "S": 0.08814859936945574,
+          "SA": 0.004037733451059792,
+          "SS": 0.015572737346865345
+        },
+        "max_fixed_point_residual": 3.3306690738754696e-16,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 0.00017801973268498882,
+          "350MeV": 0.0012168497568499081
+        },
+        "mode": "zero",
+        "n_iter": 6,
+        "order": 2,
+        "pole_residual": 3.927683650008203e-16,
+        "re_MeV": 264.00833057057304,
+        "self_consistent": true,
+        "withdrawn": false
+      }
+    ],
+    "iterated_cs3_IAM_fitted_SM_scan": [
+      {
+        "E_M_GeV": 0.1,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.5,
+        "M_lo": 12,
+        "S_M_GeV2": -0.010000000000000002,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.08599171902584124,
+            0.13986243764899553
+          ],
+          "I": [
+            0.0053846771683298935,
+            0.002681005216412651
+          ],
+          "S": [
+            0.011947048529634255,
+            0.02709709255075422
+          ],
+          "SS": [
+            0.13375677517237408,
+            0.4187355081475115
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": 1.6645465557315198,
+          "I": 3.960288861315256,
+          "S": 2.9452816616871864,
+          "SA": 0.8712152835023379,
+          "SS": 4.708240044418702
+        },
+        "crossing_viol_Nb_norm": 8.881784197001252e-16,
+        "fitted_to_IAM": true,
+        "im_MeV": -144.30884492074895,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_1L_iterated_SP_Roy_cs3",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.028595347415629552,
+          "I": 0.009261670944511025,
+          "S": 0.011429836021671802,
+          "SA": 0.017383820707278595,
+          "SS": 0.14863241647202238
+        },
+        "max_fixed_point_residual": 1.2212453270876722e-14,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 9.314087633490679e-05,
+          "350MeV": 0.0006380592760598953
+        },
+        "mode": "cs3",
+        "n_iter": 4,
+        "order": 1,
+        "pole_residual": 1.4217791915866692e-15,
+        "re_MeV": 279.8744793786415,
+        "self_consistent": true,
+        "withdrawn": false
+      },
+      {
+        "E_M_GeV": 0.15,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.5,
+        "M_lo": 12,
+        "S_M_GeV2": -0.0225,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.08605440087498561,
+            0.13816228091601612
+          ],
+          "I": [
+            0.0421293321312175,
+            0.02353536814403203
+          ],
+          "S": [
+            0.0005151344865188111,
+            0.010540522244547424
+          ],
+          "SS": [
+            0.11074955903161444,
+            0.360127122818229
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": 1.6049117459045574,
+          "I": 2.3760262303565085,
+          "S": 2.557340987018903,
+          "SA": 0.8415162844178115,
+          "SS": 4.253775345878337
+        },
+        "crossing_viol_Nb_norm": 1.1949218545369531e-14,
+        "fitted_to_IAM": true,
+        "im_MeV": -153.01104398273023,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_1L_iterated_SP_Roy_cs3",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.02817044434363572,
+          "I": 0.030167161135414622,
+          "S": 0.005162230941032742,
+          "SA": 0.01710498715552849,
+          "SS": 0.13262272034230999
+        },
+        "max_fixed_point_residual": 1.8665624601510444e-15,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 9.437645310044103e-05,
+          "350MeV": 0.0006450387512364902
+        },
+        "mode": "cs3",
+        "n_iter": 4,
+        "order": 1,
+        "pole_residual": 1.1957467920563633e-15,
+        "re_MeV": 284.98166362893295,
+        "self_consistent": true,
+        "withdrawn": false
+      },
+      {
+        "E_M_GeV": 0.2,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.5,
+        "M_lo": 12,
+        "S_M_GeV2": -0.04000000000000001,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.09366001235311039,
+            0.15199100596192897
+          ],
+          "I": [
+            0.01491397647610076,
+            0.016601189322880214
+          ],
+          "S": [
+            0.02426566669080496,
+            0.04389881073481734
+          ],
+          "SS": [
+            0.16074473539832412,
+            0.4892164261799144
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": 1.823267641523586,
+          "I": 4.8558279472119565,
+          "S": 3.3808818052141367,
+          "SA": 0.967082582247653,
+          "SS": 5.283515270271766
+        },
+        "crossing_viol_Nb_norm": 1.512513347095137e-14,
+        "fitted_to_IAM": true,
+        "im_MeV": -140.22749509907663,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_1L_iterated_SP_Roy_cs3",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.031024983697965386,
+          "I": 0.015472306805029312,
+          "S": 0.017929679107545504,
+          "SA": 0.019478758022293506,
+          "SS": 0.16713067881308832
+        },
+        "max_fixed_point_residual": 7.984498479052249e-14,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 8.945143229298607e-05,
+          "350MeV": 0.0006148388947055106
+        },
+        "mode": "cs3",
+        "n_iter": 4,
+        "order": 1,
+        "pole_residual": 8.671119018262734e-16,
+        "re_MeV": 277.34604899775206,
+        "self_consistent": true,
+        "withdrawn": false
+      },
+      {
+        "E_M_GeV": 0.25,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.5,
+        "M_lo": 12,
+        "S_M_GeV2": -0.0625,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.07318764436612969,
+            0.12334855144867085
+          ],
+          "I": [
+            0.021415663643042076,
+            0.020377087687542685
+          ],
+          "S": [
+            0.034169597801913955,
+            0.05677878861095345
+          ],
+          "SS": [
+            0.14436185491413137,
+            0.4449937843545717
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": 1.528336649044669,
+          "I": 4.972404603170574,
+          "S": 3.663191420203364,
+          "SA": 0.9728449547012459,
+          "SS": 4.897617407633193
+        },
+        "crossing_viol_Nb_norm": 3.972054645195637e-15,
+        "fitted_to_IAM": true,
+        "im_MeV": -139.26630504335463,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_1L_iterated_SP_Roy_cs3",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.025451375906751755,
+          "I": 0.01999049836385569,
+          "S": 0.02286139034496154,
+          "SA": 0.019661622028706877,
+          "SS": 0.15550913210421996
+        },
+        "max_fixed_point_residual": 2.3640811530611927e-14,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 9.201631038594643e-05,
+          "350MeV": 0.0006311893954808962
+        },
+        "mode": "cs3",
+        "n_iter": 4,
+        "order": 1,
+        "pole_residual": 4.965068306494546e-16,
+        "re_MeV": 276.38948354540963,
+        "self_consistent": true,
+        "withdrawn": false
+      },
+      {
+        "E_M_GeV": 0.3,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.5,
+        "M_lo": 12,
+        "S_M_GeV2": -0.09,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.007305595086754466,
+            0.03245477355057485
+          ],
+          "I": [
+            0.08757057924456536,
+            0.060242167447118536
+          ],
+          "S": [
+            0.08139936691786472,
+            0.1171584410250071
+          ],
+          "SS": [
+            0.11861578499601519,
+            0.3712115119314278
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": 0.6408364381353843,
+          "I": 7.1417077448063075,
+          "S": 5.0236494379794365,
+          "SA": 1.02699425988162,
+          "SS": 4.165520945210021
+        },
+        "crossing_viol_Nb_norm": 1.637720085286689e-14,
+        "fitted_to_IAM": true,
+        "im_MeV": -129.48083041975985,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_1L_iterated_SP_Roy_cs3",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.007583493425130816,
+          "I": 0.06717221189965161,
+          "S": 0.04580171327564808,
+          "SA": 0.020593991879087427,
+          "SS": 0.13483067977186697
+        },
+        "max_fixed_point_residual": 2.886579864025407e-15,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 9.4179557501896e-05,
+          "350MeV": 0.0006446786718361224
+        },
+        "mode": "cs3",
+        "n_iter": 4,
+        "order": 1,
+        "pole_residual": 1.1801832636420706e-15,
+        "re_MeV": 268.78373180937945,
+        "self_consistent": true,
+        "withdrawn": false
+      },
+      {
+        "E_M_GeV": 0.1,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.5,
+        "M_lo": 12,
+        "S_M_GeV2": -0.010000000000000002,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.00779307591305809,
+            0.018651258062512884
+          ],
+          "I": [
+            0.05962947206704946,
+            0.06095455759285436
+          ],
+          "S": [
+            0.030310109645146032,
+            0.05577353087771728
+          ],
+          "SS": [
+            0.05990599699192157,
+            0.20830177535739058
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": -0.5961548509053056,
+          "I": 9.70436881288677,
+          "S": 4.321072121586683,
+          "SA": 0.475818619571272,
+          "SS": 1.938908853860955
+        },
+        "crossing_viol_Nb_norm": 2.6407442894293542e-14,
+        "fitted_to_IAM": true,
+        "im_MeV": -139.45235758652575,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_2L_iterated_SP_Roy_cs3",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.0062827128843235824,
+          "I": 0.057289690501005186,
+          "S": 0.024650734396852836,
+          "SA": 0.012125548628220198,
+          "SS": 0.07716312642957511
+        },
+        "max_fixed_point_residual": 8.326672684688674e-16,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 6.886255201922573e-05,
+          "350MeV": 0.0004767266392982014
+        },
+        "mode": "cs3",
+        "n_iter": 4,
+        "order": 2,
+        "pole_residual": 4.577566798522237e-16,
+        "re_MeV": 273.8340402002856,
+        "self_consistent": true,
+        "withdrawn": false
+      },
+      {
+        "E_M_GeV": 0.15,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.5,
+        "M_lo": 12,
+        "S_M_GeV2": -0.0225,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.015962362689715483,
+            0.028918801885648
+          ],
+          "I": [
+            0.02131237002646748,
+            0.03404255617194783
+          ],
+          "S": [
+            0.018433666450047365,
+            0.040999743239657466
+          ],
+          "SS": [
+            0.024977778415673745,
+            0.11804682312021968
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": -0.7884433184943174,
+          "I": 7.96795040094289,
+          "S": 3.9251924723060574,
+          "SA": 0.42521193433050786,
+          "SS": 1.2281807993620024
+        },
+        "crossing_viol_Nb_norm": 3.449061096984636e-14,
+        "fitted_to_IAM": true,
+        "im_MeV": -146.42327535028843,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_2L_iterated_SP_Roy_cs3",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.009489111176619158,
+          "I": 0.029561599882018008,
+          "S": 0.018533837456244595,
+          "SA": 0.011357237968451202,
+          "SS": 0.04935286660387349
+        },
+        "max_fixed_point_residual": 4.440892098500626e-16,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 5.232269151206337e-05,
+          "350MeV": 0.0003650903059758074
+        },
+        "mode": "cs3",
+        "n_iter": 4,
+        "order": 2,
+        "pole_residual": 5.661048867003676e-16,
+        "re_MeV": 278.0903532137553,
+        "self_consistent": true,
+        "withdrawn": false
+      },
+      {
+        "E_M_GeV": 0.2,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.5,
+        "M_lo": 12,
+        "S_M_GeV2": -0.04000000000000001,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.0113367409019027,
+            0.02143768442398969
+          ],
+          "I": [
+            0.08349176311501562,
+            0.07655758874000611
+          ],
+          "S": [
+            0.047923325244337456,
+            0.07752372374421129
+          ],
+          "SS": [
+            0.07738382467657949,
+            0.2535973606887243
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": -0.6011282382391449,
+          "I": 10.655279108993032,
+          "S": 4.889501050626572,
+          "SA": 0.569385659559163,
+          "SS": 2.2883590555192237
+        },
+        "crossing_viol_Nb_norm": 1.3322676295501878e-14,
+        "fitted_to_IAM": true,
+        "im_MeV": -135.80861806411542,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_2L_iterated_SP_Roy_cs3",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.007086573644425331,
+          "I": 0.07411393078530581,
+          "S": 0.033612649000177686,
+          "SA": 0.014243062873560293,
+          "SS": 0.09028461474850982
+        },
+        "max_fixed_point_residual": 8.881784197001252e-16,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 7.365035484326217e-05,
+          "350MeV": 0.0005094452179594464
+        },
+        "mode": "cs3",
+        "n_iter": 4,
+        "order": 2,
+        "pole_residual": 0.0,
+        "re_MeV": 271.3025387974495,
+        "self_consistent": true,
+        "withdrawn": false
+      },
+      {
+        "E_M_GeV": 0.25,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.5,
+        "M_lo": 12,
+        "S_M_GeV2": -0.0625,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.016073645151865542,
+            0.025472470681467897
+          ],
+          "I": [
+            0.10374998977031755,
+            0.08925297309791337
+          ],
+          "S": [
+            0.07086511556904028,
+            0.10564312777364442
+          ],
+          "SS": [
+            0.09600135593729422,
+            0.3024084908160466
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": -0.6218235383425804,
+          "I": 11.416104853797084,
+          "S": 5.639270066078212,
+          "SA": 0.7146475661611829,
+          "SS": 2.669334278292074
+        },
+        "crossing_viol_Nb_norm": 1.8987085971417582e-14,
+        "fitted_to_IAM": true,
+        "im_MeV": -133.00864898812947,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_2L_iterated_SP_Roy_cs3",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.008270492911323757,
+          "I": 0.08800349643409222,
+          "S": 0.045135533026842145,
+          "SA": 0.01770823021959861,
+          "SS": 0.1039258512240107
+        },
+        "max_fixed_point_residual": 5.551115123125783e-16,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 7.680265207530342e-05,
+          "350MeV": 0.0005313290314808445
+        },
+        "mode": "cs3",
+        "n_iter": 4,
+        "order": 2,
+        "pole_residual": 3.3306690738754696e-16,
+        "re_MeV": 269.25001422415386,
+        "self_consistent": true,
+        "withdrawn": false
+      },
+      {
+        "E_M_GeV": 0.3,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.5,
+        "M_lo": 12,
+        "S_M_GeV2": -0.09,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.021602100352450103,
+            0.026164276980542755
+          ],
+          "I": [
+            0.22151375679122995,
+            0.15708654223091414
+          ],
+          "S": [
+            0.15811545253878087,
+            0.2078875071533709
+          ],
+          "SS": [
+            0.19739538800272602,
+            0.56883795152789
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": -0.45961147371286315,
+          "I": 15.840634395591552,
+          "S": 8.378259412899775,
+          "SA": 1.210610838702793,
+          "SS": 4.666654274198315
+        },
+        "crossing_viol_Nb_norm": 1.0048591735576161e-14,
+        "fitted_to_IAM": true,
+        "im_MeV": -119.70463238645657,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_2L_iterated_SP_Roy_cs3",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.008240455013443337,
+          "I": 0.1643989185356277,
+          "S": 0.08863052451039899,
+          "SA": 0.02877110851085396,
+          "SS": 0.17023217768861612
+        },
+        "max_fixed_point_residual": 2.404743071338089e-13,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 7.076247166724111e-05,
+          "350MeV": 0.0004952507355093193
+        },
+        "mode": "cs3",
+        "n_iter": 4,
+        "order": 2,
+        "pole_residual": 2.220446049250313e-16,
+        "re_MeV": 259.26432880454036,
+        "self_consistent": true,
+        "withdrawn": false
+      }
+    ],
+    "iterated_exact_twice_subtracted_b0": [
+      {
+        "E_M_GeV": null,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.2,
+        "M_lo": 12,
+        "S_M_GeV2": null,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.0075353532035191085,
+            0.0012777257520581208
+          ],
+          "I": [
+            0.08173662361869061,
+            0.05636324534270607
+          ],
+          "S": [
+            0.06239971069217252,
+            0.07993085843795697
+          ],
+          "SS": [
+            0.0745814730783046,
+            0.10876467728146727
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": 0.0,
+          "I": 0.0,
+          "S": 0.0,
+          "SA": 0.0,
+          "SS": 0.0
+        },
+        "crossing_viol_Nb_norm": 0.0,
+        "fitted_to_IAM": false,
+        "im_MeV": -167.49558566048174,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_1L_iterated_SP_Roy_zero",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.0005527208294329733,
+          "I": 0.06462346552491871,
+          "S": 0.030842208168374352,
+          "SA": 0.0033550896135901456,
+          "SS": 0.036410098960037635
+        },
+        "max_fixed_point_residual": 6.106226635438361e-16,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 7.399417690876799e-05,
+          "350MeV": 0.00047422180036220396
+        },
+        "mode": "zero",
+        "n_iter": 4,
+        "order": 1,
+        "pole_residual": 1.1102230246251565e-16,
+        "re_MeV": 289.27572591990304,
+        "self_consistent": true,
+        "withdrawn": false
+      },
+      {
+        "E_M_GeV": null,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.5,
+        "M_lo": 12,
+        "S_M_GeV2": null,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.006625127061208506,
+            0.00015571706217909002
+          ],
+          "I": [
+            0.08002025082570283,
+            0.05496196056937199
+          ],
+          "S": [
+            0.061825270576959024,
+            0.079050950383037
+          ],
+          "SS": [
+            0.07229604156772257,
+            0.10354427001076216
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": 0.0,
+          "I": 0.0,
+          "S": 0.0,
+          "SA": 0.0,
+          "SS": 0.0
+        },
+        "crossing_viol_Nb_norm": 0.0,
+        "fitted_to_IAM": false,
+        "im_MeV": -166.80000136650528,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_1L_iterated_SP_Roy_zero",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.0004790992955551604,
+          "I": 0.06313201270399593,
+          "S": 0.030505400725801102,
+          "SA": 0.0032808779733039203,
+          "SS": 0.033907672231518304
+        },
+        "max_fixed_point_residual": 2.220446049250313e-16,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 6.82601548659869e-05,
+          "350MeV": 0.0004363234999179809
+        },
+        "mode": "zero",
+        "n_iter": 4,
+        "order": 1,
+        "pole_residual": 1.1102230246251565e-16,
+        "re_MeV": 289.07603682427356,
+        "self_consistent": true,
+        "withdrawn": false
+      },
+      {
+        "E_M_GeV": null,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 2.0,
+        "M_lo": 12,
+        "S_M_GeV2": null,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.0061297485896326265,
+            0.0009340032528361541
+          ],
+          "I": [
+            0.07894119695869539,
+            0.0540932969182716
+          ],
+          "S": [
+            0.06147811362550667,
+            0.07854214875078236
+          ],
+          "SS": [
+            0.07094871654744117,
+            0.10046106656039971
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": 0.0,
+          "I": 0.0,
+          "S": 0.0,
+          "SA": 0.0,
+          "SS": 0.0
+        },
+        "crossing_viol_Nb_norm": 0.0,
+        "fitted_to_IAM": false,
+        "im_MeV": -166.37092257043244,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_1L_iterated_SP_Roy_zero",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.000554194769870453,
+          "I": 0.06220267200328966,
+          "S": 0.03031030172409982,
+          "SA": 0.0032386152468816057,
+          "SS": 0.03244264392317314
+        },
+        "max_fixed_point_residual": 2.7755575615628914e-16,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 6.495865297052525e-05,
+          "350MeV": 0.0004145016822920851
+        },
+        "mode": "zero",
+        "n_iter": 4,
+        "order": 1,
         "pole_residual": 3.1401849173675503e-16,
-        "re_MeV": 271.3809407486173,
-        "self_consistent": true
+        "re_MeV": 288.94133308711497,
+        "self_consistent": true,
+        "withdrawn": false
+      },
+      {
+        "E_M_GeV": null,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.2,
+        "M_lo": 12,
+        "S_M_GeV2": null,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.057514131024605154,
+            0.04295153213395428
+          ],
+          "I": [
+            0.16305785248627083,
+            0.11734375385604366
+          ],
+          "S": [
+            0.10510097021784723,
+            0.11856637941111116
+          ],
+          "SS": [
+            0.0422944082050135,
+            0.04484156278622055
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": 0.0,
+          "I": 0.0,
+          "S": 0.0,
+          "SA": 0.0,
+          "SS": 0.0
+        },
+        "crossing_viol_Nb_norm": 0.0,
+        "fitted_to_IAM": false,
+        "im_MeV": -232.8222019091674,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_2L_iterated_SP_Roy_zero",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.012041067390653137,
+          "I": 0.1204726843038395,
+          "S": 0.050573174757399475,
+          "SA": 0.0021813763195998102,
+          "SS": 0.00694097621785511
+        },
+        "max_fixed_point_residual": 1.6653345369377348e-16,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 2.968959336555055e-05,
+          "350MeV": 0.00011236740187148264
+        },
+        "mode": "zero",
+        "n_iter": 4,
+        "order": 2,
+        "pole_residual": 1.1102230246251565e-16,
+        "re_MeV": 296.67105549106464,
+        "self_consistent": true,
+        "withdrawn": false
+      },
+      {
+        "E_M_GeV": null,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.5,
+        "M_lo": 12,
+        "S_M_GeV2": null,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.05763355842456692,
+            0.04310400430237373
+          ],
+          "I": [
+            0.16233292856953385,
+            0.11663669543554261
+          ],
+          "S": [
+            0.1047691061635858,
+            0.11810211346492369
+          ],
+          "SS": [
+            0.041530185331258046,
+            0.04292852374366694
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": 0.0,
+          "I": 0.0,
+          "S": 0.0,
+          "SA": 0.0,
+          "SS": 0.0
+        },
+        "crossing_viol_Nb_norm": 0.0,
+        "fitted_to_IAM": false,
+        "im_MeV": -232.06405203509786,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_2L_iterated_SP_Roy_zero",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.012088148510878749,
+          "I": 0.11981923218802482,
+          "S": 0.050376871599018214,
+          "SA": 0.0022098453051590523,
+          "SS": 0.006194816373961964
+        },
+        "max_fixed_point_residual": 6.106226635438361e-16,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 2.9675935239198425e-05,
+          "350MeV": 0.00011244672835752922
+        },
+        "mode": "zero",
+        "n_iter": 4,
+        "order": 2,
+        "pole_residual": 2.7755575615628914e-16,
+        "re_MeV": 297.17243934072934,
+        "self_consistent": true,
+        "withdrawn": false
+      },
+      {
+        "E_M_GeV": null,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 2.0,
+        "M_lo": 12,
+        "S_M_GeV2": null,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.05762241334712791,
+            0.043095781318867564
+          ],
+          "I": [
+            0.1622557718511077,
+            0.11656232001392942
+          ],
+          "S": [
+            0.10471159613348135,
+            0.11802165229728083
+          ],
+          "SS": [
+            0.04146727266551052,
+            0.04277396950158618
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": 0.0,
+          "I": 0.0,
+          "S": 0.0,
+          "SA": 0.0,
+          "SS": 0.0
+        },
+        "crossing_viol_Nb_norm": 0.0,
+        "fitted_to_IAM": false,
+        "im_MeV": -231.98320236626768,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_2L_iterated_SP_Roy_zero",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.012085838360158696,
+          "I": 0.1197502603587769,
+          "S": 0.050342850161325114,
+          "SA": 0.0022161389034659456,
+          "SS": 0.006135360238701759
+        },
+        "max_fixed_point_residual": 2.220446049250313e-16,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 2.9674508717270065e-05,
+          "350MeV": 0.0001124551962892184
+        },
+        "mode": "zero",
+        "n_iter": 4,
+        "order": 2,
+        "pole_residual": 1.1102230246251565e-16,
+        "re_MeV": 297.2218034116998,
+        "self_consistent": true,
+        "withdrawn": false
       }
     ],
     "single_pass_IAM_driven_Roy_type": [
       {
         "Lambda_GeV": 1.2,
-        "above_threshold_IAM_vs_Roy_rel_diff_250_350_450": {
+        "above_threshold_IAM_vs_b0_Roy_rel_diff_250_350_450": {
           "A": [
-            0.030412551249168314,
-            0.06496530122462521,
-            0.08989356546738286
+            0.01811201406738061,
+            0.01409968879097101,
+            0.008728804302319124
           ],
           "I": [
-            0.00010916568061283796,
-            0.001595578910039863,
-            0.0033710084471123333
+            0.025418869512462132,
+            0.061778825083321325,
+            0.1468652676940875
           ],
           "S": [
-            0.007382370014277992,
-            0.02247380505828592,
-            0.059501933353627585
+            0.04371277461048028,
+            0.0808071686308824,
+            0.13433963533610457
           ],
           "SS": [
-            0.20458927456799653,
-            0.5440246964087332,
-            1.137629839706056
+            0.06582496541812596,
+            0.08405609428170713,
+            0.07650237319933122
           ]
         },
-        "b_sub_GeVm4": {
-          "A": 0.9063279734188586,
-          "I": 3.6214505348797568,
-          "S": 2.682600681883588,
-          "SA": 0.8329134419099391,
-          "SS": 6.11268818534301
+        "cs3_IAM_fitted_S_M_m0p04": {
+          "above_threshold_IAM_vs_cs3_Roy_rel_diff_250_350_450": {
+            "A": [
+              0.09362802776851502,
+              0.16796737836283532,
+              0.21837405900274082
+            ],
+            "I": [
+              0.0006896723754730033,
+              0.00022701383804057138,
+              0.006787376508783209
+            ],
+            "S": [
+              0.012483101429261633,
+              0.032784148848000065,
+              0.07885276964554196
+            ],
+            "SS": [
+              0.17452689285834713,
+              0.4741999546525172,
+              1.0026528280212565
+            ]
+          },
+          "b_sub_GeVm4": {
+            "A": 2.087048590877893,
+            "I": 3.7038022029459694,
+            "S": 2.9503996219282644,
+            "SA": 0.9698195135103458,
+            "SS": 5.433130904967258
+          },
+          "crossing_viol_Nb_norm": 1.0695084443661336e-14,
+          "fitted_to_IAM": true,
+          "im_MeV": -144.30255002437028,
+          "independent_of_IAM": false,
+          "re_MeV": 277.8330471718127,
+          "residual": 8.005932084973442e-16
         },
-        "im_MeV": -144.44009374428657,
+        "fitted_to_IAM_for_b0": false,
         "iterated": false,
         "label": "BE14_F71_1L_single_pass_Roy_IAM",
         "order": 1,
-        "pole_bsub_zero_im_MeV": -151.38133298759948,
-        "pole_bsub_zero_re_MeV": 295.6419370386503,
-        "pole_bsub_zero_residual": 4.002966042486721e-16,
-        "re_MeV": 278.13721917909163,
-        "residual": 6.280369834735101e-16,
+        "pole_bsub_zero_crossing_viol_Nb": 0.0,
+        "pole_bsub_zero_im_MeV": -151.38133298759962,
+        "pole_bsub_zero_re_MeV": 295.64193703865055,
+        "pole_bsub_zero_residual": 0.0,
         "self_consistent": false,
-        "singlet_at_250_350_450": {
-          "250MeV": {
-            "im_IAM": 0.3070792029772173,
-            "im_Roy": 0.3070792029772173,
-            "re_IAM": 0.4612825230551167,
-            "re_Roy": 0.46134301691960966
-          },
-          "350MeV": {
-            "im_IAM": 0.8153766151456563,
-            "im_Roy": 0.8153766151456564,
-            "re_IAM": 0.38799174040083456,
-            "re_Roy": 0.38655096125697536
-          },
-          "450MeV": {
-            "im_IAM": 0.9770473354628292,
-            "im_Roy": 0.977047335462829,
-            "re_IAM": 0.14975259506203867,
-            "re_Roy": 0.15308469211998027
-          }
-        },
-        "unitarity_deficit_250_350_450": {
+        "unitarity_deficit_b0_250_350_450": {
           "A": [
-            0.0003278408487195515,
-            0.003912237412726085,
-            0.02479693812635206
+            0.00019056528344624582,
+            0.0008161022945886304,
+            0.0022855706856132474
           ],
           "I": [
-            5.5813184393016524e-05,
-            0.0011159449705768765,
-            0.0010090832336541178
+            0.012796654538710872,
+            0.04017638602093776,
+            0.022404839632230722
           ],
           "S": [
-            0.0006101021284465949,
-            0.0063651386686802425,
-            0.0326960152484263
+            0.0035186180681888515,
+            0.021618690325364537,
+            0.06543267757343141
           ],
           "SS": [
-            0.0028515322270108922,
-            0.01664586485650647,
-            0.03972539039756417
+            0.0010562437169008912,
+            0.0036979796398262203,
+            0.006630310379020392
           ]
-        }
+        },
+        "withdrawn_indep5_crossing_viol_Nb_norm": 26.36113575807407
       },
       {
         "Lambda_GeV": 1.5,
-        "above_threshold_IAM_vs_Roy_rel_diff_250_350_450": {
+        "above_threshold_IAM_vs_b0_Roy_rel_diff_250_350_450": {
           "A": [
-            0.030416715752130466,
-            0.0649810653454196,
-            0.0899357249731222
+            0.01715744815563124,
+            0.012535358961109994,
+            0.006755028540862478
           ],
           "I": [
-            0.00011001801804156686,
-            0.0015883105604252248,
-            0.0034189852754200273
+            0.02480655599035965,
+            0.060330015356773264,
+            0.1432187510370977
           ],
           "S": [
-            0.00742122955862681,
-            0.022602092739441592,
-            0.05987682039348286
+            0.04330164767640742,
+            0.07992639969606166,
+            0.13255246352191075
           ],
           "SS": [
-            0.20462009462859837,
-            0.5441518255855675,
-            1.1380517015217946
+            0.0635816215870919,
+            0.07879002094562376,
+            0.06614650649672568
           ]
         },
-        "b_sub_GeVm4": {
-          "A": 0.8885766473195645,
-          "I": 3.534707610187461,
-          "S": 2.6630558746254613,
-          "SA": 0.8285261404038354,
-          "SS": 6.062674295867348
+        "cs3_IAM_fitted_S_M_m0p04": {
+          "above_threshold_IAM_vs_cs3_Roy_rel_diff_250_350_450": {
+            "A": [
+              0.09362916017267092,
+              0.16797820204036618,
+              0.21841005600567998
+            ],
+            "I": [
+              0.0006906140925155233,
+              0.00021953477282406244,
+              0.006835879349384463
+            ],
+            "S": [
+              0.01252070275179518,
+              0.03290989322733849,
+              0.07922288332205382
+            ],
+            "SS": [
+              0.17455783065996544,
+              0.47432735730189757,
+              1.0030752184820866
+            ]
+          },
+          "b_sub_GeVm4": {
+            "A": 2.069240632102998,
+            "I": 3.617071957797864,
+            "S": 2.9307887554247096,
+            "SA": 0.9656917173868832,
+            "SS": 5.383119677016074
+          },
+          "crossing_viol_Nb_norm": 1.2560739669470201e-14,
+          "fitted_to_IAM": true,
+          "im_MeV": -144.30163234605172,
+          "independent_of_IAM": false,
+          "re_MeV": 277.8336857929806,
+          "residual": 4.440892098500626e-16
         },
-        "im_MeV": -144.43918463144107,
+        "fitted_to_IAM_for_b0": false,
         "iterated": false,
         "label": "BE14_F71_1L_single_pass_Roy_IAM",
         "order": 1,
-        "pole_bsub_zero_im_MeV": -151.19375738449213,
-        "pole_bsub_zero_re_MeV": 295.08636899295027,
-        "pole_bsub_zero_residual": 4.440892098500626e-16,
-        "re_MeV": 278.1379120259439,
-        "residual": 3.1401849173675503e-16,
+        "pole_bsub_zero_crossing_viol_Nb": 0.0,
+        "pole_bsub_zero_im_MeV": -151.1937573844922,
+        "pole_bsub_zero_re_MeV": 295.0863689929503,
+        "pole_bsub_zero_residual": 2.220446049250313e-16,
         "self_consistent": false,
-        "singlet_at_250_350_450": {
-          "250MeV": {
-            "im_IAM": 0.3070792029772173,
-            "im_Roy": 0.3070792029772173,
-            "re_IAM": 0.4612825230551167,
-            "re_Roy": 0.4613434892400736
-          },
-          "350MeV": {
-            "im_IAM": 0.8153766151456563,
-            "im_Roy": 0.8153766151456564,
-            "re_IAM": 0.38799174040083456,
-            "re_Roy": 0.3865575244463414
-          },
-          "450MeV": {
-            "im_IAM": 0.9770473354628292,
-            "im_Roy": 0.977047335462829,
-            "re_IAM": 0.14975259506203867,
-            "re_Roy": 0.15313211515405495
-          }
-        },
-        "unitarity_deficit_250_350_450": {
+        "unitarity_deficit_b0_250_350_450": {
           "A": [
-            0.0003278864154620141,
-            0.0039132170458347874,
-            0.024809106184268598
+            0.00018060901443430616,
+            0.0007261377640655105,
+            0.0017706460010613323
           ],
           "I": [
-            5.624898811162904e-05,
-            0.001110870913184736,
-            0.001023604963739544
+            0.012493061091570834,
+            0.03930545654625017,
+            0.022358812575200115
           ],
           "S": [
-            0.0006133257322293653,
-            0.006401913423466188,
-            0.03290924279267349
+            0.003486273576296557,
+            0.02139374909894623,
+            0.06463849235822022
           ],
           "SS": [
-            0.0028519126212394347,
-            0.01664827919431758,
-            0.03971965878377016
+            0.0010191343423851373,
+            0.0034574531673164863,
+            0.00570359158083545
           ]
-        }
+        },
+        "withdrawn_indep5_crossing_viol_Nb_norm": 26.359255468997084
       },
       {
         "Lambda_GeV": 2.0,
-        "above_threshold_IAM_vs_Roy_rel_diff_250_350_450": {
+        "above_threshold_IAM_vs_b0_Roy_rel_diff_250_350_450": {
           "A": [
-            0.030412562862778113,
-            0.06497133370834314,
-            0.08992008516849896
+            0.01662394490950698,
+            0.011669044069877005,
+            0.0056779244567764986
           ],
           "I": [
-            0.00010664408662134506,
-            0.001600052436472585,
-            0.003379562140829198
+            0.024422448510843797,
+            0.059428256097086775,
+            0.14097778855592666
           ],
           "S": [
-            0.007429553778053432,
-            0.022629473629521734,
-            0.059956275438523075
+            0.04305442202341934,
+            0.07941611631387263,
+            0.1315666791380683
           ],
           "SS": [
-            0.20463967103345793,
-            0.5442271751725586,
-            1.138282073843216
+            0.06226309019935954,
+            0.07569763840668525,
+            0.060083959479545514
           ]
         },
-        "b_sub_GeVm4": {
-          "A": 0.878534459564065,
-          "I": 3.479738837531172,
-          "S": 2.6505130556691516,
-          "SA": 0.8260540219951641,
-          "SS": 6.033311541977217
+        "cs3_IAM_fitted_S_M_m0p04": {
+          "above_threshold_IAM_vs_cs3_Roy_rel_diff_250_350_450": {
+            "A": [
+              0.0936286991496306,
+              0.16797448585899136,
+              0.21840191962951996
+            ],
+            "I": [
+              0.0006873099908834607,
+              0.00023111202267540407,
+              0.006796867173460838
+            ],
+            "S": [
+              0.012529014215127945,
+              0.03293724833293726,
+              0.07930228997382152
+            ],
+            "SS": [
+              0.17457524553652046,
+              0.4743976863899433,
+              1.0032958857630352
+            ]
+          },
+          "b_sub_GeVm4": {
+            "A": 2.059267399972158,
+            "I": 3.562113091314196,
+            "S": 2.9182452667471073,
+            "SA": 0.963309142115498,
+            "SS": 5.353708061984128
+          },
+          "crossing_viol_Nb_norm": 1.390219125818473e-14,
+          "fitted_to_IAM": true,
+          "im_MeV": -144.30366146275364,
+          "independent_of_IAM": false,
+          "re_MeV": 277.8348829452228,
+          "residual": 5.551115123125783e-16
         },
-        "im_MeV": -144.4412502606758,
+        "fitted_to_IAM_for_b0": false,
         "iterated": false,
         "label": "BE14_F71_1L_single_pass_Roy_IAM",
         "order": 1,
-        "pole_bsub_zero_im_MeV": -151.07991943873228,
-        "pole_bsub_zero_re_MeV": 294.7411730863855,
-        "pole_bsub_zero_residual": 2.220446049250313e-16,
-        "re_MeV": 278.139160946864,
-        "residual": 2.482534153247273e-16,
+        "pole_bsub_zero_crossing_viol_Nb": 0.0,
+        "pole_bsub_zero_im_MeV": -151.07991943873242,
+        "pole_bsub_zero_re_MeV": 294.7411730863857,
+        "pole_bsub_zero_residual": 0.0,
         "self_consistent": false,
-        "singlet_at_250_350_450": {
-          "250MeV": {
-            "im_IAM": 0.3070792029772173,
-            "im_Roy": 0.3070792029772173,
-            "re_IAM": 0.4612825230551167,
-            "re_Roy": 0.4613416195851693
-          },
-          "350MeV": {
-            "im_IAM": 0.8153766151456563,
-            "im_Roy": 0.8153766151456564,
-            "re_IAM": 0.38799174040083456,
-            "re_Roy": 0.38654692174282584
-          },
-          "450MeV": {
-            "im_IAM": 0.9770473354628292,
-            "im_Roy": 0.977047335462829,
-            "re_IAM": 0.14975259506203867,
-            "re_Roy": 0.15309314707881994
-          }
-        },
-        "unitarity_deficit_250_350_450": {
+        "unitarity_deficit_b0_250_350_450": {
           "A": [
-            0.0003278409757919293,
-            0.003912612288906669,
-            0.0248045921718687
+            0.00017504026768697806,
+            0.0006762537298427782,
+            0.001489181116111904
           ],
           "I": [
-            5.4523885372748104e-05,
-            0.001119067910414162,
-            0.001011671954682103
+            0.012302497802784584,
+            0.03876164965600715,
+            0.022317635910834244
           ],
           "S": [
-            0.0006140162865742524,
-            0.006409763035996441,
-            0.03295444670929765
+            0.0034668168052527787,
+            0.0212633190333818,
+            0.064199548172927
           ],
           "SS": [
-            0.0028521542338190457,
-            0.01664970984927543,
-            0.039716522432426994
+            0.000997359825416563,
+            0.003316760744433298,
+            0.0051653129436987286
           ]
-        }
+        },
+        "withdrawn_indep5_crossing_viol_Nb_norm": 26.36060646691436
       },
       {
         "Lambda_GeV": 1.2,
-        "above_threshold_IAM_vs_Roy_rel_diff_250_350_450": {
+        "above_threshold_IAM_vs_b0_Roy_rel_diff_250_350_450": {
           "A": [
-            0.043219632202564764,
-            0.06008937502710564,
-            0.05535886489982505
+            0.031196738236761137,
+            0.02498778262217307,
+            0.012709107945816684
           ],
           "I": [
-            0.0406186489341098,
-            0.1202626349836164,
-            0.3454585092322664
+            0.06499723739939693,
+            0.12933751516621778,
+            0.2624848445647467
           ],
           "S": [
-            0.03846900148375162,
-            0.0908933852794638,
-            0.17974376398632938
+            0.06758375215181556,
+            0.10865616362746952,
+            0.15373044351174076
           ],
           "SS": [
-            0.11140068438051821,
-            0.32112699282333074,
-            0.7201148199804108
+            0.026103257648968932,
+            0.008550783976889444,
+            0.06366615778032807
           ]
         },
-        "b_sub_GeVm4": {
-          "A": -1.587688545965347,
-          "I": 14.237068726268303,
-          "S": 5.708282630073084,
-          "SA": 0.25867651129182645,
-          "SS": 3.018406224203915
+        "cs3_IAM_fitted_S_M_m0p04": {
+          "above_threshold_IAM_vs_cs3_Roy_rel_diff_250_350_450": {
+            "A": [
+              0.010563627081045253,
+              0.022755115380777135,
+              0.025488715942868445
+            ],
+            "I": [
+              0.041082440939529535,
+              0.12135870640061426,
+              0.3481281764293845
+            ],
+            "S": [
+              0.04057700541349551,
+              0.09485981914236896,
+              0.18637220988496014
+            ],
+            "SS": [
+              0.09199145693026183,
+              0.2745916654664023,
+              0.6274544845310781
+            ]
+          },
+          "b_sub_GeVm4": {
+            "A": -0.8909659702426401,
+            "I": 14.299588096081704,
+            "S": 5.82174580574538,
+            "SA": 0.5622638525837313,
+            "SS": 2.592346199464553
+          },
+          "crossing_viol_Nb_norm": 8.62265274246159e-15,
+          "fitted_to_IAM": true,
+          "im_MeV": -139.96499467996708,
+          "independent_of_IAM": false,
+          "re_MeV": 261.5793915989707,
+          "residual": 9.036560719766055e-16
         },
-        "im_MeV": -140.04368751724692,
+        "fitted_to_IAM_for_b0": false,
         "iterated": false,
         "label": "BE14_F71_2L_single_pass_Roy_IAM",
         "order": 2,
-        "pole_bsub_zero_im_MeV": -168.82045991775303,
-        "pole_bsub_zero_re_MeV": 338.68294309892,
-        "pole_bsub_zero_residual": 3.1401849173675503e-16,
-        "re_MeV": 261.711874750579,
-        "residual": 4.47545209131181e-16,
+        "pole_bsub_zero_crossing_viol_Nb": 0.0,
+        "pole_bsub_zero_im_MeV": -168.820459917753,
+        "pole_bsub_zero_re_MeV": 338.68294309891985,
+        "pole_bsub_zero_residual": 4.965068306494546e-16,
         "self_consistent": false,
-        "singlet_at_250_350_450": {
-          "250MeV": {
-            "im_IAM": 0.2772699067525907,
-            "im_Roy": 0.2772699067525907,
-            "re_IAM": 0.4476508746355807,
-            "re_Roy": 0.46903920294632034
-          },
-          "350MeV": {
-            "im_IAM": 0.7326487842406926,
-            "im_Roy": 0.7326487842406925,
-            "re_IAM": 0.4425771607203965,
-            "re_Roy": 0.5455158494502746
-          },
-          "450MeV": {
-            "im_IAM": 0.9221786072497282,
-            "im_Roy": 0.9221786072497281,
-            "re_IAM": 0.2678903200578172,
-            "re_Roy": 0.5996345792512077
-          }
-        },
-        "unitarity_deficit_250_350_450": {
+        "unitarity_deficit_b0_250_350_450": {
           "A": [
-            0.0005853153202762243,
-            0.008764617281890888,
-            0.03236198255137401
+            0.00043861622775395043,
+            0.0038114308659085855,
+            0.006638145933014483
           ],
           "I": [
-            0.019606468338519034,
-            0.10171299881012708,
-            0.2877964050530931
+            0.02947053480976397,
+            0.08573629082207934,
+            0.0715147682745706
           ],
           "S": [
-            0.003390560480165082,
-            0.03177682145114566,
-            0.14207216452051413
+            0.005639812674801931,
+            0.03399139778563531,
+            0.09625228101131306
           ],
           "SS": [
-            0.0015409041066109493,
-            0.010061919881438923,
-            0.03184786840577252
+            0.0003874535144704847,
+            0.00032113577291365686,
+            0.004301515997799394
           ]
-        }
+        },
+        "withdrawn_indep5_crossing_viol_Nb_norm": 15.745838012699343
       },
       {
         "Lambda_GeV": 1.5,
-        "above_threshold_IAM_vs_Roy_rel_diff_250_350_450": {
+        "above_threshold_IAM_vs_b0_Roy_rel_diff_250_350_450": {
           "A": [
-            0.04322626469903831,
-            0.06010084342908774,
-            0.05537171466680563
+            0.03135101777392228,
+            0.025160278291165974,
+            0.012843442943039421
           ],
           "I": [
-            0.04061206300993849,
-            0.12023974880370042,
-            0.34538393403307405
+            0.06470029800995666,
+            0.1286430853581535,
+            0.2608122754324832
           ],
           "S": [
-            0.03847521838362083,
-            0.09091331748560695,
-            0.17979837554334
+            0.06735944786878943,
+            0.10822587678705811,
+            0.15299007402039605
           ],
           "SS": [
-            0.11142754558628923,
-            0.32123527265106094,
-            0.7204629878741864
+            0.025367590371220505,
+            0.006743079343273416,
+            0.06739819082619558
           ]
         },
-        "b_sub_GeVm4": {
-          "A": -1.5911216372489116,
-          "I": 14.196153378207843,
-          "S": 5.696544090728877,
-          "SA": 0.25702796764850583,
-          "SS": 3.0028469273006215
+        "cs3_IAM_fitted_S_M_m0p04": {
+          "above_threshold_IAM_vs_cs3_Roy_rel_diff_250_350_450": {
+            "A": [
+              0.010564459588125625,
+              0.022759952894836972,
+              0.02549626051264327
+            ],
+            "I": [
+              0.04107595868410849,
+              0.12133606521921658,
+              0.34805419796549325
+            ],
+            "S": [
+              0.04058342604948709,
+              0.09488013469972081,
+              0.1864274620735395
+            ],
+            "SS": [
+              0.09201463550100598,
+              0.27469111585324135,
+              0.6277850713955312
+            ]
+          },
+          "b_sub_GeVm4": {
+            "A": -0.8942753175613782,
+            "I": 14.258686722615158,
+            "S": 5.8100182324848255,
+            "SA": 0.5607151584781729,
+            "SS": 2.576706063508046
+          },
+          "crossing_viol_Nb_norm": 8.43769498715119e-15,
+          "fitted_to_IAM": true,
+          "im_MeV": -139.9672478505156,
+          "independent_of_IAM": false,
+          "re_MeV": 261.5804112158293,
+          "residual": 4.742874840267547e-16
         },
-        "im_MeV": -140.04596841033333,
+        "fitted_to_IAM_for_b0": false,
         "iterated": false,
         "label": "BE14_F71_2L_single_pass_Roy_IAM",
         "order": 2,
-        "pole_bsub_zero_im_MeV": -168.88866987429213,
-        "pole_bsub_zero_re_MeV": 337.9299831315809,
-        "pole_bsub_zero_residual": 1.1102230246251565e-16,
-        "re_MeV": 261.7129287412399,
-        "residual": 1.2412670766236366e-16,
+        "pole_bsub_zero_crossing_viol_Nb": 0.0,
+        "pole_bsub_zero_im_MeV": -168.88866987429216,
+        "pole_bsub_zero_re_MeV": 337.92998313158097,
+        "pole_bsub_zero_residual": 0.0,
         "self_consistent": false,
-        "singlet_at_250_350_450": {
-          "250MeV": {
-            "im_IAM": 0.2772699067525907,
-            "im_Roy": 0.2772699067525907,
-            "re_IAM": 0.4476508746355807,
-            "re_Roy": 0.46903573503411494
-          },
-          "350MeV": {
-            "im_IAM": 0.7326487842406926,
-            "im_Roy": 0.7326487842406925,
-            "re_IAM": 0.4425771607203965,
-            "re_Roy": 0.5454962600462099
-          },
-          "450MeV": {
-            "im_IAM": 0.9221786072497282,
-            "im_Roy": 0.9221786072497281,
-            "re_IAM": 0.2678903200578172,
-            "re_Roy": 0.5995629645896807
-          }
-        },
-        "unitarity_deficit_250_350_450": {
+        "unitarity_deficit_b0_250_350_450": {
           "A": [
-            0.0005854031516158353,
-            0.008766236004804126,
-            0.03237014525822757
+            0.000440818943955177,
+            0.0038380822999378034,
+            0.006706732597409837
           ],
           "I": [
-            0.019603215176992095,
-            0.10169162653307451,
-            0.2877105249268871
+            0.029341225821506833,
+            0.08534141176198395,
+            0.07146135069553528
           ],
           "S": [
-            0.0033911189960607324,
-            0.03178412377430087,
-            0.14212016821334045
+            0.005621762571183089,
+            0.0338653703125191,
+            0.09584453596350423
           ],
           "SS": [
-            0.0015412536460616966,
-            0.010064656044086307,
-            0.03185434878252691
+            0.0003763967080991845,
+            0.0002530149884164175,
+            0.004544723387104363
           ]
-        }
+        },
+        "withdrawn_indep5_crossing_viol_Nb_norm": 15.748817872799304
       },
       {
         "Lambda_GeV": 2.0,
-        "above_threshold_IAM_vs_Roy_rel_diff_250_350_450": {
+        "above_threshold_IAM_vs_b0_Roy_rel_diff_250_350_450": {
           "A": [
-            0.04322603516581322,
-            0.060100424004540486,
-            0.055371207769087015
+            0.03135088867752785,
+            0.02516028770930623,
+            0.012843621805527955
           ],
           "I": [
-            0.04061175969331487,
-            0.12023868282312178,
-            0.34538040074151866
+            0.06467110601837459,
+            0.12857444560020712,
+            0.2606460286160038
           ],
           "S": [
-            0.038476754045823666,
-            0.0909180003053151,
-            0.1798104128145202
+            0.0673220349569923,
+            0.10815368710187853,
+            0.15286522367302957
           ],
           "SS": [
-            0.11142818655817631,
-            0.3212378803273668,
-            0.7204714373600781
+            0.025307871618687628,
+            0.006598827499577555,
+            0.06768867971763715
           ]
         },
-        "b_sub_GeVm4": {
-          "A": -1.5911139858123309,
-          "I": 14.192177397466635,
-          "S": 5.694613000081505,
-          "SA": 0.2567325077709202,
-          "SS": 3.001550086365141
+        "cs3_IAM_fitted_S_M_m0p04": {
+          "above_threshold_IAM_vs_cs3_Roy_rel_diff_250_350_450": {
+            "A": [
+              0.010564435017580021,
+              0.02275976779564123,
+              0.025495941092411302
+            ],
+            "I": [
+              0.041075658571289295,
+              0.12133500681013179,
+              0.3480506831155916
+            ],
+            "S": [
+              0.04058489947637042,
+              0.09488470041704831,
+              0.18643930365084901
+            ],
+            "SS": [
+              0.09201533070359488,
+              0.2746938535524176,
+              0.6277937797807037
+            ]
+          },
+          "b_sub_GeVm4": {
+            "A": -0.8942720390456539,
+            "I": 14.254711173748221,
+            "S": 5.808083792025395,
+            "SA": 0.5604309815098073,
+            "SS": 2.5754104130132602
+          },
+          "crossing_viol_Nb_norm": 7.229248575812844e-15,
+          "fitted_to_IAM": true,
+          "im_MeV": -139.96735220532426,
+          "independent_of_IAM": false,
+          "re_MeV": 261.58045712897575,
+          "residual": 1.5700924586837752e-16
         },
-        "im_MeV": -140.04607377889192,
+        "fitted_to_IAM_for_b0": false,
         "iterated": false,
         "label": "BE14_F71_2L_single_pass_Roy_IAM",
         "order": 2,
-        "pole_bsub_zero_im_MeV": -168.89390390267158,
-        "pole_bsub_zero_re_MeV": 337.8561234474727,
-        "pole_bsub_zero_residual": 4.965068306494546e-16,
-        "re_MeV": 261.7129757818744,
-        "residual": 5.551115123125783e-17,
+        "pole_bsub_zero_crossing_viol_Nb": 0.0,
+        "pole_bsub_zero_im_MeV": -168.89390390267152,
+        "pole_bsub_zero_re_MeV": 337.8561234474723,
+        "pole_bsub_zero_residual": 6.280369834735101e-16,
         "self_consistent": false,
-        "singlet_at_250_350_450": {
-          "250MeV": {
-            "im_IAM": 0.2772699067525907,
-            "im_Roy": 0.2772699067525907,
-            "re_IAM": 0.4476508746355807,
-            "re_Roy": 0.46903557531842527
-          },
-          "350MeV": {
-            "im_IAM": 0.7326487842406926,
-            "im_Roy": 0.7326487842406925,
-            "re_IAM": 0.4425771607203965,
-            "re_Roy": 0.5454953476211413
-          },
-          "450MeV": {
-            "im_IAM": 0.9221786072497282,
-            "im_Roy": 0.9221786072497281,
-            "re_IAM": 0.2678903200578172,
-            "re_Roy": 0.5995595715651691
-          }
-        },
-        "unitarity_deficit_250_350_450": {
+        "unitarity_deficit_b0_250_350_450": {
           "A": [
-            0.0005854001120148304,
-            0.008766176804929735,
-            0.03236982324997362
+            0.00044081710065145985,
+            0.0038380837552144526,
+            0.006706823896214575
           ],
           "I": [
-            0.01960306535228573,
-            0.101690631084982,
-            0.28770645627472924
+            0.02932851086731103,
+            0.0853023422250001,
+            0.07145575929002945
           ],
           "S": [
-            0.0033912569579132024,
-            0.03178583938399851,
-            0.14213074939957276
+            0.005618751464946545,
+            0.03384421986392169,
+            0.09577572367930381
           ],
           "SS": [
-            0.0015412619867699161,
-            0.010064721932956204,
-            0.03185450594393037
+            0.0003754995066425123,
+            0.00024758437744469564,
+            0.004563612290254454
           ]
-        }
+        },
+        "withdrawn_indep5_crossing_viol_Nb_norm": 15.74877167832808
+      }
+    ],
+    "subtraction_scheme_uncertainty_envelope": {
+      "1L": {
+        "cs3_SM_0p10_to_0p30_im_MeV": [
+          -153.01104398273023,
+          -129.48083041975985
+        ],
+        "cs3_SM_0p10_to_0p30_re_MeV": [
+          268.78373180937945,
+          284.98166362893295
+        ],
+        "incl_b0_im_MeV": [
+          -166.80000136650528,
+          -129.48083041975985
+        ],
+        "incl_b0_re_MeV": [
+          268.78373180937945,
+          289.07603682427356
+        ]
+      },
+      "2L": {
+        "cs3_SM_0p10_to_0p30_im_MeV": [
+          -146.42327535028843,
+          -119.70463238645657
+        ],
+        "cs3_SM_0p10_to_0p30_re_MeV": [
+          259.26432880454036,
+          278.0903532137553
+        ],
+        "incl_b0_im_MeV": [
+          -232.06405203509786,
+          -119.70463238645657
+        ],
+        "incl_b0_re_MeV": [
+          259.26432880454036,
+          297.17243934072934
+        ]
+      }
+    },
+    "withdrawn_indep5_crossing_violation_audit": [
+      {
+        "E_M_GeV": 0.2,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.5,
+        "M_lo": 12,
+        "S_M_GeV2": -0.04000000000000001,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.05033304485800581,
+            0.09047863049925874
+          ],
+          "I": [
+            0.012161503590429243,
+            0.014436936000493908
+          ],
+          "S": [
+            0.017118609153577453,
+            0.0333037754660453
+          ],
+          "SS": [
+            0.18489628838522865,
+            0.5571278384765193
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": 1.1720369219288747,
+          "I": 4.623259627866986,
+          "S": 3.02847962671966,
+          "SA": 0.9136515286037767,
+          "SS": 5.96590889070763
+        },
+        "crossing_viol_Nb_norm": 18.45976612502469,
+        "fitted_to_IAM": true,
+        "im_MeV": -140.8749081957758,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_1L_iterated_SP_Roy_indep5",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.018960743502557192,
+          "I": 0.013144461996562162,
+          "S": 0.013779746008418026,
+          "SA": 0.0181334277259089,
+          "SS": 0.18453592191240348
+        },
+        "max_fixed_point_residual": 2.703705315187932e-13,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 8.413231593705668e-05,
+          "350MeV": 0.0005802623974483973
+        },
+        "mode": "indep5",
+        "n_iter": 4,
+        "order": 1,
+        "pole_residual": 5.551115123125783e-16,
+        "re_MeV": 277.57064076895904,
+        "self_consistent": true,
+        "withdrawn": true
+      },
+      {
+        "E_M_GeV": 0.3,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.5,
+        "M_lo": 12,
+        "S_M_GeV2": -0.09,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.07395456297191778,
+            0.08557754240711675
+          ],
+          "I": [
+            0.07756840534373448,
+            0.0537357257364812
+          ],
+          "S": [
+            0.07377579846643724,
+            0.10593719566294907
+          ],
+          "SS": [
+            0.16634256920300694,
+            0.5048774983405766
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": -0.6136641683505215,
+          "I": 6.558132247292836,
+          "S": 4.611155668775421,
+          "SA": -0.5336578050759915,
+          "SS": 5.510060452869281
+        },
+        "crossing_viol_Nb_norm": 42.363773451352394,
+        "fitted_to_IAM": true,
+        "im_MeV": -131.03818991747127,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_1L_iterated_SP_Roy_indep5",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.016542824068313422,
+          "I": 0.0596383203289661,
+          "S": 0.04145711203204594,
+          "SA": 0.017925978245752237,
+          "SS": 0.17128480531031473
+        },
+        "max_fixed_point_residual": 7.162152815265443e-14,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 8.834322272508605e-05,
+          "350MeV": 0.0006076483576339204
+        },
+        "mode": "indep5",
+        "n_iter": 4,
+        "order": 1,
+        "pole_residual": 8.95090418262362e-16,
+        "re_MeV": 269.6305534399728,
+        "self_consistent": true,
+        "withdrawn": true
+      },
+      {
+        "E_M_GeV": 0.2,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.5,
+        "M_lo": 12,
+        "S_M_GeV2": -0.04000000000000001,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.024040559005582617,
+            0.03524067741194865
+          ],
+          "I": [
+            0.08229901409196103,
+            0.07563750567404234
+          ],
+          "S": [
+            0.045807518058185843,
+            0.0745810118824273
+          ],
+          "SS": [
+            0.08614443882470195,
+            0.27863425005644266
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": -0.797707296305296,
+          "I": 10.550900101902336,
+          "S": 4.776416392208829,
+          "SA": 0.4662609774915434,
+          "SS": 2.5406149143488257
+        },
+        "crossing_viol_Nb_norm": 6.027655738847579,
+        "fitted_to_IAM": true,
+        "im_MeV": -136.02902984981907,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_2L_iterated_SP_Roy_indep5",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.011314736082585597,
+          "I": 0.07316832264869355,
+          "S": 0.03237914641896922,
+          "SA": 0.011741566313319844,
+          "SS": 0.09757528145279167
+        },
+        "max_fixed_point_residual": 3.3306690738754696e-16,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 7.558867935568252e-05,
+          "350MeV": 0.0005226795341650402
+        },
+        "mode": "indep5",
+        "n_iter": 4,
+        "order": 2,
+        "pole_residual": 2.220446049250313e-16,
+        "re_MeV": 271.3809244890722,
+        "self_consistent": true,
+        "withdrawn": true
+      },
+      {
+        "E_M_GeV": 0.3,
+        "E_match_GeV": 0.4,
+        "Lambda_GeV": 1.5,
+        "M_lo": 12,
+        "S_M_GeV2": -0.09,
+        "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": {
+          "A": [
+            0.12589023472451505,
+            0.14160933637013387
+          ],
+          "I": [
+            0.19679180714027114,
+            0.14254704820662403
+          ],
+          "S": [
+            0.13996409573359622,
+            0.18468236503438917
+          ],
+          "SS": [
+            0.2763765279519357,
+            0.7963364321176529
+          ]
+        },
+        "b_sub_GeVm4": {
+          "A": -2.1278123636117354,
+          "I": 14.470333793082135,
+          "S": 7.473042098372975,
+          "SA": -1.3132409078705303,
+          "SS": 6.836519879278198
+        },
+        "crossing_viol_Nb_norm": 65.3825703978383,
+        "fitted_to_IAM": true,
+        "im_MeV": -122.39160743100602,
+        "independent_of_IAM": false,
+        "iterated": true,
+        "label": "BE14_F71_2L_iterated_SP_Roy_indep5",
+        "max_abs_delta_shift_rad_vs_IAM": {
+          "A": 0.044043984315546236,
+          "I": 0.14810330602851007,
+          "S": 0.07867765149875161,
+          "SA": 0.03398153679912944,
+          "SS": 0.2200072247019615
+        },
+        "max_fixed_point_residual": 9.43689570931383e-16,
+        "max_offgrid_unitarity_deficit": {
+          "250MeV": 5.056306566404234e-05,
+          "350MeV": 0.00036087015333330407
+        },
+        "mode": "indep5",
+        "n_iter": 5,
+        "order": 2,
+        "pole_residual": 1.1102230246251565e-16,
+        "re_MeV": 260.8938075316526,
+        "self_consistent": true,
+        "withdrawn": true
       }
     ]
   },

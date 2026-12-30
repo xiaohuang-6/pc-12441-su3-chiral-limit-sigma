@@ -49,7 +49,7 @@ g++ -std=c++17 -O2 -Wall -Wextra -Werror cpp/crosscheck.cpp -o "$TMP_BIN"
 echo "CPP17_WERROR_BUILD_OK=True"
 "$TMP_BIN"
 
-# 5. Run 34 adversarial tamper tests
+# 5. Run 38 adversarial tamper tests
 python3 tests/tamper_suite.py
 
 # 6. Verify manifest still intact (replays must be byte-identical to committed data!)
