@@ -431,6 +431,75 @@ int main() {
     long double disp_err = std::abs(exact_lhs - disp - rem);
     if (disp_err > 1e-13L) throw std::runtime_error("C++ 1L dispersive identity fail");
 
+    // 5b. Independent 5-channel massless SU(3) S+P Roy kernel check on exact 1L ChPT (L2 = 1e6 GeV^2)
+    auto kLhc = [](int l, int lp, cd S, long double spv) -> cd {
+        cd z = spv / S;
+        if (std::abs(z) > 15.0L) {
+            cd inv_z = 1.0L / z, acc(0.0L, 0.0L), pw = inv_z;
+            for (int k = 0; k < 28; ++k) {
+                long double sg = (k % 2 == 0) ? 1.0L : -1.0L;
+                long double c = 0.0L;
+                if (l == 0 && lp == 0) c = sg / (k + 3);
+                else if (l == 0 && lp == 1) c = -3.0L * sg * (k + 4) / ((k + 2) * (k + 3));
+                else if (l == 1 && lp == 0) c = sg * (-k - 2) / ((k + 3) * (k + 4));
+                else c = -3.0L * sg * (2 * (k + 3) * (k + 4) - 5 * (k + 2) * (k + 4) + 2 * (k + 2) * (k + 3)) /
+                         static_cast<long double>((k + 2) * (k + 3) * (k + 4));
+                acc += c * pw;
+                pw *= inv_z;
+            }
+            return acc;
+        }
+        cd Lv = std::log(cd(1.0L, 0.0L) + 1.0L / z), z2 = z * z;
+        if (l == 0 && lp == 0) return Lv * z2 - z + 0.5L;
+        if (l == 0 && lp == 1) return Lv * (3.0L * z2 + 6.0L * z) - 3.0L * z - 4.5L;
+        if (l == 1 && lp == 0) return Lv * (2.0L * z2 * z + z2) - 2.0L * z2 - 1.0L / 6.0L;
+        return Lv * (6.0L * z2 * z + 15.0L * z2 + 6.0L * z) - 6.0L * z2 - 12.0L * z - 0.5L;
+    };
+    const long double C_st[5][5] = {
+        {1.0L/8, 1.0L, 1.0L, 5.0L/2, 27.0L/8},
+        {1.0L/8, -3.0L/10, 1.0L/2, -1.0L, 27.0L/40},
+        {1.0L/8, 1.0L/2, 1.0L/2, 0.0L, -9.0L/8},
+        {1.0L/8, -2.0L/5, 0.0L, 1.0L/2, -9.0L/40},
+        {1.0L/8, 1.0L/5, -1.0L/3, -1.0L/6, 7.0L/40},
+    };
+    Channel b8_0(t1, "S", 3.0L, 0.071L, mu, L_be, C_zero);
+    Channel bA_0(t1, "A", 3.0L, 0.071L, mu, L_be, C_zero);
+    Channel bSA(t1, "SA", 3.0L, 0.071L, mu, L_be, C_zero);
+    Channel b27_0(t1, "SS", 3.0L, 0.071L, mu, L_be, C_zero);
+    const Channel* chs1L[5] = {&b1_0, &b8_0, &bA_0, &bSA, &b27_0};
+    const int ell5[5] = {0, 0, 1, 1, 0};
+    long double ac5[5];
+    for (int r = 0; r < 5; ++r) {
+        long double t2c = chs1L[r]->c2 / (PI_LD * chs1L[r]->F02);
+        ac5[r] = t2c * t2c;
+    }
+    const std::array<long double, 10> edges_sp = {0.0L, 0.02L, 0.1L, 0.5L, 2.0L, 10.0L, 100.0L, 2000.0L, 50000.0L, 1.0e6L};
+    long double max_sp_roy_rel = 0.0L;
+    for (int r = 0; r < 5; ++r) {
+        auto royFn = [&](cd S) -> cd {
+            cd tot(0.0L, 0.0L);
+            for (std::size_t p = 0; p + 1 < edges_sp.size(); ++p) {
+                long double mid = 0.5L * (edges_sp[p] + edges_sp[p + 1]), half = 0.5L * (edges_sp[p + 1] - edges_sp[p]);
+                for (int j = 0; j < 64; ++j) {
+                    long double spv = mid + half * gx[j];
+                    cd rhc = ac5[r] * S / (spv - S);
+                    cd lhc(0.0L, 0.0L);
+                    for (int c = 0; c < 5; ++c) {
+                        if (ac5[c] == 0.0L) continue;
+                        lhc += 2.0L * C_st[r][c] * kLhc(ell5[r], ell5[c], S, spv) * ac5[c];
+                    }
+                    tot += (gw[j] * half) * (rhc + lhc);
+                }
+            }
+            return (S / PI_LD) * tot;
+        };
+        cd ex = chs1L[r]->orders(std::sqrt(S_val))[1] / (S_val * S_val) - chs1L[r]->orders(std::sqrt(S_0))[1] / (S_0 * S_0);
+        cd ry = royFn(S_val) / (S_val * S_val) - royFn(S_0) / (S_0 * S_0);
+        long double rel = std::abs(ex - ry) / std::max(std::abs(ex), 1.0e-12L);
+        max_sp_roy_rel = std::max(max_sp_roy_rel, rel);
+    }
+    if (max_sp_roy_rel > 1e-6L) throw std::runtime_error("C++ 5-ch S+P Roy 1L check fail");
+
     // 6. Independent dChPT LO singlet sign-flip & Zwicky width check
     long double fd_crit = std::sqrt(7.0L / 3.0L);
     long double c1_crit = 1.5L - 3.5L / (fd_crit * fd_crit);
@@ -439,6 +508,7 @@ int main() {
     std::cout << "CPP17_CROSSCHECK_OK max_pole_diff_MeV=" << std::scientific << std::setprecision(3) << max_diff_MeV
               << " max_2L_unit_err=" << max_unit_err
               << " gl64_disp_err=" << disp_err
+              << " sp_roy_5ch_rel=" << max_sp_roy_rel
               << " dchpt_crit_err=" << std::abs(c1_crit) << "\n";
     return 0;
 }

@@ -99,18 +99,18 @@ Native-$F_0$ BE14 highlights:
 
 ### 3.5 Large-$n_f$ Conformal-Window Trajectory (Fixed $F_0 = 71\,\mathrm{MeV}$, BE14)
 
-| $n_f$ | 1L BE14 [MeV] ($\Gamma/m$) | 2L BE14 $C_i^r$ [MeV] ($\Gamma/m$) | 1L pure loop ($L_i^r = 0$) [MeV] |
+| $n_f$ | 1L BE14 [MeV] ($\Gamma/m$) | 2L BE14 $C_i^r$ [MeV] ($\Gamma/m$) | 1L pure loop ($L_i^r = 0$) [MeV] ($\Gamma/m$) |
 |---:|---:|---:|---:|
-| 2 | `329.27 - 211.44i` (`1.284`) | `351.22 - 216.08i` (`1.230`) | `339.24 - 167.13i` |
-| 3 | `276.56 - 143.08i` (`1.035`) | `271.81 - 156.41i` (`1.151`) | `275.99 - 119.09i` |
-| 4 | `238.43 - 99.66i` (`0.836`) | `231.31 - 119.30i` (`1.032`) | `236.97 - 93.29i` |
-| 5 | `209.09 - 74.82i` (`0.716`) | `203.13 - 97.42i` (`0.959`) | `209.97 - 77.13i` |
-| 6 | `186.83 - 59.74i` (`0.639`) | `182.40 - 83.34i` (`0.914`) | `189.94 - 66.05i` |
-| 8 | `156.04 - 42.94i` (`0.550`) | `153.97 - 66.25i` (`0.861`) | `161.82 - 51.77i` |
-| 10 | `135.82 - 33.95i` (`0.500`) | `135.20 - 56.09i` (`0.830`) | `142.73 - 42.92i` |
-| 12 | `121.42 - 28.35i` (`0.467`) | `121.73 - 49.23i` (`0.809`) | `128.75 - 36.88i` |
+| 2 | `329.27 - 211.44i` (`1.284`) | `351.22 - 216.08i` (`1.230`) | `339.24 - 167.13i` (`0.985`) |
+| 3 | `276.56 - 143.08i` (`1.035`) | `271.81 - 156.41i` (`1.151`) | `275.99 - 119.09i` (`0.863`) |
+| 4 | `238.43 - 99.66i` (`0.836`) | `231.31 - 119.30i` (`1.032`) | `236.97 - 93.29i` (`0.787`) |
+| 5 | `209.09 - 74.82i` (`0.716`) | `203.13 - 97.42i` (`0.959`) | `209.97 - 77.13i` (`0.735`) |
+| 6 | `186.83 - 59.74i` (`0.639`) | `182.40 - 83.34i` (`0.914`) | `189.94 - 66.05i` (`0.695`) |
+| 8 | `156.04 - 42.94i` (`0.550`) | `153.97 - 66.25i` (`0.861`) | `161.82 - 51.77i` (`0.640`) |
+| 10 | `135.82 - 33.95i` (`0.500`) | `135.20 - 56.09i` (`0.830`) | `142.73 - 42.92i` (`0.601`) |
+| 12 | `121.42 - 28.35i` (`0.467`) | `121.73 - 49.23i` (`0.809`) | `128.75 - 36.88i` (`0.573`) |
 
-This establishes a crucial non-dilaton baseline when interpreting lattice spectroscopy such as LatKMI (`arXiv:2505.08658v2`, Fig. 18, visually inspected: at $N_f = 4$, $M_\sigma \approx 0.30 > M_\pi \approx 0.20$; at $N_f = 8$, $M_\sigma \approx M_\pi \approx 0.12\text{–}0.13$ at $a m_f = 0.012$).
+Thus the BE14 columns drop from `329.27 -> 121.42 MeV` (1L BE14, $\Gamma/m$: `1.284 -> 0.467`) and `351.22 -> 121.73 MeV` (2L BE14 $C_i^r$, $\Gamma/m$: `1.230 -> 0.809`), while pure one-loop chiral loops ($L_i^r = 0$, no LECs) independently drop from `339.24 -> 128.75 MeV` ($\Gamma/m$: `0.985 -> 0.573`). Both establish a non-dilaton baseline when interpreting lattice spectroscopy such as LatKMI (`arXiv:2505.08658v2`, Fig. 18, visually inspected: at $N_f = 4$, $M_\sigma \approx 0.30 > M_\pi \approx 0.20$; at $N_f = 8$, $M_\sigma \approx M_\pi \approx 0.12\text{–}0.13$ at $a m_f = 0.012$).
 
 ## 4. Theorem 3 — Crossing, Roy-Type Dispersion, Positivity, and Dilaton-ChPT (`results_t3.json`)
 
@@ -131,16 +131,57 @@ Tree-level $c_2 = \frac{1}{2}\partial_s^2 T|_{t=0, u=-s}$ evaluates to:
 
 All `7` NLO/IAM fits (`BE14_NLO_p4`, `GNP02_Kl4_Op4`, `GNP02_fit`, `NP10_BDM04_RS`, `NP10_FitI`, `NP10_FitII`, `NP10_IAMIII`) satisfy `pi0pi0, 27, pi+pi0 > 0`. The `5` NNLO/GL85 fits (`BE14_NNLO`, `BE14_free`, `GL85`, `GNP02_ChPT`, `GNP02_Kl4_Op6`) give `pi0pi0 <= 0` (`-3.12, -2.72, -3.20, 0.00, -1.92` $\times 10^{-3}$), illustrating why massless IR chiral logs must be regulated at Euclidean $s = i s_0$ before applying forward positivity to finite-mass NNLO LECs.
 
-### 4.3 Exact Dispersive Identities & Self-Consistent Roy-Type Continuation
+### 4.3 Exact Dispersive Identities, $S+P$ Roy-Type Derivation, and Iterated Continuation
 
 Using 110-dps 64-point Gauss-Legendre quadrature across 8 geometric panels on $[0, \Lambda^2]$ (with the exact LHC sign $+ds'/((s'+S)(s'+S_0))$ under $u' = -s'$ and exact circle remainder, zero sign hedging):
 - **Exact 1L Roy-type identity** ($\Lambda^2 = 100\,\mathrm{GeV}^2$, $S = (0.30-0.15i)^2$, $S_0 = 0.25i\,\mathrm{GeV}^2$): error **`1.653e-59`** (Arb) and **`1.648e-17`** (ISO C++17).
 - **Exact 2L double-log dispersive identity** ($\Lambda^2 = 10^6\,\mathrm{GeV}^2$): relative error **`8.496e-07`**.
-- **Self-consistent $S+P$ static-kernel Roy-type Sheet-V continuation** (BE14, $F_0 = 71\,\mathrm{MeV}$, matched at $S_m = -(0.20\,\mathrm{GeV})^2$; noting $\mathbf{10}+\overline{\mathbf{10}}$ has $t_2 = 0$ and $\operatorname{Im} t_4 = \operatorname{Im} t_6 = 0$ identically):
-  - 1L IAM $\to$ Roy-type: `274.67 - 129.24i` ($\Lambda = 1.2$), `274.64 - 129.21i` ($\Lambda = 1.5$), `274.63 - 129.20i MeV` ($\Lambda = 2.0\,\mathrm{GeV}$), residual `5.8e-43`–`6.9e-43`.
-  - 2L IAM $\to$ Roy-type: `269.10 - 134.44i` ($\Lambda = 1.2$), `269.09 - 134.43i` ($\Lambda = 1.5$), `269.09 - 134.43i MeV` ($\Lambda = 2.0\,\mathrm{GeV}$), residual `5.8e-43`–`6.0e-43`.
 
-*Honest caveat:* This is a truncated $S+P$ static-kernel massless Roy-type continuation (no $D$-wave or $4\pi/6\pi$ Regge tails), not full coupled-channel Roy–Steiner equations.
+**Exact derivation of the massless $SU(3)$ $S+P$ Roy-type equations.** *(Correcting round-1 review point 1: the earlier prototype multiplied the LHC integral $\operatorname{Im} I_0/s'^2$ by $S^2/\pi$ instead of $S/\pi$, omitted the exact $S+P$ projection kernels, omitted Sokhotski–Plemelj subtraction above threshold, and called un-iterated IAM-driven results "self-consistent".)*
+
+In the exact three-flavor chiral limit ($s + t + u = 0$), the partial-wave convention of `t1`/`t2` is $t_l^R(s) = \frac{1}{64\pi}\int_{-1}^{1} P_l(x) T^R(s,t,u)\,dx$, i.e. $T^R(s,t,u) = 32\pi \sum_l (2l+1) t_l^R(s) P_l(x)$ with $t = -\frac{s}{2}(1-x)$ and $u = -\frac{s}{2}(1+x)$. Starting from the twice-subtracted fixed-$t$ dispersion relation
+$$\mathbf{T}(s,t,u) = \mathbf{c}(t) + (s-u)\mathbf{d}(t) + \frac{1}{\pi}\int_0^\infty \frac{ds'}{s'^2}\left[\frac{s^2}{s'-s} I + \frac{u^2}{s'-u} C_{su}\right]\operatorname{Im}\mathbf{T}(s',t),$$
+enforcing $s \leftrightarrow u$ crossing fixes $\mathbf{c}(t) = P_+ \mathbf{c}(t)$, $\mathbf{d}(t) = P_- \mathbf{d}(t)$ ($P_\pm = (I \pm C_{su})/2$), and enforcing $\mathbf{T}(0,t,-t) = C_{st}\mathbf{T}(t,0,-t)$ with $\mathbf{T}(0,0,0) = 0$ eliminates $\mathbf{c}(t), \mathbf{d}(t)$ in favor of $\mathbf{T}'(0,0)$ and $\operatorname{Im}\mathbf{T}(s',0)$. Using the exact group-theory identities $C_{su}C_{st} = C_{st}P$, $C_{st}C_{su} = C_{su}P$, and $C_{su}C_{st}C_{su} = P$ (all verified symbolically across all $5\times 5$ entries in `scripts/t3_chiral_dispersion_and_dilaton.py`), the $1/(s'+t)$ residue cancels identically across all 25 entries, the subtraction polynomial reproduces $\mathbf{T}_2(s,t,u)$ identically, and the $S$-wave ($l'=0$, $P=+1$) plus $P$-wave ($l'=1$, $P=-1$) truncation simplifies identically to the manifestly $s \leftrightarrow t \leftrightarrow u$ crossing-symmetric form:
+$$\mathbf{T}(s,t,u) = \mathbf{T}_2(s,t,u) + \frac{32\pi}{\pi}\int_0^\infty \frac{ds'}{s'^2}\left\{\left[\frac{s^2}{s'-s}I + \frac{t^2}{s'-t}C_{st} + \frac{u^2}{s'-u}C_{su}\right]\operatorname{Im}\mathbf{t}_0(s') + 3\left[\frac{s(t-u)}{s'-s}I + \frac{t(s-u)}{s'-t}C_{st} + \frac{u(t-s)}{s'-u}C_{su}\right]\operatorname{Im}\mathbf{t}_1(s')\right\}.$$
+
+Projecting onto $l \in \{0, 1\}$ with $t = -S v$, $u = -S(1-v)$, $x = 1 - 2v$, $\frac{1}{2}dx = dv$, and $z = s'/S$, the factor $32\pi/(64\pi) = \frac{1}{2}$ yields the dimensionally balanced partial-wave Roy equation (every term dimensionless since $S\,ds'/s'^2 \sim [1]$):
+$$t_l^R(S) = t_{2,l}^R(S) + b_{\mathrm{sub}}^R S^2 + \frac{S}{\pi}\int_0^{\Lambda^2} \frac{ds'}{s'^2}\left[\frac{S}{s'-S}\operatorname{Im} t_l^R(s') + 2\sum_{R'} C_{st}^{RR'} k_{l,l'}(s'/S)\operatorname{Im} t_{l'}^{R'}(s')\right],$$
+where $l' = 0$ for $R' \in \{\mathbf{1}, \mathbf{8}_s, \mathbf{27}\}$ and $l' = 1$ for $R' \in \{\mathbf{8}_a, \mathbf{10}+\overline{\mathbf{10}}\}$. The $t$- and $u$-channel projections satisfy $u/t = (-1)^{l+l'}$, matching $C_{su}^{RR'}/C_{st}^{RR'} = (-1)^{l+l'}$ so they add constructively to $2C_{st}^{RR'}$ in all four blocks. With $L = \ln(1 + 1/z)$, polynomial division gives the exact elementary LHC kernels:
+$$k_{00}(z) = L z^2 - z + \tfrac{1}{2}, \qquad k_{01}(z) = L(3z^2 + 6z) - 3z - \tfrac{9}{2},$$
+$$k_{10}(z) = L(2z^3 + z^2) - 2z^2 - \tfrac{1}{6}, \qquad k_{11}(z) = L(6z^3 + 15z^2 + 6z) - 6z^2 - 12z - \tfrac{1}{2},$$
+all superconvergent as $O(1/z)$ with exact leading coefficients `(1/3, -2, -1/6, +1/2)` (making the integrand $O(S^2/s'^3)$). Because exact 1-loop $SU(3)$ ChPT has only $S$- and $P$-wave imaginary parts, the 5-channel system reproduces $t_4^R(S)/S^2 - t_4^R(S_0)/S_0^2$ at $\Lambda^2 = 10^6\,\mathrm{GeV}^2$ across **all five channels** to relative error `I: 7.96e-08`, `S: 8.52e-08`, `A: 9.97e-08`, `SA: 5.27e-75`, `SS: 1.47e-08` (Arb) and `max_rel = 9.972e-08` (independent ISO C++17).
+
+**Single-pass IAM-driven $S+P$ Roy-type continuation** (`iterated = false`, `self_consistent = false`; BE14, $F_0 = 71\,\mathrm{MeV}$, matched at $S_M = -(0.20\,\mathrm{GeV})^2$; above-threshold values evaluated via exact Sokhotski–Plemelj principal-value subtraction so $\operatorname{Im} t_{\mathrm{Roy}} = \operatorname{Im} t_{\mathrm{IAM}}$ identically):
+
+| Input | $\Lambda$ [GeV] | $b_{\mathrm{sub}}^{\mathbf{1}}$ [GeV$^{-4}$] | Pole [MeV] (matched $b$) | Pole [MeV] ($b = 0$) | IAM vs Roy $\mathbf{1}$ (`250/350/450`) | Unitarity deficit $\mathbf{1}$ (`250/350/450`) |
+|---|---:|---:|---:|---:|---:|---:|
+| 1L IAM | 1.2 | `3.621` | `278.14 - 144.44i` | `295.64 - 151.38i` | `0.01% / 0.16% / 0.34%` | `0.0001 / 0.0011 / 0.0010` |
+| 1L IAM | 1.5 | `3.535` | `278.14 - 144.44i` | `295.09 - 151.19i` | `0.01% / 0.16% / 0.34%` | `0.0001 / 0.0011 / 0.0010` |
+| 1L IAM | 2.0 | `3.480` | `278.14 - 144.44i` | `294.74 - 151.08i` | `0.01% / 0.16% / 0.34%` | `0.0001 / 0.0011 / 0.0010` |
+| 2L IAM | 1.2 | `14.237` | `261.71 - 140.04i` | `338.68 - 168.82i` | `4.06% / 12.03% / 34.55%` | `0.0196 / 0.1017 / 0.2878` |
+| 2L IAM | 1.5 | `14.196` | `261.71 - 140.05i` | `337.93 - 168.89i` | `4.06% / 12.02% / 34.54%` | `0.0196 / 0.1017 / 0.2877` |
+| 2L IAM | 2.0 | `14.192` | `261.71 - 140.05i` | `337.86 - 168.89i` | `4.06% / 12.02% / 34.54%` | `0.0196 / 0.1017 / 0.2877` |
+
+At $\Lambda = 1.5\,\mathrm{GeV}$, the above-threshold IAM-vs-Roy relative mismatches (`250/350/450 MeV`) in the remaining active channels are: 1L `S: 0.74%/2.26%/5.99%`, `A: 3.04%/6.50%/8.99%`, `SS: 20.46%/54.42%/113.81%`; 2L `S: 3.85%/9.09%/17.98%`, `A: 4.32%/6.01%/5.54%`, `SS: 11.14%/32.12%/72.05%`. The much larger 2L singlet mismatch (`4.1%`–`34.5%`, $b_{\mathrm{sub}}^{\mathbf{1}} = 14.20\,\mathrm{GeV}^{-4}$) directly reflects the violation of analyticity by the standard 2L IAM Sheet-I ghost poles at $|E| \ge 469.28\,\mathrm{MeV}$.
+
+**Iterated self-consistent 5-channel $S+P$ Roy + elastic-unitarity solution** (`iterated = true`, `self_consistent = true`): To impose self-consistency directly, we parameterize $g_R(s) = \sin^2\delta_R(s)/s^2$ on Chebyshev–Lobatto nodes on $[0, E_m^2]$ with exact $C^0$ boundary pins $g_R(0) = (c_{2,R})^2$ and $g_R(E_m^2) = g_R^{\mathrm{IAM}}(E_m^2)$ (eliminating the logarithmic endpoint cusp), keep the UV tail $s' > E_m^2$ fixed to IAM input, and solve $\operatorname{Re} t_R^{\mathrm{Roy}}[\sin^2\delta](s_i) = \frac{1}{2}\sin 2\delta_R(s_i)$ across all 5 $SU(3)$ channels simultaneously via damped Newton / Levenberg–Marquardt (matching at $E_m = 0.40\,\mathrm{GeV}$ stays strictly below the 2L Sheet-I ghost poles):
+
+| UV tail | $\Lambda$ [GeV] | $E_m$ [GeV] | $M_{\mathrm{lo}}$ | Iter | $\|F\|_\infty$ | $b_{\mathrm{sub}}^{\mathbf{1}}$ [GeV$^{-4}$] | Sheet-V Pole [MeV] | Max off-grid def. (`250/350`) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1L IAM | 1.2 | 0.40 | 12 | 4 | `2.70e-13` | `4.711` | `277.57 - 140.88i` | `8.4e-5 / 5.8e-4` |
+| 1L IAM | 1.5 | 0.40 | 12 | 4 | `2.70e-13` | `4.623` | `277.57 - 140.87i` | `8.4e-5 / 5.8e-4` |
+| 1L IAM | 2.0 | 0.40 | 12 | 4 | `2.71e-13` | `4.569` | `277.57 - 140.88i` | `8.4e-5 / 5.8e-4` |
+| 2L IAM | 1.2 | 0.40 | 12 | 4 | `7.22e-16` | `10.591` | `271.38 - 136.03i` | `7.6e-5 / 5.2e-4` |
+| 2L IAM | 1.5 | 0.40 | 12 | 4 | `2.22e-16` | `10.551` | `271.38 - 136.03i` | `7.6e-5 / 5.2e-4` |
+| 2L IAM | 2.0 | 0.40 | 12 | 4 | `3.89e-16` | `10.547` | `271.38 - 136.03i` | `7.6e-5 / 5.2e-4` |
+| 1L IAM (sys) | 1.5 | 0.40 | 10 | 4 | `6.86e-14` | `4.488` | `278.00 - 140.73i` | `1.7e-4 / 1.0e-3` |
+| 2L IAM (sys) | 1.5 | 0.40 | 10 | 4 | `5.00e-16` | `10.484` | `271.54 - 136.03i` | `1.5e-4 / 9.0e-4` |
+| 1L IAM (sys) | 1.5 | 0.45 | 10 | 5 | `4.44e-16` | `4.342` | `279.46 - 139.89i` | `1.2e-4 / 6.0e-4` |
+| 2L IAM (sys) | 1.5 | 0.45 | 10 | 5 | `4.73e-13` | `10.396` | `273.64 - 133.32i` | `2.9e-4 / 2.1e-3` |
+
+Notice the dramatic consistency improvement: iterating shifts the 2L pole from `261.71 - 140.05i` (single-pass) back to **`271.38 - 136.03i MeV`** (matching 2L IAM mass `271.81 MeV` to `0.4 MeV`), is cutoff-invariant to `< 0.01 MeV` across $\Lambda = 1.2\text{–}2.0\,\mathrm{GeV}$, shifts by `<= 0.43 MeV` between $M_{\mathrm{lo}} = 10$ and $12$, and shifts by `<= 2.3 MeV` in $\mathrm{Re}$ / `<= 2.7 MeV` in $\mathrm{Im}$ when moving $E_m = 0.40 \to 0.45\,\mathrm{GeV}$. Maximum phase shifts vs IAM at $E_m = 0.40\,\mathrm{GeV}$ remain small (`1L`: `I=0.013, S=0.014, A=0.019, SA=0.018, SS=0.185 rad`; `2L`: `I=0.073, S=0.032, A=0.011, SA=0.012, SS=0.098 rad`).
+
+*Honest caveat:* This is a truncated $S+P$ massless $SU(3)$ twice-subtracted Roy-type system (no $D$-wave or $4\pi/6\pi$ inelastic/Regge tails) with UV input $s' > E_m^2$ held fixed to IAM, not full coupled-channel Roy–Steiner equations with experimental/lattice high-energy input.
 
 ### 4.4 LO + NLO Dilaton-ChPT ($\text{dChPT}$) & `2512.12315v2` Audit
 
@@ -169,10 +210,11 @@ Recomputing `arXiv:2512.12315v2` Table 2 gives $\chi^2/6 = 0.6638$ (vs printed `
 
 ## 6. Independent Cross-Check & Tamper Verification
 
-Zero-dependency ISO C++17 (`g++ -std=c++17 -O2 -Wall -Wextra -Werror cpp/crosscheck.cpp`) independently parses `data/results_t1.json` and `data/results_t2.json`, re-evaluates 16 Sheet-V / label-II / large-$n_f$ poles, exact 2L unitarity, 64-point composite Gauss-Legendre 1L dispersive identity (exact sign), and dChPT critical ratio:
+Zero-dependency ISO C++17 (`g++ -std=c++17 -O2 -Wall -Wextra -Werror cpp/crosscheck.cpp`) independently parses `data/results_t1.json` and `data/results_t2.json`, re-evaluates 16 Sheet-V / label-II / large-$n_f$ poles, exact 2L unitarity, 64-point composite Gauss-Legendre 1L dispersive identity (exact sign), the 5-channel massless $SU(3)$ $S+P$ Roy kernel verification on exact 1L ChPT ($\Lambda^2 = 10^6\,\mathrm{GeV}^2$), and dChPT critical ratio:
 - `max_pole_diff_MeV = 3.533e-14`
 - `max_2L_unit_err = 3.578e-17`
 - `gl64_disp_err = 1.648e-17`
+- `sp_roy_5ch_rel = 9.972e-08`
 - `dchpt_crit_err = 2.168e-19`
 
-All `30/30` adversarial tamper tests (`tests/tamper_suite.py`) reject mutations across T1–T4, manifest SHA-256 tampering, `python3 -O`, and `PYTHONOPTIMIZE=1`.
+All `34/34` adversarial tamper tests (`tests/tamper_suite.py`) reject mutations across T1–T4 (including `S+P` Roy residue/ratio/self-consistency guards), manifest SHA-256 tampering, `python3 -O`, and `PYTHONOPTIMIZE=1`.

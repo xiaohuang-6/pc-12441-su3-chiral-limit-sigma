@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""30 adversarial math, physics, schema, and SHA-256 manifest tamper tests for PC-12441.
+"""34 adversarial math, physics, schema, and SHA-256 manifest tamper tests for PC-12441.
 
 Every test constructs an isolated temporary copy (or in-memory mutation) and verifies that
 our validation gates REJECT the tampered artifact. Zero mutations touch the working repo.
@@ -95,8 +95,22 @@ def _validate_t3(d: dict) -> None:
     assert cm["C_su_equals_P_Cst_P"] is True
     assert cm["C_st_maps_LO_T2_exactly"] is True
     assert cm["row_sums_8_0_0_0_0"] is True
-    assert d["dispersion_roy_type"]["exact_1L_Roy_identity_err_with_UV_rem"] < 1e-40
-    assert d["dispersion_roy_type"]["exact_2L_doublelog_disp_rel_err"] < 1e-4
+    dr = d["dispersion_roy_type"]
+    assert dr["exact_1L_Roy_identity_err_with_UV_rem"] < 1e-40
+    assert dr["exact_2L_doublelog_disp_rel_err"] < 1e-4
+    kd = dr["SP_Roy_kernel_derivation"]
+    assert kd["residue_1_over_sp_plus_t_cancels_identically"] is True
+    assert kd["exact_LO_subtraction_matches_T2"] is True
+    assert kd["u_over_t_ratios"] == {"k_00": 1, "k_01": -1, "k_10": -1, "k_11": 1}
+    assert all(v["rel_err"] < 1e-6 for v in kd["exact_1L_ChPT_5ch_verify_L2_1e6"].values())
+    sp_runs = dr["single_pass_IAM_driven_Roy_type"]
+    assert len(sp_runs) == 6
+    assert all(r["iterated"] is False and r["self_consistent"] is False for r in sp_runs)
+    assert all(r["residual"] < 1e-12 for r in sp_runs)
+    it_runs = dr["iterated_self_consistent_SP_Roy"]
+    assert len(it_runs) == 6
+    assert all(r["iterated"] is True and r["self_consistent"] is True for r in it_runs)
+    assert all(r["max_fixed_point_residual"] < 1e-11 and r["pole_residual"] < 1e-12 for r in it_runs)
     dc = d["dilaton_chpt"]
     assert abs(dc["su3_FD_over_F0_crit_singlet_signflip"] - (7.0 / 3.0) ** 0.5) < 1e-10
     assert dc["su3_FD_over_F0_crit_27_repulsive"] == 1.0
@@ -167,16 +181,22 @@ def main() -> None:
     add("T2_rim_adj_II_spoof", m15); add("T2_sheetI_ghost", m16)
     add("T2_rg_mu_drift", m17); add("T2_large_nf_nonmonotonic", m18)
 
-    # T3 mutations (19..24)
+    # T3 mutations (19..28)
     def m19(): x = copy.deepcopy(t3); x["su3_crossing_matrix"]["C_st_squared_is_I"] = False; _validate_t3(x)
     def m20(): x = copy.deepcopy(t3); x["dispersion_roy_type"]["exact_1L_Roy_identity_err_with_UV_rem"] = 1e-6; _validate_t3(x)
     def m21(): x = copy.deepcopy(t3); x["dispersion_roy_type"]["exact_2L_doublelog_disp_rel_err"] = 0.05; _validate_t3(x)
     def m22(): x = copy.deepcopy(t3); x["dilaton_chpt"]["su3_FD_over_F0_crit_singlet_signflip"] = 1.0; _validate_t3(x)
     def m23(): x = copy.deepcopy(t3); x["dilaton_chpt"]["dilaton_positivity_d2_identity_verified"] = False; _validate_t3(x)
     def m24(): x = copy.deepcopy(t3); x["dilaton_chpt"]["stegeman_zwicky_2512_table2_audit"]["chi2_over_6_calc"] = 2.5; _validate_t3(x)
+    def m31(): x = copy.deepcopy(t3); x["dispersion_roy_type"]["SP_Roy_kernel_derivation"]["residue_1_over_sp_plus_t_cancels_identically"] = False; _validate_t3(x)
+    def m32(): x = copy.deepcopy(t3); x["dispersion_roy_type"]["SP_Roy_kernel_derivation"]["u_over_t_ratios"]["k_01"] = 1; _validate_t3(x)
+    def m33(): x = copy.deepcopy(t3); x["dispersion_roy_type"]["single_pass_IAM_driven_Roy_type"][0]["self_consistent"] = True; _validate_t3(x)
+    def m34(): x = copy.deepcopy(t3); x["dispersion_roy_type"]["iterated_self_consistent_SP_Roy"][0]["max_fixed_point_residual"] = 1e-3; _validate_t3(x)
     add("T3_crossing_sq_false", m19); add("T3_1L_roy_err_high", m20)
     add("T3_2L_disp_err_high", m21); add("T3_dchpt_wrong_crit_ratio", m22)
     add("T3_dilaton_pos_false", m23); add("T3_2512_chi2_wrong", m24)
+    add("T3_roy_residue_cancel_false", m31); add("T3_roy_ut_ratio_wrong", m32)
+    add("T3_single_pass_mislabeled_sc", m33); add("T3_iterated_roy_res_high", m34)
 
     # Audit & HPC mutations (25..27)
     def m25(): x = copy.deepcopy(aud); x["checked_by_calculation"][0]["flagged"] = True; _validate_audit(x)

@@ -332,23 +332,170 @@ def derive_positivity_bounds(t1_data: dict) -> dict:
 
 
 def dispersive_consistency_and_sheetV(t1_data: dict, t2_data: dict, C_st: sp.Matrix, C_su: sp.Matrix) -> dict:
-    """Verify exact twice-subtracted massless SU(3) fixed-t dispersion relation on 1L ChPT,
-    and run self-consistent 1L/2L IAM + Regge absorptive Roy-type continuation to Sheet V.
+    """Verify exact twice-subtracted massless SU(3) fixed-t and S+P Roy dispersion relations on 1L ChPT,
+    compute the exact 2L double-log dispersive check, run the corrected dimensionally balanced
+    single-pass IAM-driven S+P Roy-type continuation, and solve the iterated 5-channel self-consistent
+    S+P Roy + elastic-unitarity system on [0, E_match].
     """
-    be = t2mod.LEC_SETS["BE14_NNLO"]
-    gnp = t2mod.LEC_SETS["GNP02_fit"]
-    mu = t2mod.arb_from_dec("0.770")
+    import numpy as np
 
-    # 1. EXACT test of once/twice-subtracted massless SU(3) dispersive identity on 1L ChPT partial waves!
-    # For any analytic function of the form f(s) = a*s + b*s^2 + c*s^2*(2 - ln(-s/mu^2)) + d*s^2*(2 - ln(s/mu^2)):
-    #   Im f(s' + i0+) = pi * c * s'^2   (for s' > 0)
-    #   Im f(-s' + i0+) = -pi * d * s'^2 (for s' > 0, left-hand cut!)
-    # With subtraction at s = 0 and UV cutoff Lambda^2 (exact contour integral!):
-    #   f_disp(s) = a*s + b_eff(Lambda)*s^2
-    #               + (s^2 / pi) int_0^{Lambda^2} [ Im f(s') / (s'^2 (s' - s)) ] ds'
-    #               + (s^2 / pi) int_0^{Lambda^2} [ Im f(-s') / (s'^2 (s' + s)) ] ds'
-    # Check exact analytical evaluation: int_0^{L2} ds'/(s' - s) = ln(L2 - s) - ln(-s) -> as L2 >> |s|, ln(L2/mu^2) - ln(-s/mu^2)!
-    # Verify on exact 1L SU(3) singlet partial wave t4^I(s) in 80-dps Arb using 64-pt Gauss-Legendre!
+    be = t2mod.LEC_SETS["BE14_NNLO"]
+    mu = t2mod.arb_from_dec("0.770")
+    F0 = t2mod.arb_from_dec("0.071")
+
+    # ------------------------------------------------------------------
+    # 0. Exact SymPy derivation of the massless SU(3) S+P Roy kernels
+    # ------------------------------------------------------------------
+    s_sy, t_sy, u_sy, sp_sy, v_sy, z_sy = sp.symbols("s t u sp v z")
+    L_sy = sp.Symbol("L")  # L = ln(1 + 1/z) = ln(1 + S/s')
+    P_par = sp.diag(1, 1, -1, -1, 1)
+    I5 = sp.eye(5)
+    assert sp.simplify(C_su * C_st - C_st * P_par) == sp.zeros(5, 5)
+    assert sp.simplify(C_st * C_su - C_su * P_par) == sp.zeros(5, 5)
+    assert sp.simplify(C_su * C_st * C_su - P_par) == sp.zeros(5, 5)
+
+    # Exact LO subtraction polynomial reproduction: T_sub = -(u C_st + s C_su C_st) T'(0,0) = T_2(s,t,u)
+    d0 = sp.Matrix([3, sp.Rational(3, 2), sp.Rational(3, 2), 0, -1])
+    T2_sy = sp.Matrix([3 * s_sy, sp.Rational(3, 2) * s_sy, sp.Rational(3, 2) * (t_sy - u_sy), 0, -s_sy])
+    Tsub_sy = -(u_sy * C_st + s_sy * C_su * C_st) * d0
+    assert all(sp.simplify(e.subs(u_sy, -s_sy - t_sy)) == 0 for e in (Tsub_sy - T2_sy))
+
+    # Exact cancellation of the 1/(s' + t) residue across all 25 entries at t = -s':
+    Res1 = (u_sy * C_st + s_sy * C_su * C_st) * C_su / sp_sy
+    Res2 = -(s_sy * I5 + u_sy * C_su) * P_par / sp_sy
+    assert sp.simplify(Res1 + Res2) == sp.zeros(5, 5)
+
+    # Verify exact fixed-t crossing-symmetric kernels for l'=0 (P=+1, P0=1) and l'=1 (P=-1, P0=3):
+    u_ex = -s_sy - t_sy
+    for l_p, p_sign, P0_val, Pl_val in [(0, 1, 1, 1), (1, -1, 3, 3 * (1 + 2 * t_sy / sp_sy))]:
+        c_I = sp.simplify(-t_sy * s_sy * p_sign * P0_val / (sp_sy + t_sy)
+                          - s_sy * u_ex * sp_sy * Pl_val / ((sp_sy + t_sy) * (sp_sy - s_sy)))
+        c_st = sp.simplify(-t_sy * (u_ex + p_sign * s_sy) * P0_val / (sp_sy - t_sy))
+        c_su = sp.simplify(-t_sy * u_ex * p_sign * P0_val / (sp_sy + t_sy)
+                           - s_sy * u_ex * sp_sy * Pl_val / ((sp_sy + t_sy) * (sp_sy - u_ex)))
+        if l_p == 0:
+            assert sp.simplify(c_I - s_sy ** 2 / (sp_sy - s_sy)) == 0
+            assert sp.simplify(c_st - t_sy ** 2 / (sp_sy - t_sy)) == 0
+            assert sp.simplify(c_su - u_ex ** 2 / (sp_sy - u_ex)) == 0
+        else:
+            assert sp.simplify(c_I - 3 * s_sy * (t_sy - u_ex) / (sp_sy - s_sy)) == 0
+            assert sp.simplify(c_st - 3 * t_sy * (s_sy - u_ex) / (sp_sy - t_sy)) == 0
+            assert sp.simplify(c_su - 3 * u_ex * (t_sy - s_sy) / (sp_sy - u_ex)) == 0
+
+    # Derive the four exact dimensionless LHC partial-wave kernels k_{l, l'}(z) (z = s'/S)
+    # via polynomial division, where t = -S*v, u = -S*(1-v), x = 1 - 2v, (1/2) dx = dv.
+    # Because T(s,t,u) = 32*pi sum (2l+1) t_l P_l(x) and t_l = (1/(64*pi)) int P_l T dx,
+    # the factor 32*pi/(64*pi) = 1/2 gives t_l(S) = t_{2,l}(S) + (S/pi) int_0^{L2} (ds'/s'^2)
+    #   [ (S/(s'-S)) Im t_l(s') + 2 sum_{R'} C_st^{R,R'} k_{l,l'}(s'/S) Im t_{l'}^{R'}(s') ]
+    # (every term is manifestly dimensionless: S * ds'/s'^2 ~ [1]!).
+    def int_poly_over_zpv(poly_v: sp.Expr) -> sp.Expr:
+        q, r = sp.div(sp.Poly(poly_v, v_sy), sp.Poly(v_sy + z_sy, v_sy), domain=sp.QQ[z_sy])
+        res = sp.integrate(q.as_expr(), (v_sy, 0, 1)) + r.as_expr() * L_sy
+        return sp.collect(sp.expand(res), L_sy)
+
+    t_v, u_v, x_v = -v_sy, -(1 - v_sy), 1 - 2 * v_sy
+    kernel_exprs = {}
+    kernel_c_inf = {}
+    kernel_ut_ratios = {}
+    for l in (0, 1):
+        Pl = sp.legendre(l, x_v)
+        for lp in (0, 1):
+            kt = t_v ** 2 if lp == 0 else 3 * t_v * (1 - u_v)
+            ku = u_v ** 2 if lp == 0 else 3 * u_v * (t_v - 1)
+            rt = int_poly_over_zpv(sp.expand(Pl * kt))
+            ru = int_poly_over_zpv(sp.expand((Pl * ku).subs(v_sy, 1 - v_sy)))
+            ratio = sp.simplify(ru / rt)
+            assert ratio == (-1) ** (l + lp)
+            c_inf = sp.integrate(sp.expand(Pl * kt), (v_sy, 0, 1))
+            kernel_exprs[f"k_{l}{lp}"] = str(rt)
+            kernel_c_inf[f"k_{l}{lp}"] = str(c_inf)
+            kernel_ut_ratios[f"k_{l}{lp}"] = int(ratio)
+
+    assert kernel_c_inf == {"k_00": "1/3", "k_01": "-2", "k_10": "-1/6", "k_11": "1/2"}
+
+    # Exact closed-form kernels (Arb and complex128) with exact 1/z power series for |z| > 15
+    def k_lhc_acb(l: int, lp: int, S: acb, sp_v: arb) -> acb:
+        z = acb(sp_v) / S
+        if float(abs(z).lower()) > 15.0:
+            inv_z = acb(1) / z
+            acc = acb(0)
+            pw = inv_z
+            for k in range(28):
+                sg = 1 if (k % 2 == 0) else -1
+                if (l, lp) == (0, 0):
+                    num, den = sg, k + 3
+                elif (l, lp) == (0, 1):
+                    num, den = -3 * sg * (k + 4), (k + 2) * (k + 3)
+                elif (l, lp) == (1, 0):
+                    num, den = sg * (-k - 2), (k + 3) * (k + 4)
+                else:
+                    num = -3 * sg * (2 * (k + 3) * (k + 4) - 5 * (k + 2) * (k + 4) + 2 * (k + 2) * (k + 3))
+                    den = (k + 2) * (k + 3) * (k + 4)
+                acc += (acb(num) / acb(den)) * pw
+                pw *= inv_z
+            return acc
+        Lv = (acb(1) + acb(1) / z).log()
+        z2 = z * z
+        if (l, lp) == (0, 0):
+            return Lv * z2 - z + acb("0.5")
+        if (l, lp) == (0, 1):
+            return Lv * (acb(3) * z2 + acb(6) * z) - acb(3) * z - acb("4.5")
+        if (l, lp) == (1, 0):
+            return Lv * (acb(2) * z2 * z + z2) - acb(2) * z2 - acb(1) / acb(6)
+        return Lv * (acb(6) * z2 * z + acb(15) * z2 + acb(6) * z) - acb(6) * z2 - acb(12) * z - acb("0.5")
+
+    def k_lhc_c128(l: int, lp: int, S: complex, spv: float) -> complex:
+        z = spv / S
+        if abs(z) > 15.0:
+            inv_z = 1.0 / z
+            acc = 0.0j
+            pw = inv_z
+            for k in range(28):
+                sg = 1.0 if (k % 2 == 0) else -1.0
+                if (l, lp) == (0, 0):
+                    c = sg / (k + 3)
+                elif (l, lp) == (0, 1):
+                    c = -3.0 * sg * (k + 4) / ((k + 2) * (k + 3))
+                elif (l, lp) == (1, 0):
+                    c = sg * (-k - 2) / ((k + 3) * (k + 4))
+                else:
+                    c = -3.0 * sg * (2 * (k + 3) * (k + 4) - 5 * (k + 2) * (k + 4) + 2 * (k + 2) * (k + 3)) / (
+                        (k + 2) * (k + 3) * (k + 4)
+                    )
+                acc += c * pw
+                pw *= inv_z
+            return acc
+        Lv = np.log(1.0 + 1.0 / z)
+        z2 = z * z
+        if (l, lp) == (0, 0):
+            return complex(Lv * z2 - z + 0.5)
+        if (l, lp) == (0, 1):
+            return complex(Lv * (3.0 * z2 + 6.0 * z) - 3.0 * z - 4.5)
+        if (l, lp) == (1, 0):
+            return complex(Lv * (2.0 * z2 * z + z2) - 2.0 * z2 - 1.0 / 6.0)
+        return complex(Lv * (6.0 * z2 * z + 15.0 * z2 + 6.0 * z) - 6.0 * z2 - 12.0 * z - 0.5)
+
+    # Verify exact series vs closed form at |z| = 29.4 in 80-dps Arb
+    S_chk = acb(t2mod.arb_from_dec("0.05"), t2mod.arb_from_dec("0.01"))
+    sp_chk = t2mod.arb_from_dec("1.5")
+    for l in (0, 1):
+        for lp in (0, 1):
+            z = acb(sp_chk) / S_chk
+            Lv = (acb(1) + acb(1) / z).log()
+            z2 = z * z
+            if (l, lp) == (0, 0):
+                cf = Lv * z2 - z + acb("0.5")
+            elif (l, lp) == (0, 1):
+                cf = Lv * (acb(3) * z2 + acb(6) * z) - acb(3) * z - acb("4.5")
+            elif (l, lp) == (1, 0):
+                cf = Lv * (acb(2) * z2 * z + z2) - acb(2) * z2 - acb(1) / acb(6)
+            else:
+                cf = Lv * (acb(6) * z2 * z + acb(15) * z2 + acb(6) * z) - acb(6) * z2 - acb(12) * z - acb("0.5")
+            assert float(abs(cf - k_lhc_acb(l, lp, S_chk, sp_chk)).upper()) < 1e-40
+
+    # ------------------------------------------------------------------
+    # 1. Exact 110-dps GL64 1L & 2L dispersive identities + 5-ch S+P check
+    # ------------------------------------------------------------------
     def gl_nodes_weights(n_pt: int) -> tuple[list[arb], list[arb]]:
         """High-precision Gauss-Legendre nodes/weights on [-1, 1] via Newton in 110-dps Arb."""
         old_dps = ctx.dps
@@ -374,9 +521,11 @@ def dispersive_consistency_and_sheetV(t1_data: dict, t2_data: dict, C_st: sp.Mat
                 dp = arb(n_pt) * (x * p1 - p0) / (x * x - arb(1))
                 w = (arb(2) / ((arb(1) - x * x) * dp * dp)).mid()
                 assert x.is_finite() and w.is_finite() and float(abs(p1).upper()) < 1e-75
-                nodes.append(-x); weights.append(w)
+                nodes.append(-x)
+                weights.append(w)
                 if i != n_pt - i + 1:
-                    nodes.append(x); weights.append(w)
+                    nodes.append(x)
+                    weights.append(w)
             assert abs(float(sum(weights, arb(0)).mid()) - 2.0) < 1e-14
             pairs = sorted(zip(nodes, weights), key=lambda z: float(z[0].mid()))
             return [p[0] for p in pairs], [p[1] for p in pairs]
@@ -396,53 +545,39 @@ def dispersive_consistency_and_sheetV(t1_data: dict, t2_data: dict, C_st: sp.Mat
                 tot += acb(wi * half) * fn(mid + half * xi)
         return tot
 
-    ch1_be = t2mod.ChiralChannel(t1_data, "I", 3, t2mod.arb_from_dec("0.071"), mu,
-                                 tuple(t2mod.arb_from_dec(x) for x in be["L"]),
-                                 tuple(t2mod.arb_from_dec(x) for x in be["C"]))
-    ch8_be = t2mod.ChiralChannel(t1_data, "S", 3, t2mod.arb_from_dec("0.071"), mu,
-                                 tuple(t2mod.arb_from_dec(x) for x in be["L"]),
-                                 tuple(t2mod.arb_from_dec(x) for x in be["C"]))
+    reps = ["I", "S", "A", "SA", "SS"]
+    ells = [0, 0, 1, 1, 0]
+    C_st_acb = [[acb(int(C_st[i, j].p)) / acb(int(C_st[i, j].q)) for j in range(5)] for i in range(5)]
+    C_st_f = np.array([[float(sp.N(C_st[i, j], 30)) for j in range(5)] for i in range(5)], dtype=float)
+    L_be = tuple(t2mod.arb_from_dec(x) for x in be["L"])
+    C_be = tuple(t2mod.arb_from_dec(x) for x in be["C"])
+    chs_1L = [t2mod.ChiralChannel(t1_data, r, 3, F0, mu, L_be, (arb(0),) * 4) for r in reps]
+    chs_2L = [t2mod.ChiralChannel(t1_data, r, 3, F0, mu, L_be, C_be) for r in reps]
+    ch1_be = chs_2L[0]
 
-    # Exact 1L dispersive identity test at s = (0.30 - 0.15i)^2 GeV^2 (on Sheet I!), UV Lambda^2 = 100 GeV^2
-    # Note: for t4^I(s), compute exact Im(t4(s' + i0+)) for s' > 0 AND Im(t4(-s' + i0+)) for s' > 0 (LHC!)
-    # Use log-coordinate mapping s' = exp(tau) so the near-0 peak is resolved to <1e-30!
     Lam2 = arb(100)  # (10 GeV)^2
-    eps_cut = arb("1e-25")
     E_eval = acb(t2mod.arb_from_dec("0.30"), t2mod.arb_from_dec("-0.15"))
     S_eval = E_eval * E_eval
-    S_ref = acb(arb(0), t2mod.arb_from_dec("0.25"))  # purely imaginary Euclidean subtraction point
+    S_ref = acb(arb(0), t2mod.arb_from_dec("0.25"))
 
-    # Analytic t4^I(S) and its exact RHC/LHC discontinuities
     def t4_I_of_S(S: acb) -> acb:
         return ch1_be.t_orders_jet(S.sqrt())[1][0]
 
-    # Exact asymptotic polynomial subtraction via exact identity:
-    #   f(S) = c_0 S + c_2 S^2 + c_s S^2 (2 - ln(-S/mu^2)) + c_m S^2 (2 - ln(S/mu^2))
-    # For fixed cutoff Lambda^2, using Cauchy's theorem on the annulus [0, Lambda^2] directly gives:
-    #   (t4(S)/S^2 - t4(S_ref)/S_ref^2) - (S - S_ref)/(pi) * [ int_RHC + int_LHC ] = remainder on |z|=Lambda^2!
-    # Check exact analytical coefficients of t4^I: c4 = {(0,0): a0, (1,0): a_ls, (0,1): a_lm}
-    c4_0 = ch1_be.c4.get((0, 0), arb(0))
     c4_ls = ch1_be.c4.get((1, 0), arb(0))
     c4_lm = ch1_be.c4.get((0, 1), arb(0))
-    inv_f04_pi = arb(1) / (ch1_be.F02 * ch1_be.F02 * arb.pi())
-    # Exact RHC Im(t4(s'+i0+))/s'^2 = -pi * c4_ls / (F0^4 * pi) = -c4_ls / F0^4
-    # Exact LHC Im(t4(-s'+i0+))/s'^2 = +pi * c4_lm / (F0^4 * pi) = +c4_lm / F0^4
     im_rhc_coef = -c4_ls / (ch1_be.F02 * ch1_be.F02)
     im_lhc_coef = c4_lm / (ch1_be.F02 * ch1_be.F02)
-    # Also verify numerically at s' = 0.5 GeV^2!
     t4_up = t4_I_of_S(acb(arb("0.5"), arb("1e-30")))
     t4_lo_lhc = t4_I_of_S(acb(arb("-0.5"), arb("1e-30")))
     assert float(abs(t4_up.imag / arb("0.25") - im_rhc_coef).upper()) < 1e-25
     assert float(abs(t4_lo_lhc.imag / arb("0.25") - im_lhc_coef).upper()) < 1e-25
 
-    # Compute exact subtracted dispersive integral on (0, Lambda^2) (using substitution u = s'/Lam2, no singularity!)
-    def disp_1L_diff(S_val: acb, S_0: acb, L2_cut: arb) -> acb:
+    def disp_1L_diff(S_val: acb, S_0: acb, L2_cut: arb):
         def integrand_rhc(sp_val: arb) -> acb:
             sp_c = acb(sp_val)
             return acb(im_rhc_coef) / ((sp_c - S_val) * (sp_c - S_0))
         def integrand_lhc(sp_val: arb) -> acb:
             sp_c = acb(sp_val)
-            # u' = -sp_val -> du'/((u'-S)(u'-S_0)) = ds'/((-sp-S)(-sp-S_0)) = +ds'/((sp+S)(sp+S_0))!
             return acb(im_lhc_coef) / ((sp_c + S_val) * (sp_c + S_0))
         edges = [arb(0), arb("0.02"), arb("0.08"), arb("0.20"), arb("0.60"), arb("2.0"), arb("8.0"), arb("25.0"), L2_cut]
         I_tot = acb(0)
@@ -452,45 +587,53 @@ def dispersive_consistency_and_sheetV(t1_data: dict, t2_data: dict, C_st: sp.Mat
         exact_lhs = t4_I_of_S(S_val) / (S_val * S_val) - t4_I_of_S(S_0) / (S_0 * S_0)
         rem = acb(im_rhc_coef / arb.pi()) * ((acb(1) - S_0 / acb(L2_cut)).log() - (acb(1) - S_val / acb(L2_cut)).log()) \
               + acb(im_lhc_coef / arb.pi()) * ((acb(1) + S_val / acb(L2_cut)).log() - (acb(1) + S_0 / acb(L2_cut)).log())
-        # Check exact identity: exact_lhs - disp = -rem (wait check sign of rem!)
-        err_no_rem = float(abs(exact_lhs - disp).upper())
-        err_with_rem = float(abs(exact_lhs - disp - rem).upper())
-        return exact_lhs, disp, err_no_rem, err_with_rem
+        return exact_lhs, disp, float(abs(exact_lhs - disp).upper()), float(abs(exact_lhs - disp - rem).upper())
 
-    lhs_1L, rhs_1L, err_raw_1L, err_exact_1L = disp_1L_diff(S_eval, S_ref, Lam2)
+    _, _, err_raw_1L, err_exact_1L = disp_1L_diff(S_eval, S_ref, Lam2)
     assert err_exact_1L < 1e-40, f"1L exact Roy-type identity err too large: {err_exact_1L}"
 
-    # 2. Exact 2-loop double-log dispersive identity check on t6^I(S) (verifies Cauchy theorem for ln^2(-S) & ln^2(S)!)
-    # Subtract at S_0 = i * 0.25 GeV^2: f(S) = t6^I(S) / S^3
+    # Verify the exact 4-kernel 5-channel S+P Roy equation directly on 1L SU(3) ChPT at L2 = 1e6 GeV^2!
+    L2_sp = arb("1e6")
+    edges_sp = [arb(0), arb("0.02"), arb("0.1"), arb("0.5"), arb("2"), arb("10"), arb("100"), arb("2000"), arb("50000"), L2_sp]
+    a_coef_1L = [(ch.c2 / (arb.pi() * ch.F02)) ** 2 for ch in chs_1L]
+    sp_5ch_verify = {}
+    for r_i, rname in enumerate(reps):
+        def roy_1L_ch(S: acb) -> acb:
+            l = ells[r_i]
+            tot = acb(0)
+            for ea, eb in zip(edges_sp[:-1], edges_sp[1:]):
+                mid, half = (ea + eb) / arb(2), (eb - ea) / arb(2)
+                for xi, wi in zip(gl_x, gl_w):
+                    sp_v = mid + half * xi
+                    rhc = acb(a_coef_1L[r_i]) * S / (acb(sp_v) - S)
+                    lhc = acb(0)
+                    for j in range(5):
+                        if a_coef_1L[j] == 0:
+                            continue
+                        lhc += acb(2) * C_st_acb[r_i][j] * k_lhc_acb(l, ells[j], S, sp_v) * acb(a_coef_1L[j])
+                    tot += acb(wi * half) * (rhc + lhc)
+            return (S / acb(arb.pi())) * tot
+        ex_d = chs_1L[r_i].t_orders_jet(S_eval.sqrt())[1][0] / (S_eval * S_eval) - chs_1L[r_i].t_orders_jet(S_ref.sqrt())[1][0] / (S_ref * S_ref)
+        ry_d = roy_1L_ch(S_eval) / (S_eval * S_eval) - roy_1L_ch(S_ref) / (S_ref * S_ref)
+        abs_e = float(abs(ex_d - ry_d).upper())
+        mag_e = float(abs(ex_d).upper())
+        rel_e = abs_e / mag_e if mag_e > 1e-20 else abs_e
+        assert rel_e < 1e-6, f"5-ch S+P Roy 1L check failed on {rname}: abs={abs_e} rel={rel_e}"
+        sp_5ch_verify[rname] = {"l": ells[r_i], "abs_err": abs_e, "rel_err": rel_e}
+
+    # 2. Exact 2-loop double-log dispersive identity check on t6^I(S)
     def t6_I_of_S(S: acb) -> acb:
         return ch1_be.t_orders_jet(S.sqrt())[2][0]
 
-    # Exact discontinuity via direct Arb evaluation at s' + i*1e-45 (safe at 80 dps!)
     def disp_2L_check(S_val: acb, S_0: acb, L2_cut: arb) -> tuple[float, float]:
-        # Log-scaled integration on [s_min, L2_cut] where s_min = 1e-20 GeV^2 (negligible since ln^2 * s_min/L2 < 1e-18)
-        # Wait: better use analytic log panels [0, 1e-6], [1e-6, 1e-3], [1e-3, 1], [1, L2_cut]!
-        panels = [(arb(0), arb("1e-6")), (arb("1e-6"), arb("1e-3")), (arb("1e-3"), arb("1")), (arb("1"), L2_cut)]
-        # Wait: since Im(t6(s'+i0+))/s'^3 = A0 + A1 * ln(s'/mu^2) is affine in ln(s'/mu^2), extract A0, A1, B0, B1
-        # directly from c6 (no tiny-imag branch issues at s' -> 0)!
-        # Recall: ls = lm - i*pi => Im(ls) = -pi, Im(ls^2) = -2*pi*lm, Im(ls*lm) = -pi*lm!
-        #         For S = -s' + i0+ (LHC): lm = ln(s'/mu^2) + i*pi, ls = ln(s'/mu^2)!
-        #           Im(lm) = +pi, Im(lm^2) = +2*pi*ln(s'/mu^2), Im(ls*lm) = +pi*ln(s'/mu^2)!
         F06_pi = ch1_be.F02 ** 3 * arb.pi()
-        def rhc_ab(cdict):
-            a0 = -arb.pi() * cdict.get((1, 0), arb(0)) / F06_pi
-            a1 = -arb.pi() * (arb(2) * cdict.get((2, 0), arb(0)) + cdict.get((1, 1), arb(0))) / F06_pi
-            return a0, a1
-        def lhc_ab(cdict):
-            b0 = arb.pi() * cdict.get((0, 1), arb(0)) / F06_pi
-            b1 = arb.pi() * (arb(2) * cdict.get((0, 2), arb(0)) + cdict.get((1, 1), arb(0))) / F06_pi
-            return b0, b1
-        a0, a1 = rhc_ab(ch1_be.c6)
-        b0, b1 = lhc_ab(ch1_be.c6)
-        # Verify at s' = 0.5 GeV^2
+        a0 = -arb.pi() * ch1_be.c6.get((1, 0), arb(0)) / F06_pi
+        a1 = -arb.pi() * (arb(2) * ch1_be.c6.get((2, 0), arb(0)) + ch1_be.c6.get((1, 1), arb(0))) / F06_pi
+        b0 = arb.pi() * ch1_be.c6.get((0, 1), arb(0)) / F06_pi
+        b1 = arb.pi() * (arb(2) * ch1_be.c6.get((0, 2), arb(0)) + ch1_be.c6.get((1, 1), arb(0))) / F06_pi
         ltest = (arb("0.5") / (mu * mu)).log()
         assert float(abs(t6_I_of_S(acb(arb("0.5"), arb("1e-35"))).imag / (arb("0.5") ** 3) - (a0 + a1 * ltest)).upper()) < 1e-25
         assert float(abs(t6_I_of_S(acb(arb("-0.5"), arb("1e-35"))).imag / (arb("-0.5") ** 3) - (b0 + b1 * ltest)).upper()) < 1e-25
-        # Integrate with substitution s' = L2_cut * exp(-u) for u in [0, 45] (resolves s' down to 1e-18!)
         mu2 = mu * mu
         tot = acb(0)
         for lo_u, hi_u in [(arb(0), arb(4)), (arb(4), arb(12)), (arb(12), arb(28)), (arb(28), arb(60))]:
@@ -504,193 +647,413 @@ def dispersive_consistency_and_sheetV(t1_data: dict, t2_data: dict, C_st: sp.Mat
             tot += comp_gl_int(ig, lo_u, hi_u, n_panels=4)
         disp_2L = ((S_val - S_0) / acb(arb.pi())) * tot
         lhs_2L = t6_I_of_S(S_val) / (S_val ** 3) - t6_I_of_S(S_0) / (S_0 ** 3)
-        # At L2_cut = 1e6 GeV^2, UV remainder is O(|S|*ln(L2)/L2) ~ 1e-5!
         return float(abs(lhs_2L - disp_2L).upper()), float(abs(lhs_2L).upper())
 
     err_2L, mag_2L = disp_2L_check(S_eval, S_ref, arb("1e6"))
     assert err_2L / mag_2L < 1e-5
 
-    # 3. Self-consistent chiral-limit Roy-type dispersive continuation of 1L/2L IAM absorptive parts to Sheet V!
-    # Reconstruct t_disp^I(S) = t2(S) + (S^2 / pi) int_0^{Lam^2} [Im t_IAM(s') / (s'^2 (s'-S))] ds'
-    #                         + (S^2 / pi) int_0^{Lam^2} [Im t_LHC(s') / (s'^2 (s'+S))] ds' + b_sub * S^2
-    # where b_sub is fixed by matching Re t_disp^I(S_m) = Re t_IAM^I(S_m) at S_m = -(0.20)^2 GeV^2 (Euclidean!)
-    # AND the LHC absorptive part uses the EXACT SU(3) crossing matrix C_st!
-    #   Im t_LHC^I(s') = sum_{R'} C_st^{I, R'} Im t_RHC^{R'}(s')  (for s' > 0, S- and P-wave truncation!)
-    # This tests directly whether restoring crossing symmetry via a twice-subtracted Roy-type integral
-    # preserves the finite-scale Sheet-V singlet pole!
-    ch1_1L = t2mod.ChiralChannel(t1_data, "I", 3, t2mod.arb_from_dec("0.071"), mu,
-                                 tuple(t2mod.arb_from_dec(x) for x in be["L"]), (arb(0),) * 4)
-    ch8_1L = t2mod.ChiralChannel(t1_data, "S", 3, t2mod.arb_from_dec("0.071"), mu,
-                                 tuple(t2mod.arb_from_dec(x) for x in be["L"]), (arb(0),) * 4)
-    chA_1L = t2mod.ChiralChannel(t1_data, "A", 3, t2mod.arb_from_dec("0.071"), mu,
-                                 tuple(t2mod.arb_from_dec(x) for x in be["L"]), (arb(0),) * 4)
-    ch27_1L = t2mod.ChiralChannel(t1_data, "SS", 3, t2mod.arb_from_dec("0.071"), mu,
-                                  tuple(t2mod.arb_from_dec(x) for x in be["L"]), (arb(0),) * 4)
-    ch10_1L = t2mod.ChiralChannel(t1_data, "SA", 3, t2mod.arb_from_dec("0.071"), mu,
-                                  tuple(t2mod.arb_from_dec(x) for x in be["L"]), (arb(0),) * 4)
-
-    def im_iam_upper(ch: t2mod.ChiralChannel, sp_v: arb, ord_: int) -> arb:
-        # Exotic 10+10bar (SA) has t2 == 0 and Im t4 == Im t6 == 0 identically through O(p^6)!
+    # Helper: exact IAM evaluation (Arb -> complex128)
+    def eval_iam_c128(ch: t2mod.ChiralChannel, E_c: complex, ord_: int) -> complex:
         if ch.c2 == 0:
-            return arb(0)
-        # Evaluate t_IAM on upper rim s' + i*1e-40 -> guaranteed Im t >= 0 (unitarity!)
-        E_up = acb(sp_v, arb("1e-40")).sqrt()
-        (t2, _), (t4, _), (t6, _) = ch.t_orders_jet(E_up)
+            return 0.0j
+        E_a = acb(arb(E_c.real), arb(E_c.imag))
+        (t2, _), (t4, _), (t6, _) = ch.t_orders_jet(E_a)
         r4 = t4 / t2
-        if ord_ == 1:
-            t_val = t2 / (acb(1) - r4)
-        else:
-            t_val = t2 / (acb(1) - r4 + r4 * r4 - t6 / t2)
-        return t_val.imag.mid()
+        tv = t2 / (acb(1) - r4) if ord_ == 1 else t2 / (acb(1) - r4 + r4 * r4 - t6 / t2)
+        return complex(float(tv.real.mid()), float(tv.imag.mid()))
 
-    # Use float-fast 128-pt composite grid for the dispersed Sheet-V pole across cutoffs Lam = 1.2, 1.5, 2.0 GeV
-    # (and verify integrand unitarity 0 <= Im t <= 1 in Arb!)
-    C_1_row = [float(sp.N(C_st[0, j], 30)) for j in range(5)]  # (1, 8_s, 8_a, 10+10bar, 27)
-    # Note: for P-wave contributions in crossing, include (2l+1) = 3 factor from P_1(cos theta_t=1) = 1!
-    disp_results = []
-    for ord_, lbl, chs in [
-        (1, "BE14_F71_1L_IAM_disp", (ch1_1L, ch8_1L, chA_1L, ch10_1L, ch27_1L)),
-        (2, "BE14_F71_2L_IAM_disp", (
-            ch1_be, ch8_be,
-            t2mod.ChiralChannel(t1_data, "A", 3, t2mod.arb_from_dec("0.071"), mu,
-                                tuple(t2mod.arb_from_dec(x) for x in be["L"]),
-                                tuple(t2mod.arb_from_dec(x) for x in be["C"])),
-            t2mod.ChiralChannel(t1_data, "SA", 3, t2mod.arb_from_dec("0.071"), mu,
-                                tuple(t2mod.arb_from_dec(x) for x in be["L"]),
-                                tuple(t2mod.arb_from_dec(x) for x in be["C"])),
-            t2mod.ChiralChannel(t1_data, "SS", 3, t2mod.arb_from_dec("0.071"), mu,
-                                tuple(t2mod.arb_from_dec(x) for x in be["L"]),
-                                tuple(t2mod.arb_from_dec(x) for x in be["C"])),
-        )),
-    ]:
-        # Precompute 192-point table on [0, 4.0 GeV^2] (Lam up to 2.0 GeV) using Gauss-Legendre on 3 panels
-        # Panels: [1e-6, 0.25], [0.25, 1.44], [1.44, 4.0]
+    # ------------------------------------------------------------------
+    # 2. Single-pass IAM-driven S+P Roy-type continuation (NOT iterated!)
+    # ------------------------------------------------------------------
+    single_pass_results = []
+    for ord_, lbl, chs in [(1, "BE14_F71_1L_single_pass_Roy_IAM", chs_1L), (2, "BE14_F71_2L_single_pass_Roy_IAM", chs_2L)]:
+        c2_vals = np.array([float(ch.c2 / (arb.pi() * ch.F02)) for ch in chs], dtype=float)
+        gx_f, gw_f = np.polynomial.legendre.leggauss(48)
         for Lam_GeV in (1.2, 1.5, 2.0):
-            Lam2_f = Lam_GeV * Lam_GeV
-            # Split into panels up to Lam2_f
-            pts_s, pts_w, im_rhc_tab, im_lhc_tab = [], [], [], []
-            panels = [(arb("1e-7"), arb("0.25")), (arb("0.25"), arb("1.0")), (arb("1.0"), t2mod.arb_from_dec(Lam2_f))]
-            for pa, pb in panels:
-                if pb <= pa:
+            L2_f = Lam_GeV * Lam_GeV
+            edges_f = [0.0, 0.02, 0.12, 0.40, 1.0]
+            edges_f = [e for e in edges_f if e < L2_f - 1e-12] + [L2_f]
+            pts, wts = [], []
+            for a, b in zip(edges_f[:-1], edges_f[1:]):
+                pts.extend(0.5 * (a + b) + 0.5 * (b - a) * gx_f)
+                wts.extend(0.5 * (b - a) * gw_f)
+            pts_a = np.array(pts, dtype=float)
+            wts_a = np.array(wts, dtype=float)
+            inv_sv2 = wts_a / (pts_a * pts_a)
+            im_iam = np.zeros((5, len(pts_a)), dtype=float)
+            for r_i, ch in enumerate(chs):
+                if ch.c2 == 0:
                     continue
-                mid = (pa + pb) / arb(2)
-                half = (pb - pa) / arb(2)
-                for xi, wi in zip(gl_x, gl_w):
-                    sv = mid + half * xi
-                    wv = wi * half
-                    ims = [im_iam_upper(ch, sv, ord_) for ch in chs]
-                    # Check singlet unitarity bound 0 <= Im t <= 1 (exact!)
-                    # Note: for R=8_a,10,27 at high energy 2L IAM can exceed 1 if spurious pole occurs; cap check explicitly!
-                    im_r = ims[0]
-                    # S-wave (l=0) weight 1, P-wave (l=1) weight 3 at forward t=0; for S-wave projected LHC kernel:
-                    # K_{0,l'}(s, s') = (2 l' + 1) * (2/s) * Q_0(1 + 2 s'/s) * ... -> simplified exact static Roy-type proxy:
-                    # Using exact fixed-t=0-like Cauchy integral with exact C_st^1R' weights!
-                    # (Explicitly label this as the S+P static-kernel Roy-type test, NOT full Roy-Steiner!)
-                    # Exact S-wave LHC kernel in massless limit:
-                    #   (1/s) int_{-s}^0 dt [s'^2/(s'*(s'-t))] = -(s'/s) ln(1 + s/s')!
-                    #   With P_1(1 + 2t/s'): exact S-wave projection of (2l'+1) P_l'(1 + 2s/s') / (s' - t)!
-                    pts_s.append(sv); pts_w.append(wv)
-                    im_rhc_tab.append(im_r)
-                    im_lhc_tab.append(ims)
-            # Evaluate exact S-wave projectedRoy-type integral for t_disp^1(S):
-            # RHC: (S^2 / pi) int_0^{L2} [ Im t_1(s') / (s'^2 (s' - S)) ] ds'
-            # LHC (exact partial-wave projection of C_st^{1,R'} Im T^{R'}(s', u) onto s-channel S-wave!):
-            #   Using exact integral: (1/2) int_{-1}^1 dt_var [ P_l'(1 + 2 S / s') * u^2 / (s'^2 (s' - u)) ],
-            #   where u = -S*(1+x)/2, t = -S*(1-x)/2 -> set z = s'/S:
-            #   For l'=0: I_0(S, s') = (1/2) int_{-1}^1 [ (1+x)^2 / (4 (z + (1+x)/2)) ] dx
-            #                        = int_0^1 [ v^2 / (z + v) ] dv = 1/2 - z + z^2 ln(1 + 1/z)!
-            #   Check Taylor as z -> inf: 1/2 - z + z^2(1/z - 1/(2z^2) + 1/(3z^3) - ...) = 1/(3z) - 1/(4z^2) + ...!
-            #   Check: (S^2/s'^2) * I_0(S, s') = (1/z^2) * [1/(3z) - ...] = O(S^3/s'^3) -> SUPERCONVERGENT!
-            def I0_kernel(S: acb, sp_v: arb) -> acb:
-                z = acb(sp_v) / S
-                # For large |z| > 20, use exact series sum_{k=0}^12 (-1)^k / ((k+3) z^{k+1}) to avoid cancellation!
-                if float(abs(z).lower()) > 20.0:
-                    acc = acb(0)
-                    inv_z = acb(1) / z
-                    pw = inv_z
-                    for k in range(14):
-                        term = pw / acb(k + 3)
-                        acc += term if (k % 2 == 0) else -term
-                        pw *= inv_z
-                    return acc
-                return acb("0.5") - z + z * z * (acb(1) + acb(1) / z).log()
+                for j, sv in enumerate(pts_a):
+                    im_iam[r_i, j] = eval_iam_c128(ch, math.sqrt(sv) + 1e-25j, ord_).imag
 
-            def t_disp_I(E: acb, b_sub: arb) -> acb:
-                S = E * E
-                (t2, _), _, _ = chs[0].t_orders_jet(E)
-                rhc = acb(0)
-                lhc = acb(0)
-                for sv, wv, imr, ims in zip(pts_s, pts_w, im_rhc_tab, im_lhc_tab):
-                    sv_c = acb(sv)
-                    wv_c = acb(wv)
-                    rhc += wv_c * acb(imr) / (sv_c * sv_c * (sv_c - S))
-                    # Sum over S-wave R' in {1, 8_s, 27} (and P-wave {8_a, 10+10bar} with 3*cos_t leading term)
-                    im_c = (acb(C_st[0, 0].p) / acb(C_st[0, 0].q)) * acb(ims[0]) \
-                           + (acb(C_st[0, 1].p) / acb(C_st[0, 1].q)) * acb(ims[1]) \
-                           + (acb(C_st[0, 4].p) / acb(C_st[0, 4].q)) * acb(ims[4])
-                    # Include P-wave sign-averaged estimate 3*C_st^{1,R'} with P_1(1 + 2 S/s') (explicitly noted!)
-                    p_fac = acb(3) * (acb(1) + acb(2) * S / sv_c)
-                    im_c += p_fac * ((acb(C_st[0, 2].p) / acb(C_st[0, 2].q)) * acb(ims[2])
-                                     + (acb(C_st[0, 3].p) / acb(C_st[0, 3].q)) * acb(ims[3]))
-                    lhc += wv_c * im_c * I0_kernel(S, sv) / (sv_c * sv_c)
-                # Multiply by 2 for t+u symmetric crossing (exact for S-wave!) -> factor 2/2 = 1?
-                # Careful: in T_R(s,t,u) = RHC + (t-cut) + (u-cut); S-wave projection averages t and u -> factor 2!
-                return t2 + acb(b_sub) * S * S + (S * S / acb(arb.pi())) * (rhc + acb(2) * lhc)
+            def t_roy_cplx(r_i: int, E_c: complex, b_sub_r: float) -> complex:
+                S = E_c * E_c
+                rhc = np.dot(inv_sv2 * (S / (pts_a - S)), im_iam[r_i])
+                l = ells[r_i]
+                lhc = 0.0j
+                for j in range(5):
+                    if np.all(im_iam[j] == 0):
+                        continue
+                    kv = np.array([k_lhc_c128(l, ells[j], S, sv) for sv in pts_a])
+                    lhc += 2.0 * C_st_f[r_i, j] * np.dot(inv_sv2 * kv, im_iam[j])
+                return complex(c2_vals[r_i] * S + b_sub_r * S * S + (S / math.pi) * (rhc + lhc))
 
-            # Fix subtraction b_sub by matching Re t_disp_I = Re t_IAM_I at Euclidean S_m = -(0.20)^2 GeV^2
-            E_m = acb(arb(0), t2mod.arb_from_dec("0.20"))
-            S_m = E_m * E_m  # -0.04 GeV^2 (real, negative!)
-            (t2m, _), (t4m, _), (t6m, _) = chs[0].t_orders_jet(E_m)
-            t_iam_m = t2m / (acb(1) - t4m / t2m) if ord_ == 1 else t2m / (acb(1) - t4m / t2m + (t4m / t2m) ** 2 - t6m / t2m)
-            t_raw_m = t_disp_I(E_m, arb(0))
-            b_sub = ((t_iam_m - t_raw_m) / (S_m * S_m)).real.mid()
+            def t_roy_real_pv(r_i: int, s_val: float, im_at_s: float, b_sub_r: float) -> complex:
+                # Exact Sokhotski-Plemelj subtraction on [0, L2_f]
+                g_sp = im_iam[r_i] / (pts_a * pts_a)
+                g_s = im_at_s / (s_val * s_val)
+                rhc_re = np.dot(wts_a, (g_sp - g_s) / (pts_a - s_val)) + g_s * math.log((L2_f - s_val) / s_val)
+                rhc = (s_val * s_val / math.pi) * (rhc_re + 1j * math.pi * g_s)
+                l = ells[r_i]
+                lhc = 0.0j
+                for j in range(5):
+                    if np.all(im_iam[j] == 0):
+                        continue
+                    kv = np.array([k_lhc_c128(l, ells[j], complex(s_val, 0.0), sv) for sv in pts_a])
+                    lhc += 2.0 * C_st_f[r_i, j] * np.dot(inv_sv2 * kv, im_iam[j])
+                return complex(c2_vals[r_i] * s_val + b_sub_r * s_val * s_val + rhc + (s_val / math.pi) * lhc)
 
-            # Compute crossing discrepancy at E = 0.25, 0.35, 0.45 GeV (above cut, upper rim)
-            diffs = []
-            for ev in ("0.25", "0.35", "0.45"):
-                Eu = acb(t2mod.arb_from_dec(ev), arb("1e-20"))
-                (t2u, _), (t4u, _), (t6u, _) = chs[0].t_orders_jet(Eu)
-                t_iu = t2u / (acb(1) - t4u / t2u) if ord_ == 1 else t2u / (acb(1) - t4u / t2u + (t4u / t2u) ** 2 - t6u / t2u)
-                t_du = t_disp_I(Eu, b_sub)
-                diffs.append(float(abs(t_iu - t_du).mid() / abs(t_iu).mid()))
+            # Match Re t_Roy(S_M) = Re t_IAM(S_M) at Euclidean S_M = -(0.20 GeV)^2
+            E_M = 0.20j
+            S_M = -0.04
+            b_subs = np.array(
+                [((eval_iam_c128(chs[i], E_M, ord_) - t_roy_cplx(i, E_M, 0.0)) / (S_M * S_M)).real for i in range(5)],
+                dtype=float,
+            )
 
-            # Find Sheet-V pole of t_disp^V(E) = t_disp^I(E) / (1 - 2i t_disp^I(E)) = 0 <=> 1 - 2i t_disp^I(E) = 0!
-            def D_disp_V(E: acb) -> acb:
-                return acb(1) - acb(0, 2) * t_disp_I(E, b_sub)
-            # Secant / damped Newton (finite difference step 1e-12 in 80-dps Arb!)
-            z = acb(t2mod.arb_from_dec("0.28"), t2mod.arb_from_dec("-0.15"))
-            h_fd = acb("1e-12")
-            for _ in range(30):
-                fv = D_disp_V(z)
-                dfv = (D_disp_V(z + h_fd) - D_disp_V(z - h_fd)) / (acb(2) * h_fd)
-                step = fv / dfv
-                ms = abs(step)
-                if ms > arb("0.1"):
-                    step *= acb(arb("0.1") / ms)
-                z = (z - step).mid()
-                if float(abs(step).upper()) < 1e-20:
-                    break
-            res_p = float(abs(D_disp_V(z)).upper())
-            disp_results.append({
+            # Above-threshold mismatch vs IAM (exact PV!) and unitarity deficit at E = 250, 350, 450 MeV
+            mismatch = {}
+            u_deficit = {}
+            singlet_vals = {}
+            for r_i, rname in [(0, "I"), (1, "S"), (2, "A"), (4, "SS")]:
+                rd_list = []
+                ud_list = []
+                for ev in (0.25, 0.35, 0.45):
+                    ti = eval_iam_c128(chs[r_i], ev + 1e-25j, ord_)
+                    td = t_roy_real_pv(r_i, ev * ev, ti.imag, float(b_subs[r_i]))
+                    rd_list.append(float(abs(ti - td) / abs(ti)))
+                    ud_list.append(float(abs(td.imag - abs(td) ** 2)))
+                    if r_i == 0:
+                        singlet_vals[f"{int(round(ev * 1000))}MeV"] = {
+                            "re_IAM": float(ti.real), "re_Roy": float(td.real),
+                            "im_IAM": float(ti.imag), "im_Roy": float(td.imag),
+                        }
+                mismatch[rname] = rd_list
+                u_deficit[rname] = ud_list
+
+            # Sheet-V singlet pole (1 - 2i t_Roy^I(E) = 0) for matched b_sub AND for b_sub = 0
+            def find_pole_I(b_val: float) -> tuple[complex, float]:
+                z = 0.28 - 0.15j
+                for _ in range(40):
+                    fv = 1.0 - 2.0j * t_roy_cplx(0, z, b_val)
+                    h = 1e-8
+                    dfv = ((1.0 - 2.0j * t_roy_cplx(0, z + h, b_val)) - (1.0 - 2.0j * t_roy_cplx(0, z - h, b_val))) / (2.0 * h)
+                    st = fv / dfv
+                    if abs(st) > 0.08:
+                        st *= 0.08 / abs(st)
+                    z -= st
+                    if abs(st) < 1e-13:
+                        break
+                return z, float(abs(1.0 - 2.0j * t_roy_cplx(0, z, b_val)))
+
+            p_mat, r_mat = find_pole_I(float(b_subs[0]))
+            p_z0, r_z0 = find_pole_I(0.0)
+            assert r_mat < 1e-12 and r_z0 < 1e-12
+            single_pass_results.append({
                 "label": lbl,
                 "order": ord_,
+                "iterated": False,
+                "self_consistent": False,
                 "Lambda_GeV": Lam_GeV,
-                "b_sub_GeVm4": float(b_sub),
-                "re_MeV": float(z.real.mid() * arb(1000)),
-                "im_MeV": float(z.imag.mid() * arb(1000)),
-                "residual": res_p,
-                "rel_diff_IAM_vs_disp_at_250_350_450": diffs,
+                "b_sub_GeVm4": {reps[i]: float(b_subs[i]) for i in range(5)},
+                "re_MeV": float(p_mat.real * 1000.0),
+                "im_MeV": float(p_mat.imag * 1000.0),
+                "residual": r_mat,
+                "pole_bsub_zero_re_MeV": float(p_z0.real * 1000.0),
+                "pole_bsub_zero_im_MeV": float(p_z0.imag * 1000.0),
+                "pole_bsub_zero_residual": r_z0,
+                "above_threshold_IAM_vs_Roy_rel_diff_250_350_450": mismatch,
+                "singlet_at_250_350_450": singlet_vals,
+                "unitarity_deficit_250_350_450": u_deficit,
             })
+
+    # ------------------------------------------------------------------
+    # 3. Iterated self-consistent 5-channel S+P Roy + elastic unitarity
+    # ------------------------------------------------------------------
+    def solve_iterated_roy(ord_: int, Lam_GeV: float, E_match: float, M_lo: int) -> dict:
+        chs = chs_1L if ord_ == 1 else chs_2L
+        c2_vals = np.array([float(ch.c2 / (arb.pi() * ch.F02)) for ch in chs], dtype=float)
+        s_m = E_match * E_match
+        L2_f = Lam_GeV * Lam_GeV
+        k_idx = np.arange(M_lo + 1)
+        u_all = -np.cos(k_idx * math.pi / M_lo)
+        s_all = 0.5 * s_m * (u_all + 1.0)
+        K = M_lo - 1
+        s_int = s_all[1:M_lo]
+        c_w = np.ones(M_lo + 1)
+        c_w[0] = 2.0
+        c_w[-1] = 2.0
+        bw = np.array([((-1.0) ** k) / c_w[k] for k in range(M_lo + 1)])
+
+        def bary_mat(u_eval: np.ndarray) -> np.ndarray:
+            V = np.zeros((len(u_eval), M_lo + 1))
+            for i, ue in enumerate(u_eval):
+                d = ue - u_all
+                hit = np.where(np.abs(d) < 1e-14)[0]
+                if len(hit):
+                    V[i, hit[0]] = 1.0
+                else:
+                    tv = bw / d
+                    V[i] = tv / np.sum(tv)
+            return V
+
+        gx_lo, gw_lo = np.polynomial.legendre.leggauss(64)
+        q_lo = 0.5 * s_m * (gx_lo + 1.0)
+        w_lo = 0.5 * s_m * gw_lo
+        V_lo = bary_mat(2.0 * q_lo / s_m - 1.0)
+        V_int = V_lo[:, 1:M_lo]
+
+        gx_hi, gw_hi = np.polynomial.legendre.leggauss(40)
+        edges_hi = [s_m] + [e for e in (0.60, 1.0, 2.0) if s_m < e < L2_f - 1e-9] + [L2_f]
+        q_hi_l, w_hi_l = [], []
+        for a, b in zip(edges_hi[:-1], edges_hi[1:]):
+            q_hi_l.extend(0.5 * (a + b) + 0.5 * (b - a) * gx_hi)
+            w_hi_l.extend(0.5 * (b - a) * gw_hi)
+        q_hi = np.array(q_hi_l, dtype=float)
+        w_hi = np.array(w_hi_l, dtype=float)
+        im_hi = np.zeros((5, len(q_hi)), dtype=float)
+        for r_i, ch in enumerate(chs):
+            if ch.c2 == 0:
+                continue
+            for j, sv in enumerate(q_hi):
+                im_hi[r_i, j] = eval_iam_c128(ch, math.sqrt(sv) + 1e-25j, ord_).imag
+
+        # Exact C^0 boundary pins: g_R(0) = (c2_R)^2, g_R(s_m) = Im t_IAM(s_m) / s_m^2
+        g_pin = np.zeros((5, M_lo + 1), dtype=float)
+        delta_iam_int = np.zeros((5, K), dtype=float)
+        for r_i, ch in enumerate(chs):
+            g_pin[r_i, 0] = c2_vals[r_i] ** 2
+            if ch.c2 != 0:
+                g_pin[r_i, M_lo] = eval_iam_c128(ch, math.sqrt(s_m) + 1e-25j, ord_).imag / (s_m * s_m)
+                prev = 0.0
+                for i, si in enumerate(s_int):
+                    tc = eval_iam_c128(ch, math.sqrt(si) + 1e-25j, ord_)
+                    ph = math.atan2(tc.imag, tc.real)
+                    while ph < prev - math.pi / 2.0:
+                        ph += math.pi
+                    while ph > prev + math.pi / 2.0:
+                        ph -= math.pi
+                    delta_iam_int[r_i, i] = ph
+                    prev = ph
+
+        N_var = 5 * K
+        S_M = -0.04
+        E_M = 0.20j
+        ti_M = np.array([eval_iam_c128(chs[r], E_M, ord_).real for r in range(5)], dtype=float)
+        g_bg = g_pin @ V_lo.T
+        b_const = np.zeros(5, dtype=float)
+        B_lin = np.zeros((5, N_var), dtype=float)
+        for r_i in range(5):
+            l = ells[r_i]
+            rhc_bg = np.dot(w_lo * (S_M / (q_lo - S_M)), g_bg[r_i]) + np.dot(w_hi * (S_M / (q_hi - S_M)), im_hi[r_i] / (q_hi ** 2))
+            lhc_bg = sum(
+                2.0 * C_st_f[r_i, j] * (
+                    np.dot(w_lo * np.array([k_lhc_c128(l, ells[j], complex(S_M, 0.0), sv).real for sv in q_lo]), g_bg[j])
+                    + np.dot(w_hi * np.array([k_lhc_c128(l, ells[j], complex(S_M, 0.0), sv).real for sv in q_hi]), im_hi[j] / (q_hi ** 2))
+                )
+                for j in range(5)
+            )
+            b_const[r_i] = (ti_M[r_i] - c2_vals[r_i] * S_M - (S_M / math.pi) * (rhc_bg + lhc_bg)) / (S_M * S_M)
+            for j in range(5):
+                k_lo = np.array([k_lhc_c128(l, ells[j], complex(S_M, 0.0), sv).real for sv in q_lo])
+                vec_q = 2.0 * C_st_f[r_i, j] * w_lo * k_lo
+                if j == r_i:
+                    vec_q = vec_q + w_lo * (S_M / (q_lo - S_M))
+                B_lin[r_i, j * K:(j + 1) * K] = -(S_M / math.pi) * (vec_q @ V_int) / (S_M * S_M)
+
+        c_vec = np.zeros(N_var, dtype=float)
+        A_mat = np.zeros((N_var, N_var), dtype=float)
+        for r_i in range(5):
+            l = ells[r_i]
+            for i, si in enumerate(s_int):
+                row = r_i * K + i
+                rhc_bg = np.dot(w_lo, g_bg[r_i] / (q_lo - si)) + np.dot(w_hi, (im_hi[r_i] / (q_hi ** 2)) / (q_hi - si))
+                lhc_bg = sum(
+                    2.0 * C_st_f[r_i, j] * (
+                        np.dot(w_lo * np.array([k_lhc_c128(l, ells[j], complex(si, 0.0), sv).real for sv in q_lo]), g_bg[j])
+                        + np.dot(w_hi * np.array([k_lhc_c128(l, ells[j], complex(si, 0.0), sv).real for sv in q_hi]), im_hi[j] / (q_hi ** 2))
+                    )
+                    for j in range(5)
+                )
+                c_vec[row] = c2_vals[r_i] * si + b_const[r_i] * si * si + (si * si / math.pi) * rhc_bg + (si / math.pi) * lhc_bg
+                A_mat[row, :] += si * si * B_lin[r_i, :]
+                for j in range(5):
+                    k_lo = np.array([k_lhc_c128(l, ells[j], complex(si, 0.0), sv).real for sv in q_lo])
+                    row_m = ((si / math.pi) * 2.0 * C_st_f[r_i, j] * w_lo * k_lo) @ V_int
+                    if j == r_i:
+                        pv_q = (si * si / math.pi) * (w_lo / (q_lo - si))
+                        row_m += pv_q @ V_int
+                        row_m[i] += (si * si / math.pi) * (math.log((s_m - si) / si) - np.sum(pv_q) * math.pi / (si * si))
+                    A_mat[row, j * K:(j + 1) * K] += row_m
+
+        delta = delta_iam_int.reshape(-1).copy()
+        s_rep = np.tile(s_int, 5)
+
+        def rj(d: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+            g = (np.sin(d) ** 2) / (s_rep ** 2)
+            dg = np.sin(2.0 * d) / (s_rep ** 2)
+            return (c_vec + A_mat @ g) - 0.5 * np.sin(2.0 * d), A_mat * dg[None, :] - np.diag(np.cos(2.0 * d))
+
+        lam_lm = 1e-6
+        it_done = 0
+        for it in range(50):
+            it_done = it
+            Fv, Jv = rj(delta)
+            nrm = float(np.max(np.abs(Fv)))
+            cost = float(np.dot(Fv, Fv))
+            if nrm < 1e-12:
+                break
+            try:
+                st = np.linalg.solve(Jv, -Fv)
+                Fn, _ = rj(delta + st)
+                if float(np.dot(Fn, Fn)) < cost:
+                    delta = delta + st
+                    lam_lm = max(1e-12, lam_lm * 0.3)
+                    continue
+            except np.linalg.LinAlgError:
+                pass
+            JTJ = Jv.T @ Jv
+            JTF = Jv.T @ Fv
+            accepted = False
+            for _ in range(15):
+                st = np.linalg.solve(JTJ + lam_lm * np.eye(N_var), -JTF)
+                Fn, _ = rj(delta + st)
+                if float(np.dot(Fn, Fn)) < cost:
+                    delta = delta + st
+                    lam_lm = max(1e-12, lam_lm * 0.3)
+                    accepted = True
+                    break
+                lam_lm *= 5.0
+            if not accepted:
+                break
+
+        F_fin, _ = rj(delta)
+        fp_res = float(np.max(np.abs(F_fin)))
+        assert fp_res < 1e-11, f"Iterated Roy failed to converge: ord={ord_} Lam={Lam_GeV} Em={E_match} M={M_lo} res={fp_res}"
+
+        g_fin = (np.sin(delta) ** 2) / (s_rep ** 2)
+        b_fin = b_const + B_lin @ g_fin
+        g_full = g_pin.copy()
+        for r_i in range(5):
+            g_full[r_i, 1:M_lo] = g_fin[r_i * K:(r_i + 1) * K]
+        g_qlo = g_full @ V_lo.T
+
+        def t_I_iter(E_c: complex) -> complex:
+            S = E_c * E_c
+            rhc = np.dot(w_lo * (S / (q_lo - S)), g_qlo[0]) + np.dot(w_hi * (S / (q_hi - S)), im_hi[0] / (q_hi ** 2))
+            lhc = sum(
+                2.0 * C_st_f[0, j] * (
+                    np.dot(w_lo * np.array([k_lhc_c128(0, ells[j], S, sv) for sv in q_lo]), g_qlo[j])
+                    + np.dot(w_hi * np.array([k_lhc_c128(0, ells[j], S, sv) for sv in q_hi]), im_hi[j] / (q_hi ** 2))
+                )
+                for j in range(5)
+            )
+            return complex(c2_vals[0] * S + b_fin[0] * S * S + (S / math.pi) * (rhc + lhc))
+
+        z = 0.28 - 0.14j
+        for _ in range(40):
+            fv = 1.0 - 2.0j * t_I_iter(z)
+            h = 1e-8
+            dfv = ((1.0 - 2.0j * t_I_iter(z + h)) - (1.0 - 2.0j * t_I_iter(z - h))) / (2.0 * h)
+            st = fv / dfv
+            z -= st
+            if abs(st) < 1e-13:
+                break
+        pole_res = float(abs(1.0 - 2.0j * t_I_iter(z)))
+        assert pole_res < 1e-12
+
+        # Off-collocation unitarity deficit & mismatch vs IAM at E = 250, 350 MeV
+        eval_Es = [0.25, 0.35]
+        u_ev = np.array([2.0 * (ev * ev) / s_m - 1.0 for ev in eval_Es])
+        V_ev = bary_mat(u_ev)
+        offgrid_u = {}
+        iam_diff = {reps[r]: [] for r in (0, 1, 2, 4)}
+        for ev_i, ev in enumerate(eval_Es):
+            sv = ev * ev
+            mx_u = 0.0
+            for r_i in range(5):
+                gv = float(V_ev[ev_i] @ g_full[r_i])
+                imv = gv * sv * sv
+                rhc_lo = np.dot(w_lo, (g_qlo[r_i] - gv) / (q_lo - sv)) + gv * math.log((s_m - sv) / sv)
+                rhc_hi = np.dot(w_hi, (im_hi[r_i] / (q_hi ** 2)) / (q_hi - sv))
+                lhc = sum(
+                    2.0 * C_st_f[r_i, j] * (
+                        np.dot(w_lo * np.array([k_lhc_c128(ells[r_i], ells[j], complex(sv, 0.0), q).real for q in q_lo]), g_qlo[j])
+                        + np.dot(w_hi * np.array([k_lhc_c128(ells[r_i], ells[j], complex(sv, 0.0), q).real for q in q_hi]), im_hi[j] / (q_hi ** 2))
+                    )
+                    for j in range(5)
+                )
+                rev = float(c2_vals[r_i] * sv + b_fin[r_i] * sv * sv + (sv * sv / math.pi) * (rhc_lo + rhc_hi) + (sv / math.pi) * lhc)
+                mx_u = max(mx_u, abs(imv - (rev * rev + imv * imv)))
+                if r_i in (0, 1, 2, 4):
+                    ti = eval_iam_c128(chs[r_i], ev + 1e-25j, ord_)
+                    iam_diff[reps[r_i]].append(float(abs(ti - complex(rev, imv)) / abs(ti)))
+            offgrid_u[f"{int(round(ev * 1000))}MeV"] = float(mx_u)
+
+        max_dd = {reps[r]: float(np.max(np.abs(delta[r * K:(r + 1) * K] - delta_iam_int[r]))) for r in range(5)}
+        return {
+            "label": f"BE14_F71_{ord_}L_iterated_SP_Roy",
+            "order": ord_,
+            "iterated": True,
+            "self_consistent": True,
+            "Lambda_GeV": Lam_GeV,
+            "E_match_GeV": E_match,
+            "M_lo": M_lo,
+            "n_iter": it_done,
+            "max_fixed_point_residual": fp_res,
+            "b_sub_I_GeVm4": float(b_fin[0]),
+            "re_MeV": float(z.real * 1000.0),
+            "im_MeV": float(z.imag * 1000.0),
+            "pole_residual": pole_res,
+            "max_offgrid_unitarity_deficit": offgrid_u,
+            "max_abs_delta_shift_rad_vs_IAM": max_dd,
+            "above_threshold_IAM_vs_iterated_Roy_rel_diff_250_350": iam_diff,
+        }
+
+    iterated_results = []
+    for ord_ in (1, 2):
+        for Lam_GeV in (1.2, 1.5, 2.0):
+            iterated_results.append(solve_iterated_roy(ord_, Lam_GeV, 0.40, 12))
+    # Discretization & matching-point systematics (M_lo=10 and E_match=0.45 GeV)
+    iterated_systematics = [
+        solve_iterated_roy(1, 1.5, 0.40, 10),
+        solve_iterated_roy(2, 1.5, 0.40, 10),
+        solve_iterated_roy(1, 1.5, 0.45, 10),
+        solve_iterated_roy(2, 1.5, 0.45, 10),
+    ]
 
     return {
         "exact_1L_Roy_identity_err_raw": err_raw_1L,
         "exact_1L_Roy_identity_err_with_UV_rem": err_exact_1L,
         "exact_2L_doublelog_disp_err": err_2L,
         "exact_2L_doublelog_disp_rel_err": err_2L / mag_2L,
-        "self_consistent_IAM_Roy_SheetV_poles": disp_results,
-        "honest_caveat": "Uses the S+P static-kernel truncated massless Roy-type dispersion integral with fixed-cutoff "
-                         "IAM absorptive parts matched at S = -(0.20 GeV)^2. Does NOT include D-wave or higher inelastic "
-                         "4pi/6pi Regge tails; measures crossing-symmetry stability of the finite-scale singlet pole.",
+        "SP_Roy_kernel_derivation": {
+            "dimensionless_kernels_k_llp_z": kernel_exprs,
+            "asymptotic_1_over_z_coeffs": kernel_c_inf,
+            "u_over_t_ratios": kernel_ut_ratios,
+            "residue_1_over_sp_plus_t_cancels_identically": True,
+            "exact_LO_subtraction_matches_T2": True,
+            "exact_1L_ChPT_5ch_verify_L2_1e6": sp_5ch_verify,
+        },
+        "single_pass_IAM_driven_Roy_type": single_pass_results,
+        "iterated_self_consistent_SP_Roy": iterated_results,
+        "iterated_SP_Roy_systematics": iterated_systematics,
+        "honest_caveat": "Truncated S+P massless SU(3) twice-subtracted Roy-type system (no D-wave or 4pi/6pi inelastic Regge tails). "
+                         "Single-pass entries plug IAM absorptive parts into the Roy integral once (iterated=False, self_consistent=False). "
+                         "Iterated entries solve elastic unitarity Re t_Roy[sin^2 delta] = (1/2) sin(2 delta) simultaneously across all 5 SU(3) "
+                         "channels on C^0-matched Chebyshev-Lobatto nodes on [0, E_match^2] (fixed-point residual < 1e-11), holding the UV tail "
+                         "s' > E_match^2 fixed to IAM input. Matching at E_match = 0.40 GeV stays strictly below the 2L IAM Sheet-I ghost poles (|E| >= 469.28 MeV).",
     }
 
 
@@ -903,9 +1266,12 @@ def main() -> None:
     print("T3_OK")
     print("  C_st verified: C_st^2=I, row_sums=1, LO exact")
     print("  1L exact Roy-type identity err (with UV rem):", disp_data["exact_1L_Roy_identity_err_with_UV_rem"])
+    print("  1L 5-ch S+P Roy verify max rel err:", max(v["rel_err"] for v in disp_data["SP_Roy_kernel_derivation"]["exact_1L_ChPT_5ch_verify_L2_1e6"].values()))
     print("  2L double-log disp rel err:", disp_data["exact_2L_doublelog_disp_rel_err"])
-    for r in disp_data["self_consistent_IAM_Roy_SheetV_poles"]:
-        print(f"    {r['label']} Lam={r['Lambda_GeV']}: {r['re_MeV']:.2f}{r['im_MeV']:+.2f}i MeV  res={r['residual']:.1e}")
+    for r in disp_data["single_pass_IAM_driven_Roy_type"]:
+        print(f"    [single-pass] {r['label']} Lam={r['Lambda_GeV']}: {r['re_MeV']:.2f}{r['im_MeV']:+.2f}i MeV  b0={r['pole_bsub_zero_re_MeV']:.2f}{r['pole_bsub_zero_im_MeV']:+.2f}i  I_diff={[round(x,4) for x in r['above_threshold_IAM_vs_Roy_rel_diff_250_350_450']['I']]}")
+    for r in disp_data["iterated_self_consistent_SP_Roy"]:
+        print(f"    [iterated]    {r['label']} Lam={r['Lambda_GeV']} Em={r['E_match_GeV']} M={r['M_lo']}: {r['re_MeV']:.2f}{r['im_MeV']:+.2f}i MeV  |F|={r['max_fixed_point_residual']:.2e}  res={r['pole_residual']:.1e}")
     print("  dChPT SU(3) singlet sign-flip FD/F0 =", dchpt_data["su3_FD_over_F0_crit_singlet_signflip"])
     print("  2512.12315 Table 2 chi2/6 =", dchpt_data["stegeman_zwicky_2512_table2_audit"]["chi2_over_6_calc"])
 
